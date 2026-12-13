@@ -738,8 +738,8 @@
         <article class="panel-article" data-panel="PROJECTS" hidden>
           <p class="panel-lede">Research and builds, mostly on language models.</p>
           <ul class="entries">
-            <li><b>Climate claim verification</b> — fine-tuned transformers on 8,115 annotated claim–evidence pairs.</li>
-            <li><b>SIV-ChatGPT</b> — retrieval-augmented vaccination chatbot, published in JMIR 2025.</li>
+            <li><b><a href="https://huggingface.co/Jasontth/climate-fever-plus-RoBERTa" target="_blank" rel="noopener noreferrer">Climate claim verification</a></b> — fine-tuned transformers on 8,115 annotated claim–evidence pairs. <a href="https://huggingface.co/datasets/Jasontth/climate_fever_plus" target="_blank" rel="noopener noreferrer">Dataset</a></li>
+            <li><b>SIV-ChatGPT</b> — retrieval-augmented vaccination chatbot, published in <a href="https://doi.org/10.2196/76849" target="_blank" rel="noopener noreferrer">JMIR 2025</a>.</li>
             <li><b>CUHK Data Hack 2025</b> — 1st runner-up.</li>
           </ul>
           <p class="panel-foot"><a href="https://www.linkedin.com/in/jasontth" target="_blank" rel="noopener noreferrer">Full profile on LinkedIn ↗</a></p>
@@ -1212,7 +1212,6 @@
       legR: limbs.legR ? limbs.legR.rotation.x : 0
     };
     let stridePhase = 0;
-    let jumpQueued = false;
 
     rig.position.copy(player.position);
     scene.add(rig);
@@ -1291,7 +1290,7 @@
         tex.needsUpdate = true;
       };
       img.onerror = () => console.warn('hong kong flag svg failed to load');
-      img.src = './assets/hk-flag.svg?v=2';
+      img.src = './assets/hk-flag.svg?v=3';
       return tex;
     }
 
@@ -1752,10 +1751,6 @@
         event.preventDefault();
         keys.add(event.code);
       }
-      if (event.code === 'Space') {
-        event.preventDefault();
-        if (!event.repeat) jumpQueued = true;
-      }
       if (event.code === 'KeyE' && !event.repeat) {
         event.preventDefault();
         openCurrentPanel();
@@ -1837,29 +1832,16 @@
         }
       }
 
-      // lunar gravity: 1.62 m/s², so a hop hangs for about two seconds
+      // Stay on the surface. A short smooth keeps crater rims from popping the body
+      // up and down, and there is no jump.
       const rawGroundY = terrainHeight(player.position.x, player.position.z);
-      // ease the standing height so 0.8 m grid steps don't read as bumps
+      const groundFollow = 1 - Math.exp(-8 * dt);
       player.groundY = player.groundY === undefined
         ? rawGroundY
-        : player.groundY + (rawGroundY - player.groundY) * Math.min(1, 14 * dt);
-      const groundY = player.grounded ? rawGroundY : rawGroundY;
-      const wantsJump = !activePanel && (keys.has('Space') || jumpQueued);
-      if (wantsJump && player.grounded) {
-        player.verticalVelocity = 3.85;
-        player.grounded = false;
-        jumpQueued = false;
-      }
-      jumpQueued = false;
-      player.verticalVelocity -= 1.35 * dt;
-      player.position.y += player.verticalVelocity * dt;
-      if (player.position.y <= groundY) {
-        player.position.y = player.grounded ? player.groundY : groundY;
-        player.verticalVelocity = 0;
-        player.grounded = true;
-      } else {
-        player.grounded = false;
-      }
+        : player.groundY + (rawGroundY - player.groundY) * groundFollow;
+      player.position.y = player.groundY;
+      player.verticalVelocity = 0;
+      player.grounded = true;
       const horizontalSpeed = Math.hypot(player.velocity.x, player.velocity.z);
       const moving = inputLength > 0 && horizontalSpeed > 0.08;
       const walking = moving && player.grounded;
@@ -1988,26 +1970,17 @@
       const swing = THREE.MathUtils.clamp(planarSpeed / 2.4, 0, 1);
       stridePhase += dt * (1.6 + planarSpeed * 2.1);
 
-      // skipping gait: every stride is a little hop, feet tuck at the top of the arc
-      const hopCurve = Math.abs(Math.sin(stridePhase));
-      const airborne = reduceMotion ? 0 : 1 - Math.pow(1 - hopCurve, 2);
+      // Legs swing, but the body stays on the smoothed ground. No skip hop.
       if (limbs.legL && limbs.legR) {
         const stride = Math.sin(stridePhase);
-        const step = stride * 0.70 * swing;
-        const tuck = airborne * 0.42 * swing;
-        limbs.legL.rotation.x = limbBase.legL + step - tuck;
-        limbs.legR.rotation.x = limbBase.legR - step - tuck * 0.75;
-        if (limbs.armL) limbs.armL.rotation.x = limbBase.armL - step * 0.85 - tuck * 0.4;
-        if (limbs.armR) limbs.armR.rotation.x = limbBase.armR + step * 0.85 - tuck * 0.4;
-        if (!player.grounded) {
-          limbs.legL.rotation.x = limbBase.legL - 0.35;
-          limbs.legR.rotation.x = limbBase.legR - 0.20;
-        }
+        const step = stride * 0.55 * swing;
+        limbs.legL.rotation.x = limbBase.legL + step;
+        limbs.legR.rotation.x = limbBase.legR - step;
+        if (limbs.armL) limbs.armL.rotation.x = limbBase.armL - step * 0.7;
+        if (limbs.armR) limbs.armR.rotation.x = limbBase.armR + step * 0.7;
       }
-      astronaut.position.y = astronautBaseY + (player.grounded
-        ? airborne * 0.20 * swing
-        : 0);
-      astronaut.rotation.x = player.grounded ? -airborne * 0.10 * swing : 0;
+      astronaut.position.y = astronautBaseY;
+      astronaut.rotation.x = 0;
       if (limbs.torso) limbs.torso.rotation.z = Math.sin(stridePhase) * 0.03 * swing;
 
       // the dish scans slowly back and forth
