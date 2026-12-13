@@ -1,0 +1,6 @@
+{
+  "framework": null,
+  "installCommand": "",
+  "buildCommand": "mkdir -p dist && cp -a index.html assets vendor favicon.svg apple-touch-icon.png og.jpg .nojekyll dist/",
+  "outputDirectory": "dist"
+}
