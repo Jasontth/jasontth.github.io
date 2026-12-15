@@ -3,12 +3,12 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-  <meta name="theme-color" content="#030712">
-  <meta name="description" content="Jason Tsang — IT Trainee at Airport Authority Hong Kong and CUHK Data Science graduate. Explore an interactive futuristic SpaceX &amp; Tesla lunar outpost.">
+  <meta name="theme-color" content="#070e24">
+  <meta name="description" content="Jason Tsang — IT Trainee at Airport Authority Hong Kong and CUHK Data Science graduate. Explore a cute futuristic SpaceX &amp; Tesla moon diorama.">
   <meta name="author" content="Jason Tsang">
   <link rel="canonical" href="https://jasontth.com/">
   <meta property="og:title" content="Jason Tsang">
-  <meta property="og:description" content="IT Trainee at Airport Authority Hong Kong · CUHK Data Science (First Class). Futuristic Lunar Base 3D Portfolio.">
+  <meta property="og:description" content="IT Trainee at Airport Authority Hong Kong · CUHK Data Science (First Class). Playable 3D SpaceX &amp; Tesla Moon Diorama.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://jasontth.com/">
   <meta property="og:image" content="https://jasontth.com/og.jpg">
@@ -24,30 +24,30 @@
   <style>
     :root {
       color-scheme: dark;
-      --ink: #f8fbff;
-      --ink-soft: rgba(226, 238, 255, 0.82);
-      --ink-muted: rgba(168, 188, 218, 0.62);
-      --cyan: #38f2ff;
-      --emerald: #38ff9c;
-      --crimson: #ff3355;
-      --purple: #b48cff;
-      --btc: #f7a81b;
+      --ink: #fafdff;
+      --ink-soft: rgba(232, 242, 255, 0.85);
+      --ink-muted: rgba(182, 202, 232, 0.65);
+      --cyan: #58f4ff;
+      --mint: #58ffa8;
+      --crimson: #ff4a6e;
+      --lavender: #c29cff;
+      --btc: #ffbe38;
       --glass-body: linear-gradient(
         155deg,
-        rgba(9, 14, 26, 0.72) 0%,
-        rgba(5, 8, 17, 0.66) 100%
+        rgba(18, 30, 62, 0.62) 0%,
+        rgba(10, 18, 40, 0.54) 100%
       );
       --glass-sheen: linear-gradient(
         135deg,
-        rgba(255, 255, 255, 0.14) 0%,
-        rgba(56, 242, 255, 0.04) 45%,
-        rgba(255, 255, 255, 0.06) 100%
+        rgba(255, 255, 255, 0.18) 0%,
+        rgba(120, 235, 255, 0.06) 45%,
+        rgba(255, 224, 190, 0.08) 100%
       );
-      --glass-border: rgba(155, 224, 255, 0.24);
-      --glass-highlight: rgba(255, 255, 255, 0.34);
-      --glass-shadow: 0 24px 58px rgba(0, 4, 14, 0.65);
+      --glass-border: rgba(200, 234, 255, 0.3);
+      --glass-highlight: rgba(255, 255, 255, 0.44);
+      --glass-shadow: 0 22px 54px rgba(4, 9, 28, 0.52);
       --glass-noise: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)' opacity='0.4'/%3E%3C/svg%3E");
-      --font: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter", "Segoe UI", system-ui, sans-serif;
+      --font: "SF Pro Rounded", -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", system-ui, sans-serif;
       --mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
     }
 
@@ -65,7 +65,7 @@
       margin: 0;
       padding: 0;
       overflow: hidden;
-      background: #030712;
+      background: radial-gradient(circle at 50% 42%, #111f44 0%, #070e24 72%);
       overscroll-behavior: none;
     }
 
@@ -110,17 +110,17 @@
       cursor: grabbing;
     }
 
-    /* Futuristic Obsidian Glassmorphism Surface */
+    /* Frosted Glassmorphism Surface matching the 3D Frosted Glass Diorama */
     .glass {
       position: relative;
       background: var(--glass-body);
-      backdrop-filter: blur(22px) saturate(165%);
-      -webkit-backdrop-filter: blur(22px) saturate(165%);
-      border: 1px solid var(--glass-border);
+      backdrop-filter: blur(22px) saturate(172%);
+      -webkit-backdrop-filter: blur(22px) saturate(172%);
+      border: 1.5px solid var(--glass-border);
       box-shadow:
         var(--glass-shadow),
-        inset 0 1px 0 var(--glass-highlight),
-        inset 0 -1px 0 rgba(255, 255, 255, 0.06);
+        inset 0 1.5px 0 var(--glass-highlight),
+        inset 0 -1px 0 rgba(255, 255, 255, 0.08);
       overflow: hidden;
     }
 
@@ -130,7 +130,7 @@
       inset: 0;
       background-image: var(--glass-noise);
       background-size: 120px 120px;
-      opacity: 0.038;
+      opacity: 0.04;
       pointer-events: none;
       mix-blend-mode: overlay;
     }
@@ -148,98 +148,57 @@
       z-index: 1;
     }
 
-    /* Rocket Launch Preloader */
-    #loader {
+    /* Live-3D Aligned Translucent Loading Pill (NEVER hides the actual 3D landing scene!) */
+    #load-pill {
       position: fixed;
-      inset: 0;
-      z-index: 99;
+      left: 50%;
+      bottom: max(28px, env(safe-area-inset-bottom));
+      transform: translateX(-50%);
+      z-index: 14;
       display: flex;
       flex-direction: column;
       align-items: center;
-      justify-content: center;
-      background: radial-gradient(circle at 50% 42%, #0c1730 0%, #030712 72%);
-      transition: opacity 0.5s ease, visibility 0.5s ease;
+      gap: 8px;
+      padding: 12px 20px;
+      border-radius: 999px;
+      min-width: 260px;
+      transition: opacity 0.45s ease, transform 0.45s ease, visibility 0.45s ease;
     }
 
-    #loader.done {
+    #load-pill.done {
       opacity: 0;
       visibility: hidden;
+      transform: translate(-50%, 14px);
       pointer-events: none;
     }
 
-    .loader-rocket-wrap {
-      position: relative;
-      width: 112px;
-      height: 152px;
-      display: grid;
-      place-items: center;
-      margin-bottom: 18px;
-    }
-
-    .loader-stars {
-      position: absolute;
-      inset: -14px;
-      border-radius: 50%;
-      background:
-        radial-gradient(1.5px 1.5px at 18% 22%, #ffffff 90%, transparent),
-        radial-gradient(2px 2px at 82% 28%, #38f2ff 90%, transparent),
-        radial-gradient(1.5px 1.5px at 26% 78%, #38ff9c 90%, transparent),
-        radial-gradient(2px 2px at 74% 84%, #ffffff 90%, transparent);
-      animation: starDrift 1.4s linear infinite;
-    }
-
-    @keyframes starDrift {
-      0% { transform: translateY(-10px); opacity: 0.35; }
-      50% { opacity: 1; }
-      100% { transform: translateY(14px); opacity: 0.35; }
-    }
-
-    .loader-svg {
-      width: 72px;
-      height: 120px;
-      animation: rocketThrust 0.9s ease-in-out infinite alternate;
-      filter: drop-shadow(0 0 18px rgba(56, 242, 255, 0.45));
-    }
-
-    @keyframes rocketThrust {
-      0% { transform: translateY(3px); }
-      100% { transform: translateY(-5px); }
-    }
-
-    .loader-flame {
-      transform-origin: 36px 90px;
-      animation: flamePulse 0.18s ease-in-out infinite alternate;
-    }
-
-    @keyframes flamePulse {
-      0% { transform: scaleY(0.86) scaleX(0.92); opacity: 0.85; }
-      100% { transform: scaleY(1.16) scaleX(1.06); opacity: 1; }
-    }
-
-    .loader-telemetry {
+    .load-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
       font-family: var(--mono);
-      font-size: 11.5px;
-      letter-spacing: 0.14em;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
       text-transform: uppercase;
       color: var(--cyan);
-      margin-bottom: 10px;
     }
 
-    .loader-track {
-      width: 220px;
-      height: 4px;
+    .load-track {
+      width: 210px;
+      height: 5px;
       border-radius: 999px;
-      background: rgba(255, 255, 255, 0.12);
+      background: rgba(255, 255, 255, 0.14);
       overflow: hidden;
     }
 
-    #loader-bar {
-      width: 12%;
+    #load-bar {
+      width: 14%;
       height: 100%;
       border-radius: 999px;
-      background: linear-gradient(90deg, var(--cyan), var(--emerald));
-      box-shadow: 0 0 12px rgba(56, 242, 255, 0.8);
-      transition: width 0.25s ease;
+      background: linear-gradient(90deg, var(--cyan), var(--mint));
+      box-shadow: 0 0 12px rgba(88, 244, 255, 0.8);
+      transition: width 0.22s ease;
     }
 
     /* HUD */
@@ -296,7 +255,7 @@
     .brand-sep {
       width: 1px;
       height: 12px;
-      background: rgba(255, 255, 255, 0.22);
+      background: rgba(255, 255, 255, 0.24);
     }
 
     .brand-role {
@@ -310,9 +269,9 @@
       font-weight: 700;
       padding: 2px 9px;
       border-radius: 999px;
-      background: rgba(247, 168, 27, 0.16);
-      border: 1px solid rgba(247, 168, 27, 0.5);
-      color: #ffd97d;
+      background: rgba(255, 190, 56, 0.18);
+      border: 1px solid rgba(255, 198, 86, 0.52);
+      color: #ffe399;
     }
 
     .replay-btn {
@@ -321,15 +280,15 @@
       display: grid;
       place-items: center;
       border-radius: 50%;
-      border: 1px solid rgba(56, 242, 255, 0.34);
-      background: rgba(56, 242, 255, 0.12);
+      border: 1px solid rgba(88, 244, 255, 0.36);
+      background: rgba(88, 244, 255, 0.14);
       font-size: 12px;
       padding: 0;
       transition: transform 0.18s ease, background 0.18s ease;
     }
 
     .replay-btn:hover {
-      background: rgba(56, 242, 255, 0.25);
+      background: rgba(88, 244, 255, 0.28);
       transform: scale(1.06);
     }
 
@@ -357,7 +316,7 @@
     }
 
     .nav-btn:hover {
-      background: rgba(255, 255, 255, 0.1);
+      background: rgba(255, 255, 255, 0.12);
       color: var(--ink);
     }
 
@@ -366,8 +325,8 @@
     }
 
     .nav-btn.active {
-      background: rgba(56, 242, 255, 0.16);
-      border-color: rgba(56, 242, 255, 0.48);
+      background: rgba(88, 244, 255, 0.18);
+      border-color: rgba(88, 244, 255, 0.52);
       color: #ffffff;
     }
 
@@ -380,9 +339,9 @@
     }
 
     .nav-btn[data-goto="WORK"] .nav-dot { background: var(--cyan); }
-    .nav-btn[data-goto="EDUCATION"] .nav-dot { background: var(--emerald); }
+    .nav-btn[data-goto="EDUCATION"] .nav-dot { background: var(--mint); }
     .nav-btn[data-goto="PROJECTS"] .nav-dot { background: var(--crimson); }
-    .nav-btn[data-goto="CONTACT"] .nav-dot { background: var(--purple); }
+    .nav-btn[data-goto="CONTACT"] .nav-dot { background: var(--lavender); }
 
     .nav-btn.active .nav-dot,
     .nav-btn.visited .nav-dot {
@@ -412,11 +371,11 @@
       letter-spacing: 0.06em;
       text-transform: uppercase;
       color: var(--ink);
-      background: rgba(7, 11, 22, 0.68);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      border: 1px solid rgba(155, 224, 255, 0.26);
-      box-shadow: 0 10px 26px rgba(0, 4, 14, 0.45);
+      background: rgba(14, 24, 52, 0.66);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1.5px solid rgba(200, 234, 255, 0.28);
+      box-shadow: 0 10px 26px rgba(4, 9, 28, 0.42);
       pointer-events: auto;
       transform: translate3d(-50%, -100%, 0);
       transition: opacity 0.25s ease, border-color 0.2s ease, background 0.2s ease;
@@ -424,8 +383,8 @@
     }
 
     .station-tag:hover {
-      background: rgba(14, 24, 46, 0.84);
-      border-color: rgba(56, 242, 255, 0.6);
+      background: rgba(22, 36, 74, 0.84);
+      border-color: rgba(88, 244, 255, 0.65);
     }
 
     .station-tag .dot {
@@ -435,8 +394,8 @@
     }
 
     .station-tag.active {
-      border-color: rgba(255, 255, 255, 0.72);
-      background: rgba(18, 30, 56, 0.88);
+      border-color: rgba(255, 255, 255, 0.78);
+      background: rgba(24, 40, 82, 0.88);
     }
 
     /* Controls Pill & Toast */
@@ -455,15 +414,15 @@
     }
 
     #controls-hint.faded {
-      opacity: 0.52;
+      opacity: 0.54;
     }
 
     #controls-hint kbd {
       display: inline-block;
       padding: 1px 6px;
       border-radius: 6px;
-      background: rgba(255, 255, 255, 0.12);
-      border: 1px solid rgba(255, 255, 255, 0.24);
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.26);
       font-family: var(--mono);
       font-size: 10.5px;
       font-weight: 700;
@@ -481,7 +440,7 @@
       font-family: var(--mono);
       font-size: 12px;
       font-weight: 700;
-      color: #ffe28c;
+      color: #ffe8a3;
       opacity: 0;
       pointer-events: none;
       transition: opacity 0.28s ease, transform 0.34s cubic-bezier(0.22, 1, 0.36, 1);
@@ -492,7 +451,7 @@
       transform: translate(-50%, 0) scale(1);
     }
 
-    /* Futuristic Station Info Glass Card */
+    /* Frosted Glass Station Card */
     #panel-wrap {
       position: fixed;
       left: 50%;
@@ -526,14 +485,14 @@
       font-weight: 800;
       letter-spacing: 0.05em;
       text-transform: uppercase;
-      color: #040914;
+      color: #061022;
       background: var(--cyan);
-      border: 1.5px solid rgba(255, 255, 255, 0.72);
-      box-shadow: 0 8px 20px rgba(0, 8, 22, 0.45);
+      border: 1.5px solid rgba(255, 255, 255, 0.78);
+      box-shadow: 0 8px 20px rgba(4, 10, 28, 0.42);
     }
 
     #station-panel {
-      border-radius: 24px;
+      border-radius: 26px;
       padding: 22px 22px 16px;
     }
 
@@ -567,8 +526,8 @@
       display: grid;
       place-items: center;
       border-radius: 50%;
-      border: 1px solid rgba(255, 255, 255, 0.24);
-      background: rgba(255, 255, 255, 0.09);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      background: rgba(255, 255, 255, 0.1);
       color: var(--ink);
       font-size: 16px;
       line-height: 1;
@@ -576,7 +535,7 @@
     }
 
     .panel-close:hover {
-      background: rgba(255, 255, 255, 0.2);
+      background: rgba(255, 255, 255, 0.22);
     }
 
     .panel-list {
@@ -590,9 +549,9 @@
 
     .panel-item {
       padding: 10px 13px;
-      border-radius: 14px;
-      background: rgba(255, 255, 255, 0.06);
-      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.16);
       font-size: 13px;
       line-height: 1.4;
       color: var(--ink-soft);
@@ -610,7 +569,7 @@
       color: var(--cyan);
       text-decoration: none;
       font-weight: 600;
-      border-bottom: 1px solid rgba(56, 242, 255, 0.35);
+      border-bottom: 1px solid rgba(88, 244, 255, 0.4);
     }
 
     .panel-foot {
@@ -623,12 +582,12 @@
     }
 
     .panel-foot a {
-      color: #ffd97d;
+      color: #ffe399;
       text-decoration: none;
       font-weight: 600;
     }
 
-    /* Welcome Overlay */
+    /* Welcome Overlay (fades smoothly in once live-3D assembly finishes!) */
     #welcome {
       position: fixed;
       inset: 0;
@@ -636,8 +595,17 @@
       display: grid;
       place-items: center;
       padding: 20px;
-      background: radial-gradient(circle at 50% 45%, rgba(4, 10, 22, 0.14), rgba(2, 5, 14, 0.56));
-      transition: opacity 0.38s ease, visibility 0.38s ease;
+      background: radial-gradient(circle at 50% 45%, rgba(8, 16, 36, 0.08), rgba(4, 10, 26, 0.42));
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition: opacity 0.42s ease, visibility 0.42s ease;
+    }
+
+    #welcome.ready {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
     }
 
     #welcome.dismissed {
@@ -648,7 +616,7 @@
 
     .welcome-card {
       width: min(440px, 100%);
-      border-radius: 28px;
+      border-radius: 30px;
       padding: 26px 26px 22px;
     }
 
@@ -664,8 +632,8 @@
       letter-spacing: 0.05em;
       text-transform: uppercase;
       color: var(--cyan);
-      background: rgba(56, 242, 255, 0.12);
-      border: 1px solid rgba(56, 242, 255, 0.36);
+      background: rgba(88, 244, 255, 0.14);
+      border: 1px solid rgba(88, 244, 255, 0.4);
       margin-bottom: 12px;
     }
 
@@ -694,12 +662,12 @@
     #enter-btn {
       padding: 11px 22px;
       border-radius: 999px;
-      border: 1px solid rgba(255, 255, 255, 0.5);
-      background: linear-gradient(135deg, #5ff6ff 0%, #38ff9c 100%);
-      color: #030a14;
+      border: 1.5px solid rgba(255, 255, 255, 0.6);
+      background: linear-gradient(135deg, #74f6ff 0%, #64ffb0 100%);
+      color: #051022;
       font-size: 14px;
       font-weight: 800;
-      box-shadow: 0 12px 28px rgba(56, 242, 255, 0.34);
+      box-shadow: 0 12px 28px rgba(88, 244, 255, 0.34);
       transition: transform 0.16s ease, filter 0.16s ease;
     }
 
@@ -731,11 +699,11 @@
       width: 100%;
       height: 100%;
       border-radius: 50%;
-      background: rgba(8, 14, 28, 0.56);
+      background: rgba(14, 24, 52, 0.56);
       backdrop-filter: blur(14px);
       -webkit-backdrop-filter: blur(14px);
-      border: 1.5px solid rgba(155, 224, 255, 0.3);
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22), 0 14px 32px rgba(0, 4, 14, 0.45);
+      border: 1.5px solid rgba(200, 234, 255, 0.34);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25), 0 14px 32px rgba(4, 9, 28, 0.45);
     }
 
     #joystick-knob {
@@ -747,9 +715,9 @@
       margin-left: -22px;
       margin-top: -22px;
       border-radius: 50%;
-      background: radial-gradient(circle at 32% 30%, #ffffff 0%, #7ff6ff 58%, #28c8e6 100%);
-      border: 1.5px solid rgba(255, 255, 255, 0.85);
-      box-shadow: 0 6px 16px rgba(56, 242, 255, 0.35);
+      background: radial-gradient(circle at 32% 30%, #ffffff 0%, #86f6ff 58%, #34ccee 100%);
+      border: 1.5px solid rgba(255, 255, 255, 0.88);
+      box-shadow: 0 6px 16px rgba(88, 244, 255, 0.36);
       transform: translate3d(0, 0, 0);
       pointer-events: none;
     }
@@ -840,31 +808,16 @@
   </style>
 </head>
 <body>
-  <!-- Instant Rocket Launch Preloader -->
-  <div id="loader" aria-live="polite">
-    <div class="loader-rocket-wrap">
-      <div class="loader-stars"></div>
-      <svg class="loader-svg" viewBox="0 0 72 120" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-        <!-- Raptor Plasma Exhaust -->
-        <path class="loader-flame" d="M36 89 C27 97 30 112 36 118 C42 112 45 97 36 89 Z" fill="#38f2ff"/>
-        <path class="loader-flame" d="M36 89 C32 95 33 105 36 110 C39 105 40 95 36 89 Z" fill="#ffffff"/>
-        <!-- Aft Aero Flaps -->
-        <path d="M22 70 L14 84 L23 86 Z" fill="#1b2434" stroke="#88f4ff" stroke-width="1"/>
-        <path d="M50 70 L58 84 L49 86 Z" fill="#1b2434" stroke="#88f4ff" stroke-width="1"/>
-        <!-- Starship Hull -->
-        <path d="M36 8 C26 24 23 38 23 88 L49 88 C49 38 46 24 36 8 Z" fill="#e8eff8" stroke="#ffffff" stroke-width="1.4"/>
-        <path d="M36 8 C44 24 46 38 46 88 L49 88 C49 38 46 24 36 8 Z" fill="#161c28"/>
-        <!-- Forward Flaps & Telemetry Window -->
-        <path d="M25 32 L18 40 L25 43 Z" fill="#1b2434"/>
-        <path d="M47 32 L54 40 L47 43 Z" fill="#1b2434"/>
-        <circle cx="36" cy="40" r="4.5" fill="#0d1b30" stroke="#38f2ff" stroke-width="1.5"/>
-      </svg>
-    </div>
-    <div class="loader-telemetry" id="loader-status">IGNITION SEQUENCE START</div>
-    <div class="loader-track"><div id="loader-bar"></div></div>
-  </div>
+  <canvas id="scene" tabindex="0" aria-label="Jason Tsang cute futuristic SpaceX and Tesla moon diorama"></canvas>
 
-  <canvas id="scene" tabindex="0" aria-label="Jason Tsang futuristic SpaceX and Tesla lunar outpost"></canvas>
+  <!-- Live-3D Aligned Frosted-Glass Loading Telemetry Pill -->
+  <div id="load-pill" class="glass" aria-live="polite">
+    <div class="load-row">
+      <span class="status-led" aria-hidden="true"></span>
+      <span id="load-status">APPROACHING LUNAR ORBIT</span>
+    </div>
+    <div class="load-track"><div id="load-bar"></div></div>
+  </div>
 
   <div id="hud">
     <header id="topbar">
@@ -887,8 +840,8 @@
     <div id="station-markers" aria-hidden="true"></div>
 
     <div id="controls-hint" class="glass">
-      <span><kbd>WASD</kbd> move</span>
-      <span><kbd>Shift</kbd> sprint</span>
+      <span><kbd>WASD</kbd> stroll</span>
+      <span><kbd>Shift</kbd> dash</span>
       <span>·</span>
       <span>Drag to orbit</span>
     </div>
@@ -903,7 +856,7 @@
   </div>
   <div id="touch-hint" class="glass">Drag sky to look</div>
 
-  <!-- Obsidian Glass Station Info Panel -->
+  <!-- Frosted Glass Station Info Panel -->
   <div id="panel-wrap" role="dialog" aria-modal="false" aria-labelledby="panel-title">
     <div id="panel-pill">Work · Starship Pad</div>
     <section id="station-panel" class="glass">
@@ -924,9 +877,9 @@
 
   <div id="welcome" role="dialog" aria-modal="true" aria-labelledby="welcome-title">
     <div class="welcome-card glass">
-      <div class="welcome-pill">Lunar Base · Hong Kong</div>
+      <div class="welcome-pill">Moon Outpost · Hong Kong</div>
       <h1 id="welcome-title">Jason Tsang</h1>
-      <p class="welcome-sub">IT Trainee at Airport Authority Hong Kong &amp; CUHK Data Science graduate (First Class). Explore the SpaceX &amp; Tesla lunar outpost.</p>
+      <p class="welcome-sub">IT Trainee at Airport Authority Hong Kong &amp; CUHK Data Science graduate (First Class). Stroll around my mini SpaceX &amp; Tesla moon base.</p>
       <div class="welcome-actions">
         <button id="enter-btn" type="button">Enter Base</button>
         <span class="welcome-meta">4 stations · 5 Bitcoins</span>
@@ -937,7 +890,6 @@
   <script type="module">
     import * as THREE from './vendor/three.module.js';
     import {
-      mulberry32,
       createSpaceStudioEnvMap,
       createMaterialLibrary,
       createLunarBaseTerrain,
@@ -955,22 +907,28 @@
       createSpaceSky
     } from './assets/models.js';
 
-    const loaderEl = document.getElementById('loader');
-    const loaderStatusEl = document.getElementById('loader-status');
-    const loaderBarEl = document.getElementById('loader-bar');
+    const loadPillEl = document.getElementById('load-pill');
+    const loadStatusEl = document.getElementById('load-status');
+    const loadBarEl = document.getElementById('load-bar');
     const nextFrame = () => new Promise((r) => requestAnimationFrame(r));
     function setLoadProgress(pct, msg) {
-      loaderBarEl.style.width = `${pct}%`;
-      loaderStatusEl.textContent = msg;
+      loadBarEl.style.width = `${pct}%`;
+      loadStatusEl.textContent = msg;
     }
 
-    // ---------- 4 Futuristic Base Modules (Concise Portfolio Content) ----------
+    function easeOutBack(x) {
+      const c1 = 1.70158;
+      const c3 = c1 + 1;
+      return 1 + c3 * Math.pow(x - 1, 3) + c1 * Math.pow(x - 1, 2);
+    }
+
+    // ---------- 4 Cozy Glassmorphism Outpost Stations ----------
     const STATIONS = [
       {
         id: 'WORK',
         label: 'Work',
-        pill: 'Work · Starship Complex',
-        pillColor: '#38f2ff',
+        pill: 'Work · Starship Pad',
+        pillColor: '#58f4ff',
         title: 'Work',
         lede: 'IT Trainee at Airport Authority Hong Kong (2025 intake).',
         entries: [
@@ -981,13 +939,13 @@
         colliderR: 2.35,
         enterDist: 4.1,
         exitDist: 5.0,
-        labelHeight: 4.4
+        labelHeight: 4.25
       },
       {
         id: 'EDUCATION',
         label: 'Education',
         pill: 'Education · Data Observatory',
-        pillColor: '#38ff9c',
+        pillColor: '#58ffa8',
         title: 'Education',
         lede: 'BSc Data Science & Policy Studies, First Class Honours.',
         entries: [
@@ -1003,8 +961,8 @@
       {
         id: 'PROJECTS',
         label: 'Projects',
-        pill: 'Projects · Tesla Cyber Lab',
-        pillColor: '#ff3355',
+        pill: 'Projects · Glass Cyber Lab',
+        pillColor: '#ff5276',
         title: 'Projects',
         lede: 'Applied data science, language models, and interactive builds.',
         entries: [
@@ -1013,16 +971,16 @@
           { title: 'Interactive Web', text: 'Playable 3D worlds and clean data interfaces.' }
         ],
         pos: new THREE.Vector3(-7.6, 0, 5.6),
-        colliderR: 2.45,
+        colliderR: 2.25,
         enterDist: 4.3,
         exitDist: 5.2,
-        labelHeight: 3.6
+        labelHeight: 2.85
       },
       {
         id: 'CONTACT',
         label: 'Contact',
-        pill: 'Contact · Starlink Array',
-        pillColor: '#b48cff',
+        pill: 'Contact · Starlink Dome',
+        pillColor: '#c29cff',
         title: 'Contact',
         lede: 'Open to conversations in project management and data.',
         entries: [
@@ -1031,10 +989,10 @@
           { title: 'GitHub', href: 'https://github.com/Jasontth', text: 'github.com/Jasontth', external: true }
         ],
         pos: new THREE.Vector3(7.6, 0, 5.6),
-        colliderR: 2.3,
+        colliderR: 2.25,
         enterDist: 4.1,
         exitDist: 5.0,
-        labelHeight: 4.2
+        labelHeight: 3.2
       }
     ];
 
@@ -1043,7 +1001,7 @@
       const isCoarsePointer = window.matchMedia('(pointer: coarse)').matches || 'ontouchstart' in window;
       if (isCoarsePointer) document.body.classList.add('touch-mode');
 
-      setLoadProgress(15, 'INITIALIZING TELEMETRY...');
+      setLoadProgress(20, 'RENDERING LUNAR HORIZON...');
       await nextFrame();
 
       const renderer = new THREE.WebGLRenderer({
@@ -1054,7 +1012,7 @@
       });
       renderer.outputColorSpace = THREE.SRGBColorSpace;
       renderer.toneMapping = THREE.ACESFilmicToneMapping;
-      renderer.toneMappingExposure = 1.15;
+      renderer.toneMappingExposure = 1.08;
 
       const gl = renderer.getContext();
       const dbg = gl.getExtension('WEBGL_debug_renderer_info');
@@ -1074,18 +1032,18 @@
       renderer.setSize(window.innerWidth, window.innerHeight, false);
 
       const scene = new THREE.Scene();
-      scene.background = new THREE.Color(0x030712);
-      scene.fog = new THREE.FogExp2(0x060b18, 0.0082);
+      scene.background = new THREE.Color(0x070e24);
+      scene.fog = new THREE.FogExp2(0x111e3e, 0.0068);
       const envTex = createSpaceStudioEnvMap(renderer);
 
       const camera = new THREE.PerspectiveCamera(44, window.innerWidth / window.innerHeight, 0.2, 360);
 
-      // Bright Crisp Lunar Sun + Cool Space Fill + Cyber Neon Rim + Plaza Practical Light
-      const hemiLight = new THREE.HemisphereLight(0xd6ecff, 0x3b4a68, 1.1);
+      // Dreamy 3-Point Studio + Cozy Moonlight Diorama Rig
+      const hemiLight = new THREE.HemisphereLight(0xcbe0ff, 0x3c4368, 0.95);
       scene.add(hemiLight);
 
-      const moonSun = new THREE.DirectionalLight(0xffffff, 3.1);
-      moonSun.position.set(18, 22, 16);
+      const moonSun = new THREE.DirectionalLight(0xfff6ea, 2.55);
+      moonSun.position.set(18, 24, 16);
       moonSun.castShadow = true;
       const shadowRes = (isCoarsePointer || isSoftwareGL) ? 1024 : 2048;
       moonSun.shadow.mapSize.set(shadowRes, shadowRes);
@@ -1096,35 +1054,59 @@
       moonSun.shadow.camera.top = 16;
       moonSun.shadow.camera.bottom = -16;
       moonSun.shadow.bias = -0.0004;
-      moonSun.shadow.normalBias = 0.028;
-      moonSun.shadow.radius = 2.0;
+      moonSun.shadow.normalBias = 0.025;
+      moonSun.shadow.radius = 2.2;
       scene.add(moonSun);
 
-      const backRim = new THREE.DirectionalLight(0x38e8ff, 1.15);
-      backRim.position.set(-18, 12, -20);
+      const backRim = new THREE.DirectionalLight(0x64e2ff, 1.15);
+      backRim.position.set(-18, 12, -22);
       scene.add(backRim);
 
-      const plazaLight = new THREE.PointLight(0x5ef2ff, 2.8, 14, 1.5);
-      plazaLight.position.set(0, 3.0, 0.2);
+      const plazaLight = new THREE.PointLight(0xffe0b0, 2.2, 15, 1.5);
+      plazaLight.position.set(0, 3.2, 0.5);
       scene.add(plazaLight);
 
-      setLoadProgress(40, 'SYNTHESIZING PBR SURFACES...');
-      await nextFrame();
-      const mats = createMaterialLibrary(envTex);
+      // Camera starts framed cleanly on the live moon right away!
+      const playerPos = new THREE.Vector3(0, 0, 1.1);
+      const playerVel = new THREE.Vector3();
+      let playerYaw = 0;
+      let playerSpeed = 0;
 
-      setLoadProgress(65, 'DEPLOYING LUNAR OUTPOST...');
-      await nextFrame();
-      const spaceSky = createSpaceSky();
+      const defaultCamDist = () => (window.innerWidth < 680 ? 16.5 : 12.6);
+      let camYaw = 0;
+      let targetCamYaw = 0;
+      let camPitch = 0.34;
+      let targetCamPitch = camPitch;
+      let camDist = defaultCamDist();
+      let targetCamDist = camDist;
+      const camLook = new THREE.Vector3(0, 1.35, 0.7);
+      camera.position.set(0, camLook.y + Math.sin(camPitch) * camDist, camLook.z + Math.cos(camPitch) * camDist);
+      camera.lookAt(camLook);
+
+      // Build Materials, Cosmic Sky & Sculpted Crater Moon -> Render Frame 1 LIVE!
+      const mats = createMaterialLibrary(envTex);
+      const spaceSky = createSpaceSky(mats);
       scene.add(spaceSky.group);
 
       const terrain = createLunarBaseTerrain(mats);
       scene.add(terrain.group);
 
+      renderer.render(scene, camera);
+      setLoadProgress(36, 'LANDING GLASS BASE MODULES...');
+      await nextFrame();
+
+      const popItems = [];
+      function registerPop(obj, delaySec) {
+        obj.scale.setScalar(0.001);
+        popItems.push({ obj, delay: delaySec, t: 0, done: false });
+      }
+
       const colliders = [];
       const stationUpdaters = [];
       let starshipStation = null;
 
-      for (const st of STATIONS) {
+      for (let i = 0; i < STATIONS.length; i++) {
+        const st = STATIONS[i];
         let built;
         if (st.id === 'WORK') {
           built = createStarshipStation(mats);
@@ -1136,56 +1118,74 @@
         } else {
           built = createStarlinkStation(mats);
         }
-
         built.group.position.copy(st.pos);
-        built.group.rotation.y = Math.atan2(-st.pos.x, -st.pos.z) * 0.25;
+        built.group.rotation.y = Math.atan2(-st.pos.x, -st.pos.z) * 0.24;
         scene.add(built.group);
+        if (st.id !== 'WORK') registerPop(built.group, i * 0.08);
         stationUpdaters.push({ id: st.id, update: built.update });
         colliders.push({ x: st.pos.x, z: st.pos.z, r: st.colliderR });
       }
 
-      setLoadProgress(85, 'ASSEMBLING TESLA FLEET & CREW...');
+      // Begin live Starship propulsive descent from orbit during loading!
+      let landingProgress = 0.05;
+      let initialTouchdownDone = false;
+      const landingDuration = 2.1;
+      if (starshipStation) starshipStation.setLandingProgress(landingProgress);
+
+      if (isSoftwareGL) renderer.shadowMap.needsUpdate = true;
+      renderer.render(scene, camera);
+      setLoadProgress(50, 'DEPLOYING TESLA FLEET...');
       await nextFrame();
 
-      // Tesla Cybertruck parked proudly outside Cyber Garage
+      // Cute Stylized Tesla Cybertruck outside Cyber Lab
       const cybertruck = createTeslaCybertruck(mats);
-      cybertruck.position.set(-4.8, 0, 3.6);
+      cybertruck.position.set(-4.55, 0, 2.25);
       cybertruck.rotation.y = 0.72;
       scene.add(cybertruck);
-      colliders.push({ x: -4.8, z: 3.6, r: 1.45 });
+      registerPop(cybertruck, 0.14);
+      colliders.push({ x: -4.55, z: 2.25, r: 1.15 });
 
-      // Tesla Model 3 Highland + V4 Supercharger Monolith
+      // Cute Stylized Tesla Model 3 + V4 Supercharger
       const model3 = createTeslaModel3(mats);
-      model3.position.set(4.6, 0, 2.4);
-      model3.rotation.y = -0.68;
+      model3.position.set(4.65, 0, 2.15);
+      model3.rotation.y = -0.72;
       scene.add(model3);
-      colliders.push({ x: 4.6, z: 2.4, r: 1.35 });
+      registerPop(model3, 0.22);
+      colliders.push({ x: 4.65, z: 2.15, r: 1.15 });
 
-      // Tesla Optimus Gen 2 Robot on plaza rim
+      // Cute Chibi Tesla Bot (Optimus Mini) on plaza rim
       const optimus = createTeslaOptimus(mats);
-      optimus.group.position.set(2.35, 0, -1.85);
+      optimus.group.position.set(2.45, 0, -1.75);
       optimus.group.rotation.y = -0.45;
       scene.add(optimus.group);
-      colliders.push({ x: 2.35, z: -1.85, r: 0.55 });
+      registerPop(optimus.group, 0.28);
+      colliders.push({ x: 2.45, z: -1.75, r: 0.55 });
 
-      // Futuristic Hong Kong Bauhinia Flag
+      // Hong Kong Bauhinia Flag
       const hkFlag = createHKFlag(mats);
-      hkFlag.group.position.set(-2.35, 0, -1.85);
+      hkFlag.group.position.set(-2.45, 0, -1.8);
       hkFlag.group.rotation.y = 0.25;
       scene.add(hkFlag.group);
-      colliders.push({ x: -2.35, z: -1.85, r: 0.55 });
+      registerPop(hkFlag.group, 0.25);
+      colliders.push({ x: -2.45, z: -1.8, r: 0.55 });
+
+      if (isSoftwareGL) renderer.shadowMap.needsUpdate = true;
+      renderer.render(scene, camera);
+      setLoadProgress(60, 'ASTRONAUT & JADE RABBIT READY...');
+      await nextFrame();
 
       // Hopping Chinese Jade Moon Rabbit (玉兔)
       const rabbit = createMoonRabbit(mats);
       scene.add(rabbit.group);
+      registerPop(rabbit.group, 0.32);
 
-      // 5 Spinning Metallic-Gold 3D Bitcoin Collectibles
+      // 5 Spinning Gold 3D Bitcoins (₿)
       const btcCoords = [
-        [-4.4, -2.6],
-        [4.4, -2.6],
+        [-4.4, -2.5],
+        [4.4, -2.5],
         [0.0, -7.8],
-        [-2.0, 6.2],
-        [2.0, 6.2]
+        [-2.0, 6.1],
+        [2.0, 6.1]
       ];
       const collectibles = [];
       for (let i = 0; i < btcCoords.length; i++) {
@@ -1193,33 +1193,15 @@
         const btc = createBitcoinCoin(mats, i * 1.1);
         btc.group.position.set(bx, 0, bz);
         scene.add(btc.group);
+        registerPop(btc.group, 0.34 + i * 0.04);
         collectibles.push({ coin: btc, x: bx, z: bz, collected: false });
       }
       let bitcoinsCollected = 0;
 
-      // Playable Realistic SpaceX EVA Astronaut
+      // Playable Chubby Chibi SpaceX Astronaut
       const astronaut = createSpaceXAstronaut(mats);
       scene.add(astronaut.group);
-
-      // Landing Burn State
-      let landingProgress = 0;
-      const landingDuration = 2.2;
-      if (starshipStation) starshipStation.setLandingProgress(0);
-
-      // Player & Camera State
-      const playerPos = new THREE.Vector3(0, 0, 1.2);
-      const playerVel = new THREE.Vector3();
-      let playerYaw = 0;
-      let playerSpeed = 0;
-
-      const defaultCamDist = () => (window.innerWidth < 680 ? 17.0 : 12.8);
-      let camYaw = 0;
-      let targetCamYaw = 0;
-      let camPitch = 0.33;
-      let targetCamPitch = camPitch;
-      let camDist = defaultCamDist();
-      let targetCamDist = camDist;
-      const camLook = new THREE.Vector3(0, 1.45, 0.8);
+      registerPop(astronaut.group, 0.3);
 
       let autoWalkTarget = null;
 
@@ -1280,6 +1262,7 @@
       function dismissWelcome() {
         if (!welcomeOpen) return;
         welcomeOpen = false;
+        welcomeEl.classList.remove('ready');
         welcomeEl.classList.add('dismissed');
         canvas.focus({ preventScroll: true });
       }
@@ -1357,7 +1340,7 @@
       }
       panelClose.addEventListener('click', () => closeStationPanel(true));
 
-      // ---------- Controls (WASD / Arrows / Shift / Drag / Pinch / Touch Joystick) ----------
+      // ---------- Input Controls (WASD / Arrows / Shift / Drag / Pinch / Touch Joystick) ----------
       const keys = new Set();
       const MOVE_KEYS = new Set(['KeyW', 'KeyA', 'KeyS', 'KeyD', 'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight']);
 
@@ -1517,10 +1500,32 @@
       function stepPhysics(dt) {
         simTime += dt;
 
-        // Advance Starship Landing Burn smoothly
+        // Live spring-pop assembly animations aligned with initial landing!
+        for (const item of popItems) {
+          if (item.done) continue;
+          item.t += dt;
+          if (item.t < item.delay) continue;
+          const p = Math.min(1, (item.t - item.delay) / 0.52);
+          item.obj.scale.setScalar(Math.max(0.001, easeOutBack(p)));
+          if (p >= 1) {
+            item.obj.scale.setScalar(1);
+            item.done = true;
+          }
+        }
+
+        // Advance Starship Landing Burn smoothly & sync initial live-3D load pill directly to touchdown!
         if (landingProgress < 1) {
           landingProgress = Math.min(1, landingProgress + dt / landingDuration);
           if (starshipStation) starshipStation.setLandingProgress(landingProgress);
+          if (!initialTouchdownDone) {
+            const pct = Math.round(62 + landingProgress * 38);
+            setLoadProgress(pct, landingProgress < 0.92 ? `STARSHIP LANDING BURN · ${pct}%` : 'STARSHIP TOUCHDOWN');
+            if (landingProgress >= 0.94) {
+              initialTouchdownDone = true;
+              loadPillEl.classList.add('done');
+              if (welcomeOpen) welcomeEl.classList.add('ready');
+            }
+          }
         }
 
         let ix = joyVec.x;
@@ -1556,28 +1561,38 @@
             autoWalkTarget = null;
           } else {
             vDesired.set(dx / dist, 0, dz / dist);
-            // Smooth circular obstacle tangent avoidance
+            let bestC = null;
+            let bestMargin = Infinity;
             for (let i = 0; i < colliders.length; i++) {
               const c = colliders[i];
               const cdx = c.x - playerPos.x;
               const cdz = c.z - playerPos.z;
               const cd = Math.hypot(cdx, cdz);
-              const avoidR = c.r + PLAYER_R + 0.85;
+              const avoidR = c.r + PLAYER_R + 0.62;
               if (cd < avoidR && cd > 0.01) {
                 const nx = cdx / cd;
                 const nz = cdz / cd;
-                if (vDesired.x * nx + vDesired.z * nz > 0.05) {
-                  let tx = -nz;
-                  let tz = nx;
-                  if (tx * vDesired.x + tz * vDesired.z < 0) {
-                    tx = -tx;
-                    tz = -tz;
-                  }
-                  vDesired.x = THREE.MathUtils.lerp(vDesired.x, tx, 0.78);
-                  vDesired.z = THREE.MathUtils.lerp(vDesired.z, tz, 0.78);
-                  vDesired.normalize();
+                if (vDesired.x * nx + vDesired.z * nz > 0.02 && cd - c.r < bestMargin) {
+                  bestMargin = cd - c.r;
+                  bestC = { nx, nz, cd, avoidR };
                 }
               }
+            }
+            if (bestC) {
+              const { nx, nz, cd, avoidR } = bestC;
+              let tx = -nz;
+              let tz = nx;
+              const dotGoal = tx * vDesired.x + tz * vDesired.z;
+              // When nearly head-on, bias around the side closer to open base center (0,0)
+              const bias = Math.abs(dotGoal) > 0.18 ? dotGoal : -(tx * playerPos.x + tz * playerPos.z);
+              if (bias < 0) {
+                tx = -tx;
+                tz = -tz;
+              }
+              const urgency = THREE.MathUtils.clamp((avoidR - cd) / 0.62, 0.35, 1.0);
+              vDesired.x = THREE.MathUtils.lerp(vDesired.x, tx - nx * 0.25, urgency);
+              vDesired.z = THREE.MathUtils.lerp(vDesired.z, tz - nz * 0.25, urgency);
+              vDesired.normalize();
             }
           }
         }
@@ -1590,7 +1605,6 @@
         playerPos.x += playerVel.x * dt;
         playerPos.z += playerVel.z * dt;
 
-        // Resolve circular collisions with buildings, vehicles & pillars
         for (let i = 0; i < colliders.length; i++) {
           const c = colliders[i];
           const dx = playerPos.x - c.x;
@@ -1648,7 +1662,7 @@
           : playerPos.z - 0.5;
         const lookRate = activeStation ? 12.0 : 7.5;
         camLook.x = THREE.MathUtils.lerp(camLook.x, targetLookX, Math.min(1, dt * lookRate));
-        camLook.y = THREE.MathUtils.lerp(camLook.y, 1.45, Math.min(1, dt * lookRate));
+        camLook.y = THREE.MathUtils.lerp(camLook.y, 1.35, Math.min(1, dt * lookRate));
         camLook.z = THREE.MathUtils.lerp(camLook.z, targetLookZ, Math.min(1, dt * lookRate));
 
         const horizD = Math.cos(camPitch) * camDist;
@@ -1660,7 +1674,6 @@
         );
         camera.lookAt(camLook);
 
-        // Station Proximity Panel Auto-Open & Auto-Close
         if (!welcomeOpen) {
           let nearest = null;
           let nearestD = Infinity;
@@ -1715,16 +1728,17 @@
         }
       }
 
-      setLoadProgress(100, 'LANDING BURN ACTIVE');
+      setLoadProgress(64, 'STARSHIP LANDING BURN · 64%');
       stepPhysics(FIXED_DT);
       spaceSky.update(simTime);
       rabbit.update(simTime);
       optimus.update(simTime);
       hkFlag.update(simTime);
       for (const s of stationUpdaters) s.update(simTime, false);
+      if (isSoftwareGL) renderer.shadowMap.needsUpdate = true;
       renderer.render(scene, camera);
+
       await nextFrame();
-      loaderEl.classList.add('done');
 
       let lastNow = performance.now();
       let accumulator = 0;
@@ -1806,7 +1820,7 @@
 
     init().catch((err) => {
       console.error('Failed to initialize 3D outpost:', err);
-      loaderStatusEl.textContent = 'SYSTEM FAULT — CHECK CONSOLE';
+      loadStatusEl.textContent = 'SYSTEM FAULT — CHECK CONSOLE';
     });
   </script>
 </body>
