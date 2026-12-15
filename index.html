@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-  <meta name="theme-color" content="#050912">
+  <meta name="theme-color" content="#040812">
   <meta name="description" content="Jason Tsang — IT Trainee at Airport Authority Hong Kong and CUHK Data Science graduate. Explore an interactive 3D lunar diorama portfolio.">
   <meta name="author" content="Jason Tsang">
   <link rel="canonical" href="https://jasontth.com/">
@@ -24,28 +24,29 @@
   <style>
     :root {
       color-scheme: dark;
-      --ink: #f3f7fc;
-      --ink-soft: rgba(235, 244, 255, 0.76);
-      --ink-muted: rgba(215, 230, 248, 0.52);
-      --accent: #8ad8ff;
-      --accent-soft: rgba(138, 216, 255, 0.22);
-      --glass-bg: linear-gradient(
-        145deg,
-        rgba(255, 255, 255, 0.14) 0%,
-        rgba(175, 214, 248, 0.045) 52%,
-        rgba(255, 255, 255, 0.08) 100%
+      --ink: #f4f8fd;
+      --ink-soft: rgba(232, 242, 255, 0.78);
+      --ink-muted: rgba(206, 224, 248, 0.52);
+      --accent: #82dcff;
+      --warm: #ffd08a;
+      --glass-sheen: linear-gradient(
+        135deg,
+        rgba(255, 255, 255, 0.18) 0%,
+        rgba(175, 218, 255, 0.05) 38%,
+        rgba(255, 255, 255, 0.02) 65%,
+        rgba(255, 226, 184, 0.07) 100%
       );
-      --glass-bg-strong: linear-gradient(
-        150deg,
-        rgba(16, 26, 44, 0.44) 0%,
-        rgba(10, 18, 32, 0.36) 55%,
-        rgba(18, 30, 50, 0.42) 100%
+      --glass-body: linear-gradient(
+        155deg,
+        rgba(14, 24, 42, 0.44) 0%,
+        rgba(8, 15, 28, 0.36) 55%,
+        rgba(16, 28, 48, 0.42) 100%
       );
-      --glass-border: rgba(255, 255, 255, 0.21);
-      --glass-highlight: rgba(255, 255, 255, 0.34);
-      --glass-shadow: 0 22px 54px rgba(2, 6, 16, 0.56);
+      --glass-border: rgba(255, 255, 255, 0.22);
+      --glass-highlight: rgba(255, 255, 255, 0.4);
+      --glass-shadow: 0 24px 60px rgba(2, 6, 16, 0.58);
       --glass-noise: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)' opacity='0.5'/%3E%3C/svg%3E");
-      --font: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", system-ui, -sans-serif, sans-serif;
+      --font: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", system-ui, sans-serif;
       --display: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", system-ui, sans-serif;
     }
 
@@ -63,7 +64,7 @@
       margin: 0;
       padding: 0;
       overflow: hidden;
-      background: #04070e;
+      background: #03060d;
       overscroll-behavior: none;
     }
 
@@ -110,12 +111,12 @@
       cursor: grabbing;
     }
 
-    /* Core Frosted Glass Surface */
+    /* Multi-Layer Liquid Frosted Glass Surface */
     .glass {
       position: relative;
-      background: var(--glass-bg-strong);
-      backdrop-filter: blur(22px) saturate(165%);
-      -webkit-backdrop-filter: blur(22px) saturate(165%);
+      background: var(--glass-body);
+      backdrop-filter: blur(20px) saturate(175%);
+      -webkit-backdrop-filter: blur(20px) saturate(175%);
       border: 1px solid var(--glass-border);
       box-shadow:
         var(--glass-shadow),
@@ -139,7 +140,7 @@
       content: "";
       position: absolute;
       inset: 0;
-      background: var(--glass-bg);
+      background: var(--glass-sheen);
       pointer-events: none;
     }
 
@@ -156,7 +157,6 @@
       pointer-events: none;
     }
 
-    /* Top Bar */
     #topbar {
       position: absolute;
       top: max(16px, env(safe-area-inset-top));
@@ -174,11 +174,20 @@
       display: inline-flex;
       align-items: center;
       gap: 10px;
-      padding: 9px 15px;
+      padding: 8px 15px;
       border-radius: 999px;
       font-size: 13px;
       line-height: 1.2;
       white-space: nowrap;
+    }
+
+    .brand-orb {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 32% 32%, #ffffff, #82dcff 60%, #2a6a98 100%);
+      box-shadow: 0 0 10px rgba(130, 220, 255, 0.72);
+      flex-shrink: 0;
     }
 
     .brand-name {
@@ -197,6 +206,16 @@
     .brand-role {
       color: var(--ink-soft);
       font-size: 12.5px;
+    }
+
+    .brand-count {
+      font-size: 11px;
+      font-weight: 600;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: rgba(130, 220, 255, 0.14);
+      border: 1px solid rgba(168, 228, 255, 0.28);
+      color: #c2eeff;
     }
 
     .station-nav {
@@ -222,9 +241,21 @@
       transition: background 0.22s ease, border-color 0.22s ease, color 0.22s ease, transform 0.16s ease;
     }
 
+    .nav-btn svg {
+      width: 13px;
+      height: 13px;
+      opacity: 0.72;
+      flex-shrink: 0;
+    }
+
     .nav-btn:hover {
-      background: rgba(255, 255, 255, 0.09);
+      background: rgba(255, 255, 255, 0.1);
       color: var(--ink);
+    }
+
+    .nav-btn:hover svg,
+    .nav-btn.active svg {
+      opacity: 1;
     }
 
     .nav-btn:active {
@@ -232,26 +263,27 @@
     }
 
     .nav-btn.active {
-      background: rgba(138, 216, 255, 0.16);
-      border-color: rgba(168, 228, 255, 0.42);
-      color: var(--ink);
+      background: rgba(130, 220, 255, 0.18);
+      border-color: rgba(176, 232, 255, 0.46);
+      color: #ffffff;
+      box-shadow: 0 0 18px rgba(130, 220, 255, 0.2);
     }
 
     .nav-dot {
-      width: 6px;
-      height: 6px;
+      width: 5px;
+      height: 5px;
       border-radius: 50%;
-      background: rgba(255, 255, 255, 0.3);
+      background: rgba(255, 255, 255, 0.28);
       transition: background 0.25s ease, box-shadow 0.25s ease;
     }
 
     .nav-btn.visited .nav-dot {
-      background: rgba(164, 224, 255, 0.72);
+      background: rgba(154, 224, 255, 0.78);
     }
 
     .nav-btn.active .nav-dot {
-      background: #b8ebff;
-      box-shadow: 0 0 8px rgba(138, 216, 255, 0.9);
+      background: #c8f2ff;
+      box-shadow: 0 0 8px rgba(130, 220, 255, 0.95);
     }
 
     /* 3D Projected Station Badges */
@@ -276,24 +308,24 @@
       font-weight: 500;
       letter-spacing: 0.01em;
       color: var(--ink);
-      background: rgba(12, 22, 38, 0.48);
-      backdrop-filter: blur(14px) saturate(150%);
-      -webkit-backdrop-filter: blur(14px) saturate(150%);
-      border: 1px solid rgba(255, 255, 255, 0.2);
-      box-shadow: 0 8px 22px rgba(2, 6, 16, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.28);
+      background: rgba(10, 20, 36, 0.46);
+      backdrop-filter: blur(14px) saturate(160%);
+      -webkit-backdrop-filter: blur(14px) saturate(160%);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      box-shadow: 0 10px 26px rgba(2, 6, 16, 0.46), inset 0 1px 0 rgba(255, 255, 255, 0.34);
       transition: opacity 0.2s ease, border-color 0.2s ease, background 0.2s ease;
       white-space: nowrap;
       will-change: transform, opacity;
     }
 
     .station-tag:hover {
-      background: rgba(24, 42, 68, 0.62);
-      border-color: rgba(168, 228, 255, 0.48);
+      background: rgba(22, 42, 68, 0.62);
+      border-color: rgba(176, 232, 255, 0.55);
     }
 
     .station-tag.active {
-      border-color: rgba(168, 228, 255, 0.62);
-      background: rgba(22, 46, 74, 0.66);
+      border-color: rgba(176, 232, 255, 0.68);
+      background: rgba(18, 42, 70, 0.68);
     }
 
     .station-tag-dot {
@@ -301,7 +333,7 @@
       height: 5px;
       border-radius: 50%;
       background: var(--accent);
-      box-shadow: 0 0 7px rgba(138, 216, 255, 0.85);
+      box-shadow: 0 0 8px rgba(130, 220, 255, 0.92);
     }
 
     /* Auto-Opening Station Panel */
@@ -309,8 +341,8 @@
       position: fixed;
       right: max(22px, env(safe-area-inset-right));
       bottom: max(24px, env(safe-area-inset-bottom));
-      width: min(364px, calc(100vw - 36px));
-      border-radius: 24px;
+      width: min(370px, calc(100vw - 36px));
+      border-radius: 26px;
       padding: 20px 22px 18px;
       z-index: 6;
       pointer-events: auto;
@@ -337,7 +369,7 @@
     .panel-eyebrow {
       font-size: 11px;
       font-weight: 600;
-      letter-spacing: 0.08em;
+      letter-spacing: 0.09em;
       text-transform: uppercase;
       color: var(--accent);
       margin-bottom: 3px;
@@ -356,8 +388,8 @@
       width: 30px;
       height: 30px;
       border-radius: 50%;
-      border: 1px solid rgba(255, 255, 255, 0.18);
-      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      background: rgba(255, 255, 255, 0.09);
       color: var(--ink-soft);
       display: grid;
       place-items: center;
@@ -368,8 +400,8 @@
     }
 
     .panel-close:hover {
-      background: rgba(255, 255, 255, 0.16);
-      border-color: rgba(255, 255, 255, 0.32);
+      background: rgba(255, 255, 255, 0.18);
+      border-color: rgba(255, 255, 255, 0.36);
       color: var(--ink);
     }
 
@@ -393,7 +425,8 @@
       padding: 10px 12px;
       border-radius: 14px;
       background: rgba(255, 255, 255, 0.055);
-      border: 1px solid rgba(255, 255, 255, 0.11);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1);
       font-size: 13px;
       line-height: 1.42;
       color: var(--ink-soft);
@@ -408,21 +441,21 @@
     }
 
     .panel-item a {
-      color: #b7e6ff;
+      color: #bceaff;
       text-decoration: none;
-      border-bottom: 1px solid rgba(183, 230, 255, 0.32);
+      border-bottom: 1px solid rgba(188, 234, 255, 0.34);
       transition: border-color 0.18s ease, color 0.18s ease;
     }
 
     .panel-item a:hover {
       color: #ffffff;
-      border-bottom-color: rgba(255, 255, 255, 0.72);
+      border-bottom-color: rgba(255, 255, 255, 0.78);
     }
 
     .panel-foot {
       margin-top: 13px;
       padding-top: 11px;
-      border-top: 1px solid rgba(255, 255, 255, 0.11);
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -452,22 +485,22 @@
       color: var(--ink-soft);
       display: inline-flex;
       align-items: center;
-      gap: 10px;
+      gap: 9px;
       transition: opacity 0.45s ease;
     }
 
     #controls-hint.faded {
-      opacity: 0.42;
+      opacity: 0.48;
     }
 
     #controls-hint kbd {
       font-family: var(--font);
-      font-size: 11px;
+      font-size: 10.5px;
       font-weight: 600;
       padding: 2px 6px;
       border-radius: 6px;
       background: rgba(255, 255, 255, 0.12);
-      border: 1px solid rgba(255, 255, 255, 0.2);
+      border: 1px solid rgba(255, 255, 255, 0.22);
       color: var(--ink);
     }
 
@@ -501,20 +534,20 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      background: rgba(16, 28, 46, 0.36);
-      backdrop-filter: blur(18px) saturate(155%);
-      -webkit-backdrop-filter: blur(18px) saturate(155%);
-      border: 1px solid rgba(255, 255, 255, 0.22);
-      box-shadow: 0 12px 30px rgba(2, 6, 16, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.28);
+      background: rgba(14, 24, 42, 0.36);
+      backdrop-filter: blur(18px) saturate(165%);
+      -webkit-backdrop-filter: blur(18px) saturate(165%);
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      box-shadow: 0 12px 30px rgba(2, 6, 16, 0.48), inset 0 1px 0 rgba(255, 255, 255, 0.34);
     }
 
     #joystick-knob {
       width: 44px;
       height: 44px;
       border-radius: 50%;
-      background: linear-gradient(145deg, rgba(255, 255, 255, 0.42), rgba(145, 212, 255, 0.22));
-      border: 1px solid rgba(255, 255, 255, 0.48);
-      box-shadow: 0 6px 16px rgba(2, 8, 22, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.65);
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.46), rgba(130, 220, 255, 0.24));
+      border: 1px solid rgba(255, 255, 255, 0.54);
+      box-shadow: 0 6px 16px rgba(2, 8, 22, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.7);
       transform: translate3d(0, 0, 0);
       will-change: transform;
     }
@@ -549,8 +582,8 @@
       display: grid;
       place-items: center;
       padding: 20px;
-      background: radial-gradient(circle at 50% 45%, rgba(4, 10, 22, 0.14), rgba(3, 6, 14, 0.56));
-      transition: opacity 0.42s ease, visibility 0.42s ease;
+      background: radial-gradient(circle at 50% 45%, rgba(4, 10, 22, 0.08), rgba(2, 5, 12, 0.48));
+      transition: opacity 0.35s ease, visibility 0.35s ease;
     }
 
     #welcome.dismissed {
@@ -560,7 +593,7 @@
     }
 
     .welcome-card {
-      width: min(410px, 100%);
+      width: min(416px, 100%);
       border-radius: 28px;
       padding: 28px 28px 24px;
       text-align: left;
@@ -578,16 +611,16 @@
     .welcome-card h1 {
       margin: 0 0 10px;
       font-family: var(--display);
-      font-size: clamp(28px, 5vw, 34px);
+      font-size: clamp(29px, 5vw, 35px);
       font-weight: 600;
       letter-spacing: -0.03em;
-      line-height: 1.08;
+      line-height: 1.06;
     }
 
     .welcome-sub {
       margin: 0 0 22px;
       font-size: 14px;
-      line-height: 1.52;
+      line-height: 1.5;
       color: var(--ink-soft);
     }
 
@@ -605,19 +638,19 @@
       gap: 8px;
       padding: 11px 22px;
       border-radius: 999px;
-      border: 1px solid rgba(186, 232, 255, 0.45);
-      background: linear-gradient(135deg, rgba(145, 218, 255, 0.28), rgba(255, 255, 255, 0.14));
+      border: 1px solid rgba(186, 234, 255, 0.5);
+      background: linear-gradient(135deg, rgba(130, 220, 255, 0.3), rgba(255, 255, 255, 0.14));
       color: #ffffff;
       font-size: 14px;
       font-weight: 600;
       letter-spacing: -0.01em;
-      box-shadow: 0 10px 26px rgba(4, 16, 36, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.5);
+      box-shadow: 0 12px 28px rgba(4, 16, 36, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.55);
       transition: transform 0.18s ease, background 0.2s ease, border-color 0.2s ease;
     }
 
     #enter-btn:hover {
-      background: linear-gradient(135deg, rgba(160, 224, 255, 0.38), rgba(255, 255, 255, 0.2));
-      border-color: rgba(210, 242, 255, 0.72);
+      background: linear-gradient(135deg, rgba(154, 228, 255, 0.42), rgba(255, 255, 255, 0.22));
+      border-color: rgba(215, 245, 255, 0.78);
       transform: translateY(-1px);
     }
 
@@ -630,7 +663,7 @@
       color: var(--ink-muted);
     }
 
-    /* Mobile Portrait Optimization (e.g. 390x844) */
+    /* Mobile Portrait Optimization (390x844) */
     @media (max-width: 680px) {
       #topbar {
         top: max(12px, env(safe-area-inset-top));
@@ -661,9 +694,13 @@
       .nav-btn {
         flex: 1;
         justify-content: center;
-        padding: 6px 6px;
+        padding: 6px 5px;
         font-size: 11.5px;
-        gap: 5px;
+        gap: 4px;
+      }
+
+      .nav-btn svg {
+        display: none;
       }
 
       #station-panel {
@@ -702,22 +739,41 @@
   <div id="hud">
     <header id="topbar">
       <div class="brand-pill glass">
+        <span class="brand-orb" aria-hidden="true"></span>
         <span class="brand-name">Jason Tsang</span>
         <span class="brand-sep" aria-hidden="true"></span>
         <span class="brand-role">IT Trainee · AAHK</span>
+        <span class="brand-count" id="visited-count" aria-label="Visited stations">0/4</span>
       </div>
       <nav class="station-nav glass" aria-label="Planet stations">
-        <button class="nav-btn" type="button" data-goto="WORK"><span class="nav-dot"></span>Work</button>
-        <button class="nav-btn" type="button" data-goto="EDUCATION"><span class="nav-dot"></span>Education</button>
-        <button class="nav-btn" type="button" data-goto="PROJECTS"><span class="nav-dot"></span>Projects</button>
-        <button class="nav-btn" type="button" data-goto="CONTACT"><span class="nav-dot"></span>Contact</button>
+        <button class="nav-btn" type="button" data-goto="WORK">
+          <span class="nav-dot"></span>
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M8 2c2.5 1.8 3.5 4.8 3.5 7.5L8 12.5 4.5 9.5C4.5 6.8 5.5 3.8 8 2Z"/><path d="M4.5 9.5 2.5 11.5M11.5 9.5l2 2"/></svg>
+          <span>Work</span>
+        </button>
+        <button class="nav-btn" type="button" data-goto="EDUCATION">
+          <span class="nav-dot"></span>
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2.5 11.5a5.5 5.5 0 0 1 11 0Z"/><path d="M8 6V2.5M6 4l4 0"/></svg>
+          <span>Education</span>
+        </button>
+        <button class="nav-btn" type="button" data-goto="PROJECTS">
+          <span class="nav-dot"></span>
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="3" y="5" width="10" height="5" rx="1.5"/><circle cx="5" cy="12" r="1.3"/><circle cx="11" cy="12" r="1.3"/><path d="M8 5V2.5"/></svg>
+          <span>Projects</span>
+        </button>
+        <button class="nav-btn" type="button" data-goto="CONTACT">
+          <span class="nav-dot"></span>
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 10a4 4 0 0 1 8 0"/><path d="M6.2 10a1.8 1.8 0 0 1 3.6 0"/><circle cx="8" cy="12.5" r="1.2"/></svg>
+          <span>Contact</span>
+        </button>
       </nav>
     </header>
 
     <div id="station-markers" aria-hidden="true"></div>
 
     <div id="controls-hint" class="glass">
-      <span><kbd>WASD</kbd> / <kbd>Arrows</kbd> walk</span>
+      <span><kbd>WASD</kbd> walk</span>
+      <span><kbd>Shift</kbd> sprint</span>
       <span>·</span>
       <span>Drag to look</span>
     </div>
@@ -750,7 +806,7 @@
     <div class="welcome-card glass">
       <div class="welcome-kicker">Hong Kong · Interactive Diorama</div>
       <h1 id="welcome-title">Jason Tsang</h1>
-      <p class="welcome-sub">IT Trainee at Airport Authority Hong Kong and CUHK Data Science graduate (First Class). Walk around the mini-planet to explore four stations.</p>
+      <p class="welcome-sub">IT Trainee at Airport Authority Hong Kong &amp; CUHK Data Science graduate (First Class). Walk around the mini-planet to explore four stations.</p>
       <div class="welcome-actions">
         <button id="enter-btn" type="button">Explore Planet</button>
         <span class="welcome-meta">4 stations · 360° sphere</span>
@@ -765,6 +821,7 @@
       createGlassEnvMap,
       createMaterialLibrary,
       createPlanetoid,
+      createSurfacePathway,
       createAstronaut,
       createRocketStation,
       createDomeStation,
@@ -775,6 +832,7 @@
       createGlassTerrarium,
       createGlassLamp,
       createMoonRock,
+      createOrbitalRingSystem,
       createSpaceBackdrop,
       placeOnSphere
     } from './assets/models.js';
@@ -791,12 +849,11 @@
           { title: 'Airport Authority Hong Kong', text: 'IT Trainee, 2025 intake · Project management & data.' },
           { title: 'Core Focus', text: 'Technology delivery, analytics, and cross-team coordination.' }
         ],
-        // Regular tetrahedron vertex 1 (upper front-right)
         dir: new THREE.Vector3(1, 1, 1).normalize(),
-        colliderR: 1.55,
-        enterDist: 3.1,
-        exitDist: 3.9,
-        labelHeight: 4.1
+        colliderR: 1.72,
+        enterDist: 3.25,
+        exitDist: 4.05,
+        labelHeight: 4.55
       },
       {
         id: 'EDUCATION',
@@ -808,12 +865,11 @@
           { title: 'The Chinese University of Hong Kong', text: 'Data Science graduate · First Class Honours.' },
           { title: 'Interests', text: 'Project management, applied data, and digital products.' }
         ],
-        // Regular tetrahedron vertex 2 (upper back-left)
         dir: new THREE.Vector3(-1, 1, -1).normalize(),
-        colliderR: 1.75,
-        enterDist: 3.2,
-        exitDist: 4.0,
-        labelHeight: 2.85
+        colliderR: 1.82,
+        enterDist: 3.3,
+        exitDist: 4.1,
+        labelHeight: 2.95
       },
       {
         id: 'PROJECTS',
@@ -826,12 +882,11 @@
           { title: 'Data Hackathons', text: 'Fast prototyping and analytical storytelling under pressure.' },
           { title: 'Interactive Web', text: 'Playable 3D experiences and sleek data interfaces.' }
         ],
-        // Regular tetrahedron vertex 3 (lower front-left)
         dir: new THREE.Vector3(-1, -1, 1).normalize(),
-        colliderR: 1.55,
-        enterDist: 3.1,
-        exitDist: 3.9,
-        labelHeight: 2.55
+        colliderR: 1.72,
+        enterDist: 3.25,
+        exitDist: 4.05,
+        labelHeight: 2.75
       },
       {
         id: 'CONTACT',
@@ -844,12 +899,11 @@
           { title: 'LinkedIn', href: 'https://www.linkedin.com/in/jasontth', text: 'linkedin.com/in/jasontth', external: true },
           { title: 'GitHub', href: 'https://github.com/Jasontth', text: 'github.com/Jasontth', external: true }
         ],
-        // Regular tetrahedron vertex 4 (lower back-right)
         dir: new THREE.Vector3(1, -1, -1).normalize(),
-        colliderR: 1.45,
-        enterDist: 3.1,
-        exitDist: 3.9,
-        labelHeight: 3.15
+        colliderR: 1.62,
+        enterDist: 3.25,
+        exitDist: 4.05,
+        labelHeight: 3.45
       }
     ];
 
@@ -868,7 +922,7 @@
     });
     renderer.outputColorSpace = THREE.SRGBColorSpace;
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    renderer.toneMappingExposure = 1.12;
+    renderer.toneMappingExposure = 1.16;
     renderer.shadowMap.enabled = true;
     renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 
@@ -878,22 +932,22 @@
     renderer.setSize(window.innerWidth, window.innerHeight, false);
 
     const scene = new THREE.Scene();
-    scene.background = new THREE.Color(0x04070e);
+    scene.background = new THREE.Color(0x03060d);
     scene.environment = createGlassEnvMap(renderer);
 
-    const camera = new THREE.PerspectiveCamera(42, window.innerWidth / window.innerHeight, 0.25, 360);
+    const camera = new THREE.PerspectiveCamera(42, window.innerWidth / window.innerHeight, 0.25, 420);
 
-    // Lighting — crisp lunar sun + cool cosmic fill + opposite rim so dark side remains sculptural & readable
-    const hemiLight = new THREE.HemisphereLight(0xa6cfff, 0x24344d, 1.05);
+    // Cinematic 3-Point Space Lighting: warm solar key + glacier sky fill + cool cyan counter-rim
+    const hemiLight = new THREE.HemisphereLight(0xa8d4ff, 0x1c2c44, 1.08);
     scene.add(hemiLight);
 
-    const sunLight = new THREE.DirectionalLight(0xfff5e8, 2.35);
+    const sunLight = new THREE.DirectionalLight(0xfff1dc, 2.5);
     sunLight.position.set(28, 34, 24);
     sunLight.castShadow = true;
     sunLight.shadow.mapSize.set(isCoarsePointer ? 512 : 1024, isCoarsePointer ? 512 : 1024);
     sunLight.shadow.camera.near = 10;
-    sunLight.shadow.camera.far = 90;
-    const sc = 18;
+    sunLight.shadow.camera.far = 92;
+    const sc = 19;
     sunLight.shadow.camera.left = -sc;
     sunLight.shadow.camera.right = sc;
     sunLight.shadow.camera.top = sc;
@@ -901,16 +955,15 @@
     sunLight.shadow.bias = -0.0005;
     scene.add(sunLight);
 
-    // Subtle cool counter-light so the planet's far side is atmospheric & legible when walking around
-    const rimLight = new THREE.DirectionalLight(0x7cc8ff, 0.95);
-    rimLight.position.set(-26, -24, -22);
+    const rimLight = new THREE.DirectionalLight(0x70c8ff, 1.1);
+    rimLight.position.set(-28, -24, -22);
     scene.add(rimLight);
 
-    // Soft local light that tracks the astronaut so they & nearby glass always gleam on the far side too
-    const astroLight = new THREE.PointLight(0xbbe6ff, 1.25, 11, 1.6);
+    // Soft local light tracking astronaut + companion drone
+    const astroLight = new THREE.PointLight(0xbbeaff, 1.45, 11, 1.6);
     scene.add(astroLight);
 
-    // ---------- Build 3D World (100% Procedural) ----------
+    // ---------- Build 100% Procedural 3D World ----------
     const PLANET_R = 11.5;
     const mats = createMaterialLibrary();
 
@@ -918,17 +971,21 @@
     scene.add(spaceBackdrop.group);
 
     const spawnDir = new THREE.Vector3(0.06, 0.996, 0.06).normalize();
-    const flagDir = new THREE.Vector3(-0.18, 0.976, 0.12).normalize();
+    const flagDir = new THREE.Vector3(-0.2, 0.972, 0.12).normalize();
 
     const flattenZones = [
-      { dir: spawnDir, radius: 0.24 },
-      ...STATIONS.map((s) => ({ dir: s.dir, radius: 0.25 }))
+      { dir: spawnDir, radius: 0.25 },
+      ...STATIONS.map((s) => ({ dir: s.dir, radius: 0.26 }))
     ];
 
     const planet = createPlanetoid(PLANET_R, flattenZones, mats);
     scene.add(planet.group);
 
-    // Place the 4 Stations
+    // Low-orbit miniature glass satellites & orbital telemetry ring
+    const orbitalRing = createOrbitalRingSystem(PLANET_R, mats);
+    scene.add(orbitalRing.group);
+
+    // Place the 4 Signature Glass Stations
     const stationUpdaters = [];
     const colliders = [];
 
@@ -947,63 +1004,72 @@
       colliders.push({ dir: st.dir.clone(), radius: st.colliderR });
     }
 
-    // Proud Hong Kong Bauhinia Flag near North Pole landing plaza
+    // Spotlit Hong Kong Bauhinia Flag Monument at North Pole Plaza
     const hkFlag = createHKFlag(mats);
-    placeOnSphere(hkFlag.group, flagDir, planet.getSurfaceRadius(flagDir), 0.3, 0.04);
+    placeOnSphere(hkFlag.group, flagDir, planet.getSurfaceRadius(flagDir), 0.26, 0.04);
     scene.add(hkFlag.group);
-    colliders.push({ dir: flagDir.clone(), radius: 0.48 });
+    colliders.push({ dir: flagDir.clone(), radius: 0.62 });
+
+    // Glowing Glass Surface Pathways connecting the whole sphere!
+    const pathPairs = [
+      [spawnDir, STATIONS[0].dir, 9],
+      [spawnDir, STATIONS[1].dir, 9],
+      [STATIONS[0].dir, STATIONS[2].dir, 13],
+      [STATIONS[0].dir, STATIONS[3].dir, 13],
+      [STATIONS[1].dir, STATIONS[2].dir, 13],
+      [STATIONS[1].dir, STATIONS[3].dir, 13],
+      [STATIONS[2].dir, STATIONS[3].dir, 13]
+    ];
+    for (const [a, b, steps] of pathPairs) {
+      scene.add(createSurfacePathway(a, b, planet.getSurfaceRadius, mats, steps));
+    }
 
     // Decorative Glass Terrariums, Crystals, Path Lamps, and Sculpted Moon Rocks
     const propRand = mulberry32(314159);
 
     function isClearOnSphere(dir, minPadDist) {
-      if (dir.angleTo(spawnDir) * PLANET_R < 2.2) return false;
-      if (dir.angleTo(flagDir) * PLANET_R < 1.8) return false;
+      if (dir.angleTo(spawnDir) * PLANET_R < 2.3) return false;
+      if (dir.angleTo(flagDir) * PLANET_R < 2.0) return false;
       for (const st of STATIONS) {
         if (dir.angleTo(st.dir) * PLANET_R < minPadDist) return false;
       }
       return true;
     }
 
-    // Subtle frosted glass path lamps along great-circle routes from spawn & between stations
-    const lampRoutes = [
-      [spawnDir, STATIONS[0].dir],
-      [spawnDir, STATIONS[1].dir],
-      [STATIONS[0].dir, STATIONS[2].dir],
-      [STATIONS[0].dir, STATIONS[3].dir],
-      [STATIONS[1].dir, STATIONS[2].dir],
-      [STATIONS[1].dir, STATIONS[3].dir]
-    ];
-    for (let rIdx = 0; rIdx < lampRoutes.length; rIdx++) {
-      const [a, b] = lampRoutes[rIdx];
-      const steps = rIdx < 2 ? [0.42, 0.68] : [0.35, 0.65];
-      for (const t of steps) {
+    // Frosted Glass Path Lamps flanking the main trails
+    for (let rIdx = 0; rIdx < 6; rIdx++) {
+      const [a, b] = pathPairs[rIdx];
+      const ts = rIdx < 2 ? [0.46, 0.72] : [0.36, 0.64];
+      for (const t of ts) {
         const d = a.clone().lerp(b, t).normalize();
-        if (!isClearOnSphere(d, 2.8)) continue;
+        // Slight offset beside stepping-tile pathway
+        const side = new THREE.Vector3().crossVectors(a, b).normalize();
+        d.addScaledVector(side, (rIdx % 2 === 0 ? 1 : -1) * 0.045).normalize();
+        if (!isClearOnSphere(d, 3.0)) continue;
         const lamp = createGlassLamp(mats, rIdx % 2 === 0);
         placeOnSphere(lamp, d, planet.getSurfaceRadius(d), propRand() * Math.PI * 2, 0.03);
         scene.add(lamp);
       }
     }
 
-    // Translucent crystal clusters & glass lunar flora terrariums
-    const crystalPalette = [0x82dcff, 0x9ef0ff, 0x76c5ff, 0xbbe8ff];
+    // Translucent Crystal Clusters & Bioluminescent Glass Terrariums
+    const crystalPalette = [0x7ce2ff, 0xa2f4ff, 0x6ac8ff, 0xffd28c];
     let placedCrystals = 0;
     let tries = 0;
-    while (placedCrystals < 14 && tries < 300) {
+    while (placedCrystals < 20 && tries < 400) {
       tries++;
       const u = propRand() * 2 - 1;
       const phi = propRand() * Math.PI * 2;
       const s = Math.sqrt(Math.max(0, 1 - u * u));
       const d = new THREE.Vector3(s * Math.cos(phi), u, s * Math.sin(phi)).normalize();
-      if (!isClearOnSphere(d, 3.3)) continue;
+      if (!isClearOnSphere(d, 3.35)) continue;
 
       if (placedCrystals % 3 === 0) {
-        const terr = createGlassTerrarium(mats, 0.85 + propRand() * 0.35);
+        const terr = createGlassTerrarium(mats, 0.85 + propRand() * 0.38);
         placeOnSphere(terr, d, planet.getSurfaceRadius(d), propRand() * Math.PI * 2, 0.03);
         scene.add(terr);
       } else {
-        const crys = createCrystalCluster(mats, crystalPalette[placedCrystals % crystalPalette.length], 0.72 + propRand() * 0.55);
+        const crys = createCrystalCluster(mats, crystalPalette[placedCrystals % crystalPalette.length], 0.78 + propRand() * 0.6);
         placeOnSphere(crys, d, planet.getSurfaceRadius(d), propRand() * Math.PI * 2, 0.04);
         scene.add(crys);
       }
@@ -1011,18 +1077,18 @@
       placedCrystals++;
     }
 
-    // Sculpted Moon Rocks around crater rims and highlands
+    // Sculpted Moon Boulders & Crater Debris Rocks
     let placedRocks = 0;
     tries = 0;
-    while (placedRocks < 34 && tries < 400) {
+    while (placedRocks < 44 && tries < 500) {
       tries++;
       const u = propRand() * 2 - 1;
       const phi = propRand() * Math.PI * 2;
       const s = Math.sqrt(Math.max(0, 1 - u * u));
       const d = new THREE.Vector3(s * Math.cos(phi), u, s * Math.sin(phi)).normalize();
-      if (!isClearOnSphere(d, 3.0)) continue;
+      if (!isClearOnSphere(d, 3.1)) continue;
 
-      const scale = 0.45 + propRand() * 0.88;
+      const scale = 0.38 + propRand() * 0.92;
       const rock = createMoonRock(mats, 1000 + placedRocks * 17, scale);
       placeOnSphere(rock, d, planet.getSurfaceRadius(d), propRand() * Math.PI * 2, 0.07);
       scene.add(rock);
@@ -1032,9 +1098,41 @@
       placedRocks++;
     }
 
-    // Create the Playable Astronaut
+    // Playable Astronaut + Floating Glass Companion Drone
     const astronaut = createAstronaut(mats);
     scene.add(astronaut.group);
+
+    // Pooled Luminous Footstep Dust / Sparkle Motes (Zero GC in 120 Hz loop!)
+    const FOOT_POOL = 22;
+    const footGeo = new THREE.SphereGeometry(0.11, 8, 6);
+    const footprints = [];
+    for (let i = 0; i < FOOT_POOL; i++) {
+      const m = new THREE.Mesh(
+        footGeo,
+        new THREE.MeshBasicMaterial({
+          color: 0x9ce6ff,
+          transparent: true,
+          opacity: 0,
+          depthWrite: false,
+          blending: THREE.AdditiveBlending
+        })
+      );
+      m.visible = false;
+      scene.add(m);
+      footprints.push({ mesh: m, life: 0, maxLife: 0.75 });
+    }
+    let footCursor = 0;
+    let footTimer = 0;
+
+    function spawnFootPuff(dir, surfR) {
+      const fp = footprints[footCursor];
+      footCursor = (footCursor + 1) % FOOT_POOL;
+      fp.life = fp.maxLife;
+      fp.mesh.position.copy(dir).multiplyScalar(surfR + 0.09);
+      fp.mesh.scale.setScalar(0.55);
+      fp.mesh.material.opacity = 0.52;
+      fp.mesh.visible = true;
+    }
 
     // ---------- Spherical Character & Camera State (Gimbal-Lock-Free) ----------
     const astroDir = spawnDir.clone();
@@ -1043,7 +1141,6 @@
     const astroVel = new THREE.Vector3();
     let astroSpeed = 0;
 
-    // Parallel-transport camera frame quaternion: local +Y = camUp, local +Z = camBack, local +X = camRight
     const camFrameQuat = new THREE.Quaternion();
     {
       const initUp = astroDir.clone();
@@ -1054,14 +1151,13 @@
       camFrameQuat.setFromRotationMatrix(m);
     }
 
-    const defaultCamDist = () => (window.innerWidth < 680 ? 39.5 : 31.0);
+    const defaultCamDist = () => (window.innerWidth < 680 ? 43.0 : 31.2);
     let camDist = defaultCamDist();
     let targetCamDist = camDist;
-    let camPitch = 0.78; // top-down diorama angle showing planet curvature & deep space
+    let camPitch = 0.77;
     let targetCamPitch = camPitch;
     let pendingYawDelta = 0;
 
-    // Auto-walk target (when user clicks a station pill or floating badge)
     let autoWalkTarget = null;
 
     // ---------- UI Elements & Station Panel Logic ----------
@@ -1069,6 +1165,7 @@
     const enterBtn = document.getElementById('enter-btn');
     const controlsHint = document.getElementById('controls-hint');
     const touchHint = document.getElementById('touch-hint');
+    const visitedCountEl = document.getElementById('visited-count');
     const panelEl = document.getElementById('station-panel');
     const panelEyebrow = document.getElementById('panel-eyebrow');
     const panelTitle = document.getElementById('panel-title');
@@ -1084,13 +1181,10 @@
       btn.addEventListener('click', () => {
         dismissWelcome();
         const st = STATIONS.find((s) => s.id === id);
-        if (st) {
-          startAutoWalkToStation(st);
-        }
+        if (st) startAutoWalkToStation(st);
       });
     }
 
-    // Create 3D-projected glass station markers
     const stationTags = new Map();
     for (const st of STATIONS) {
       const tag = document.createElement('button');
@@ -1121,7 +1215,6 @@
     enterBtn.addEventListener('click', dismissWelcome);
 
     function startAutoWalkToStation(st) {
-      // Stop right inside the station's trigger ring, facing the landmark
       const toAstro = astroDir.clone().sub(st.dir);
       toAstro.addScaledVector(st.dir, -toAstro.dot(st.dir));
       if (toAstro.lengthSq() < 1e-5) {
@@ -1129,7 +1222,7 @@
         if (toAstro.lengthSq() < 1e-5) toAstro.set(1, 0, 0).cross(st.dir);
       }
       toAstro.normalize();
-      const approachAngle = 2.35 / PLANET_R;
+      const approachAngle = 2.55 / PLANET_R;
       const targetDir = st.dir
         .clone()
         .multiplyScalar(Math.cos(approachAngle))
@@ -1143,6 +1236,7 @@
     function openStationPanel(st) {
       activeStation = st;
       visitedStations.add(st.id);
+      visitedCountEl.textContent = `${visitedStations.size}/4`;
 
       panelEyebrow.textContent = st.eyebrow;
       panelTitle.textContent = st.title;
@@ -1177,9 +1271,7 @@
 
     function closeStationPanel(manualDismiss = false) {
       if (!activeStation) return;
-      if (manualDismiss) {
-        dismissedStationId = activeStation.id;
-      }
+      if (manualDismiss) dismissedStationId = activeStation.id;
       activeStation = null;
       panelEl.classList.remove('open');
       syncStationUI();
@@ -1198,7 +1290,7 @@
 
     panelClose.addEventListener('click', () => closeStationPanel(true));
 
-    // ---------- Input Handling: Keyboard, Pointer Drag, Pinch, Virtual Joystick ----------
+    // ---------- Input Handling: Keyboard, Sprint, Pointer Drag, Pinch, Touch Joystick ----------
     const keys = new Set();
     const MOVE_KEYS = new Set([
       'KeyW', 'KeyA', 'KeyS', 'KeyD',
@@ -1214,6 +1306,10 @@
       if (welcomeOpen && (e.code === 'Enter' || e.code === 'Space')) {
         e.preventDefault();
         dismissWelcome();
+        return;
+      }
+      if (e.code === 'ShiftLeft' || e.code === 'ShiftRight') {
+        keys.add(e.code);
         return;
       }
       if (MOVE_KEYS.has(e.code)) {
@@ -1234,7 +1330,7 @@
       resetJoystickVisual();
     });
 
-    // Multi-touch Drag-to-Look & Pinch-to-Zoom on Canvas
+    // Multi-touch Drag-to-Look & Pinch-to-Zoom
     const activeCanvasPointers = new Map();
     let lastPinchDist = 0;
 
@@ -1265,15 +1361,13 @@
         const sens = e.pointerType === 'touch' ? 0.0068 : 0.0052;
         pendingYawDelta += dx * sens;
         targetCamPitch = THREE.MathUtils.clamp(targetCamPitch + dy * sens * 0.78, 0.42, 1.32);
-        if (Math.hypot(dx, dy) > 2) {
-          touchHint.classList.add('faded');
-        }
+        if (Math.hypot(dx, dy) > 2) touchHint.classList.add('faded');
       } else if (activeCanvasPointers.size === 2) {
         const pts = Array.from(activeCanvasPointers.values());
         const dist = Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y);
         if (lastPinchDist > 0) {
-          const delta = (lastPinchDist - dist) * 0.045;
-          targetCamDist = THREE.MathUtils.clamp(targetCamDist + delta, 20.0, 44.0);
+          const delta = (lastPinchDist - dist) * 0.048;
+          targetCamDist = THREE.MathUtils.clamp(targetCamDist + delta, 20.0, 48.0);
         }
         lastPinchDist = dist;
       }
@@ -1290,7 +1384,7 @@
 
     canvas.addEventListener('wheel', (e) => {
       e.preventDefault();
-      targetCamDist = THREE.MathUtils.clamp(targetCamDist + e.deltaY * 0.012, 20.0, 44.0);
+      targetCamDist = THREE.MathUtils.clamp(targetCamDist + e.deltaY * 0.012, 20.0, 48.0);
     }, { passive: false });
 
     // Mobile Virtual Joystick
@@ -1315,9 +1409,8 @@
       }
       joyKnob.style.transform = `translate3d(${dx.toFixed(1)}px, ${dy.toFixed(1)}px, 0px)`;
       const normX = dx / JOY_MAX_R;
-      const normY = -dy / JOY_MAX_R; // screen up = forward (+Y)
-      const mag = Math.hypot(normX, normY);
-      if (mag < 0.08) {
+      const normY = -dy / JOY_MAX_R;
+      if (Math.hypot(normX, normY) < 0.08) {
         joyVec.set(0, 0);
       } else {
         joyVec.set(normX, normY);
@@ -1354,23 +1447,21 @@
     joyZone.addEventListener('pointerup', releaseJoystick);
     joyZone.addEventListener('pointercancel', releaseJoystick);
 
-    // Resize Handling
     window.addEventListener('resize', () => {
       const w = window.innerWidth;
       const h = window.innerHeight;
       camera.aspect = w / h;
       camera.updateProjectionMatrix();
       renderer.setSize(w, h, false);
-      targetCamDist = THREE.MathUtils.clamp(targetCamDist, 20.0, 44.0);
+      targetCamDist = THREE.MathUtils.clamp(targetCamDist, 20.0, 48.0);
     });
 
-    // ---------- Scratch Vectors (Zero GC Allocations in 120 Hz Loop) ----------
+    // ---------- Scratch Vectors (Zero GC Allocations) ----------
     const vCamRight = new THREE.Vector3();
     const vCamUp = new THREE.Vector3();
     const vCamBack = new THREE.Vector3();
     const vMove = new THREE.Vector3();
     const vAxis = new THREE.Vector3();
-    const vOldAstro = new THREE.Vector3();
     const vTmp = new THREE.Vector3();
     const vTarget = new THREE.Vector3();
     const vCamPos = new THREE.Vector3();
@@ -1381,26 +1472,24 @@
     const qAlign = new THREE.Quaternion();
     const mBasis = new THREE.Matrix4();
 
-    // ---------- Fixed-Timestep 120 Hz Physics & World Simulation ----------
+    // ---------- Fixed-Timestep 120 Hz Simulation ----------
     const FIXED_DT = 1 / 120;
-    const MAX_WALK_SPEED = 5.4;
-    const ASTRO_COLLIDER_R = 0.42;
+    const WALK_SPEED = 5.6;
+    const SPRINT_SPEED = 8.0;
+    const ASTRO_COLLIDER_R = 0.44;
     let simTime = 0;
 
     function stepPhysics(dt) {
       simTime += dt;
 
-      // Subtle atmospheric idle rotation while welcome modal is open
       if (welcomeOpen) {
         pendingYawDelta += dt * 0.14;
       }
 
-      // Extract current camera tangent axes from camFrameQuat
       vCamRight.set(1, 0, 0).applyQuaternion(camFrameQuat).normalize();
       vCamUp.set(0, 1, 0).applyQuaternion(camFrameQuat).normalize();
       vCamBack.set(0, 0, 1).applyQuaternion(camFrameQuat).normalize();
 
-      // Apply user drag yaw around current camUp
       if (Math.abs(pendingYawDelta) > 1e-6) {
         const applied = pendingYawDelta * Math.min(1, dt * 26);
         pendingYawDelta -= applied;
@@ -1411,13 +1500,15 @@
         vCamBack.set(0, 0, 1).applyQuaternion(camFrameQuat).normalize();
       }
 
-      // Gather 2D screen-relative movement input
       let ix = joyVec.x;
       let iy = joyVec.y;
       if (keys.has('KeyD') || keys.has('ArrowRight')) ix += 1;
       if (keys.has('KeyA') || keys.has('ArrowLeft')) ix -= 1;
       if (keys.has('KeyW') || keys.has('ArrowUp')) iy += 1;
       if (keys.has('KeyS') || keys.has('ArrowDown')) iy -= 1;
+
+      const sprinting = keys.has('ShiftLeft') || keys.has('ShiftRight');
+      const maxSpd = sprinting ? SPRINT_SPEED : WALK_SPEED;
 
       const inputLen = Math.hypot(ix, iy);
       vMove.set(0, 0, 0);
@@ -1426,19 +1517,14 @@
         const scale = Math.min(1, inputLen);
         ix = (ix / inputLen) * scale;
         iy = (iy / inputLen) * scale;
-        // Screen-right = +vCamRight, Screen-up = -vCamBack
         vMove.addScaledVector(vCamRight, ix).addScaledVector(vCamBack, -iy);
-        // Project onto astronaut's tangent plane
         vMove.addScaledVector(astroDir, -vMove.dot(astroDir));
-        if (vMove.lengthSq() > 1e-6) {
-          vMove.normalize().multiplyScalar(scale);
-        }
+        if (vMove.lengthSq() > 1e-6) vMove.normalize().multiplyScalar(scale);
         if (!hasMoved) {
           hasMoved = true;
           controlsHint.classList.add('faded');
         }
       } else if (!welcomeOpen && autoWalkTarget) {
-        // Compute great-circle tangent toward autoWalkTarget.dir
         const ang = astroDir.angleTo(autoWalkTarget.dir);
         if (ang * PLANET_R < 0.38) {
           autoWalkTarget = null;
@@ -1449,16 +1535,14 @@
           }
           vMove.normalize();
 
-          // Smooth tangent obstacle avoidance so auto-walk glides cleanly around domes/rockets/rocks
+          // Smooth tangent obstacle avoidance around station domes & landmarks
           for (let i = 0; i < colliders.length; i++) {
             const c = colliders[i];
             const arcDist = astroDir.angleTo(c.dir) * PLANET_R;
             const avoidR = c.radius + ASTRO_COLLIDER_R + 0.95;
             if (arcDist < avoidR && arcDist > 1e-4) {
               vTmp.copy(c.dir).addScaledVector(astroDir, -c.dir.dot(astroDir)).normalize();
-              const inward = vMove.dot(vTmp);
-              if (inward > 0.05) {
-                // Slide around collider along tangent perpendicular to both astroDir and toCollider
+              if (vMove.dot(vTmp) > 0.05) {
                 vAxis.crossVectors(astroDir, vTmp).normalize();
                 if (vAxis.dot(vMove) < 0) vAxis.negate();
                 const weight = THREE.MathUtils.clamp((avoidR - arcDist) / 0.95, 0.25, 1.0);
@@ -1467,47 +1551,39 @@
             }
           }
 
-          const slowDown = THREE.MathUtils.clamp((ang * PLANET_R) / 1.4, 0.4, 1.0);
+          const slowDown = THREE.MathUtils.clamp((ang * PLANET_R) / 1.4, 0.42, 1.0);
           vMove.multiplyScalar(slowDown);
         }
       }
 
-      // Smooth velocity acceleration & damping on tangent plane
-      const targetSpeed = vMove.length() * MAX_WALK_SPEED;
-      const accel = targetSpeed > 0.05 ? 14.0 : 12.0;
-      astroVel.lerp(vTmp.copy(vMove).multiplyScalar(MAX_WALK_SPEED), Math.min(1, dt * accel));
-      // Keep velocity strictly tangent to sphere
+      const targetSpeed = vMove.length() * maxSpd;
+      const accel = targetSpeed > 0.05 ? 14.5 : 12.5;
+      astroVel.lerp(vTmp.copy(vMove).multiplyScalar(maxSpd), Math.min(1, dt * accel));
       astroVel.addScaledVector(astroDir, -astroVel.dot(astroDir));
       astroSpeed = astroVel.length();
 
-      // Advance astronaut along sphere surface via exact rotation (parallel transport!)
       if (astroSpeed > 0.002) {
-        vOldAstro.copy(astroDir);
         const moveUnit = vTmp.copy(astroVel).divideScalar(astroSpeed);
         const dTheta = (astroSpeed / PLANET_R) * dt;
         vAxis.crossVectors(astroDir, moveUnit).normalize();
         qStep.setFromAxisAngle(vAxis, dTheta);
         astroDir.applyQuaternion(qStep).normalize();
 
-        // Parallel-transport facing and velocity along the same spherical step
         astroForward.applyQuaternion(qStep);
         astroVel.applyQuaternion(qStep);
-
-        // Smoothly steer astronaut's facing toward movement direction
         astroForward.lerp(moveUnit, Math.min(1, dt * 14));
         astroForward.addScaledVector(astroDir, -astroForward.dot(astroDir)).normalize();
       } else {
         astroForward.addScaledVector(astroDir, -astroForward.dot(astroDir)).normalize();
       }
 
-      // Soft spherical collision resolution against landmarks & rocks
+      // Soft spherical collision against landmarks & boulders
       for (let i = 0; i < colliders.length; i++) {
         const c = colliders[i];
         const minDist = c.radius + ASTRO_COLLIDER_R;
         const arcDist = astroDir.angleTo(c.dir) * PLANET_R;
         if (arcDist < minDist && arcDist > 1e-5) {
           const pushArc = (minDist - arcDist) / PLANET_R;
-          // Push direction away from collider along tangent plane
           vTmp.copy(astroDir).sub(c.dir);
           vTmp.addScaledVector(astroDir, -vTmp.dot(astroDir));
           if (vTmp.lengthSq() > 1e-7) {
@@ -1519,33 +1595,50 @@
         }
       }
 
-      // Update Astronaut 3D Transform (outward normal = +Y, gravity toward sphere center)
       const groundR = planet.getSurfaceRadius(astroDir);
       astronaut.group.position.copy(astroDir).multiplyScalar(groundR);
       const astroRight = vTmp.crossVectors(astroDir, astroForward).normalize();
       const orthoForward = vAxis.crossVectors(astroRight, astroDir).normalize();
       mBasis.makeBasis(astroRight, astroDir, orthoForward);
       astronaut.group.quaternion.setFromRotationMatrix(mBasis);
-      astronaut.animate(dt, astroSpeed / MAX_WALK_SPEED);
+      astronaut.animate(dt, astroSpeed / WALK_SPEED);
 
-      // Update local soft glow light above astronaut
-      astroLight.position.copy(astroDir).multiplyScalar(groundR + 2.4);
+      // Luminous lunar dust motes puffing gently behind boots when walking
+      if (astroSpeed > 1.2) {
+        footTimer -= dt * (astroSpeed / WALK_SPEED);
+        if (footTimer <= 0) {
+          spawnFootPuff(astroDir, groundR);
+          footTimer = 0.2;
+        }
+      }
+      for (let i = 0; i < FOOT_POOL; i++) {
+        const fp = footprints[i];
+        if (fp.life > 0) {
+          fp.life -= dt;
+          if (fp.life <= 0) {
+            fp.mesh.visible = false;
+          } else {
+            const k = fp.life / fp.maxLife;
+            fp.mesh.material.opacity = k * 0.45;
+            fp.mesh.scale.setScalar(0.5 + (1 - k) * 1.15);
+          }
+        }
+      }
 
-      // Parallel-transport Camera Frame smoothly toward astroDir (ZERO gimbal lock anywhere on sphere!)
+      astroLight.position.copy(astroDir).multiplyScalar(groundR + 2.5);
+
+      // Parallel-transport camera tracking (gimbal-lock-free over all poles & far side)
       vCamUp.set(0, 1, 0).applyQuaternion(camFrameQuat).normalize();
-      const followRate = Math.min(1, dt * 6.5);
-      const nextCamUp = vTmp.copy(vCamUp).lerp(astroDir, followRate).normalize();
+      const nextCamUp = vTmp.copy(vCamUp).lerp(astroDir, Math.min(1, dt * 6.5)).normalize();
       qAlign.setFromUnitVectors(vCamUp, nextCamUp);
       camFrameQuat.premultiply(qAlign).normalize();
 
       camPitch = THREE.MathUtils.lerp(camPitch, targetCamPitch, Math.min(1, dt * 10));
       camDist = THREE.MathUtils.lerp(camDist, targetCamDist, Math.min(1, dt * 10));
 
-      // Compute final top-down diorama camera position & orthogonal screen-up vector
       vCamUp.set(0, 1, 0).applyQuaternion(camFrameQuat).normalize();
       vCamBack.set(0, 0, 1).applyQuaternion(camFrameQuat).normalize();
 
-      // Target blended toward sphere center so the curved mini-planetoid silhouette & deep space stay framed
       vTarget.copy(vCamUp).multiplyScalar(PLANET_R * 0.22);
       const sinP = Math.sin(camPitch);
       const cosP = Math.cos(camPitch);
@@ -1554,13 +1647,12 @@
         .addScaledVector(vCamUp, camDist * sinP)
         .addScaledVector(vCamBack, camDist * cosP);
 
-      // Exact camera-up perpendicular to view direction (works even at 90° straight top-down)
       vScreenUp.copy(vCamUp).multiplyScalar(cosP).addScaledVector(vCamBack, -sinP).normalize();
       camera.position.copy(vCamPos);
       camera.up.copy(vScreenUp);
       camera.lookAt(vTarget);
 
-      // Station proximity check (open on approach, auto-close on leaving with hysteresis)
+      // Station proximity check (open on approach, close on leaving with hysteresis)
       if (!welcomeOpen) {
         let nearest = null;
         let nearestDist = Infinity;
@@ -1573,8 +1665,7 @@
         }
 
         if (activeStation) {
-          const currentDist = astroDir.angleTo(activeStation.dir) * PLANET_R;
-          if (currentDist > activeStation.exitDist) {
+          if (astroDir.angleTo(activeStation.dir) * PLANET_R > activeStation.exitDist) {
             closeStationPanel(false);
           }
         }
@@ -1592,7 +1683,7 @@
       }
     }
 
-    // ---------- 3D-to-2D Projected Station Badges ----------
+    // ---------- 3D-to-2D Projected Station Markers ----------
     function updateStationMarkers() {
       const w = window.innerWidth;
       const h = window.innerHeight;
@@ -1628,7 +1719,6 @@
     let dprAdjustCooldown = 0;
     let frameCount = 0;
 
-    // Prime initial transforms before first paint
     stepPhysics(FIXED_DT);
 
     function animate(now) {
@@ -1636,7 +1726,6 @@
       const rawDt = Math.min(0.083, Math.max(0, (now - lastNow) / 1000));
       lastNow = now;
 
-      // Adaptive DPR for smooth mobile performance
       const frameMs = rawDt * 1000;
       avgFrameMs = avgFrameMs * 0.94 + frameMs * 0.06;
       dprAdjustCooldown -= rawDt;
@@ -1660,8 +1749,8 @@
         steps++;
       }
 
-      // Animate procedural world props
       spaceBackdrop.update(simTime);
+      orbitalRing.update(simTime);
       hkFlag.update(simTime);
       for (const s of stationUpdaters) {
         s.update(simTime, activeStation && activeStation.id === s.id);
@@ -1674,7 +1763,6 @@
 
     requestAnimationFrame(animate);
 
-    // Clean read-only inspection API for automated verification
     window.__PORTFOLIO__ = {
       getState: () => ({
         welcomeOpen,
