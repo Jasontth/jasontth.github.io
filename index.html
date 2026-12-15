@@ -3,12 +3,12 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-  <meta name="theme-color" content="#0b1636">
-  <meta name="description" content="Jason Tsang — IT Trainee at Airport Authority Hong Kong and CUHK Data Science graduate. Explore a cozy Animal Crossing-inspired moon village portfolio.">
+  <meta name="theme-color" content="#030712">
+  <meta name="description" content="Jason Tsang — IT Trainee at Airport Authority Hong Kong and CUHK Data Science graduate. Explore an interactive futuristic SpaceX &amp; Tesla lunar outpost.">
   <meta name="author" content="Jason Tsang">
   <link rel="canonical" href="https://jasontth.com/">
   <meta property="og:title" content="Jason Tsang">
-  <meta property="og:description" content="IT Trainee at Airport Authority Hong Kong · CUHK Data Science (First Class). Stroll through the cozy Moon Village portfolio.">
+  <meta property="og:description" content="IT Trainee at Airport Authority Hong Kong · CUHK Data Science (First Class). Futuristic Lunar Base 3D Portfolio.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://jasontth.com/">
   <meta property="og:image" content="https://jasontth.com/og.jpg">
@@ -24,32 +24,31 @@
   <style>
     :root {
       color-scheme: dark;
-      --ink: #fffdf7;
-      --ink-soft: rgba(252, 246, 234, 0.84);
-      --ink-muted: rgba(232, 224, 210, 0.58);
-      --cream: #fff9eb;
-      --warm-gold: #ffd978;
-      --mint: #7de8d4;
-      --coral: #ff9c84;
-      --pink: #ffb3d6;
+      --ink: #f8fbff;
+      --ink-soft: rgba(226, 238, 255, 0.82);
+      --ink-muted: rgba(168, 188, 218, 0.62);
+      --cyan: #38f2ff;
+      --emerald: #38ff9c;
+      --crimson: #ff3355;
+      --purple: #b48cff;
+      --btc: #f7a81b;
       --glass-body: linear-gradient(
         155deg,
-        rgba(24, 38, 72, 0.56) 0%,
-        rgba(15, 25, 52, 0.48) 58%,
-        rgba(30, 44, 80, 0.52) 100%
+        rgba(9, 14, 26, 0.72) 0%,
+        rgba(5, 8, 17, 0.66) 100%
       );
       --glass-sheen: linear-gradient(
         135deg,
-        rgba(255, 252, 240, 0.16) 0%,
-        rgba(160, 228, 255, 0.05) 45%,
-        rgba(255, 226, 178, 0.09) 100%
+        rgba(255, 255, 255, 0.14) 0%,
+        rgba(56, 242, 255, 0.04) 45%,
+        rgba(255, 255, 255, 0.06) 100%
       );
-      --glass-border: rgba(255, 248, 232, 0.28);
-      --glass-highlight: rgba(255, 252, 244, 0.44);
-      --glass-shadow: 0 22px 54px rgba(6, 10, 26, 0.52);
-      --glass-noise: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)' opacity='0.45'/%3E%3C/svg%3E");
-      --font: "SF Pro Rounded", "Hiragino Maru Gothic ProN", ui-rounded, -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
-      --display: "SF Pro Rounded", ui-rounded, -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+      --glass-border: rgba(155, 224, 255, 0.24);
+      --glass-highlight: rgba(255, 255, 255, 0.34);
+      --glass-shadow: 0 24px 58px rgba(0, 4, 14, 0.65);
+      --glass-noise: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)' opacity='0.4'/%3E%3C/svg%3E");
+      --font: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter", "Segoe UI", system-ui, sans-serif;
+      --mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
     }
 
     *, *::before, *::after {
@@ -66,7 +65,7 @@
       margin: 0;
       padding: 0;
       overflow: hidden;
-      background: #08122b;
+      background: #030712;
       overscroll-behavior: none;
     }
 
@@ -111,17 +110,17 @@
       cursor: grabbing;
     }
 
-    /* Cozy Animal Crossing × Frosted Glass Surface */
+    /* Futuristic Obsidian Glassmorphism Surface */
     .glass {
       position: relative;
       background: var(--glass-body);
-      backdrop-filter: blur(20px) saturate(168%);
-      -webkit-backdrop-filter: blur(20px) saturate(168%);
-      border: 1.5px solid var(--glass-border);
+      backdrop-filter: blur(22px) saturate(165%);
+      -webkit-backdrop-filter: blur(22px) saturate(165%);
+      border: 1px solid var(--glass-border);
       box-shadow:
         var(--glass-shadow),
-        inset 0 1.5px 0 var(--glass-highlight),
-        inset 0 -1px 0 rgba(255, 255, 255, 0.08);
+        inset 0 1px 0 var(--glass-highlight),
+        inset 0 -1px 0 rgba(255, 255, 255, 0.06);
       overflow: hidden;
     }
 
@@ -131,7 +130,7 @@
       inset: 0;
       background-image: var(--glass-noise);
       background-size: 120px 120px;
-      opacity: 0.04;
+      opacity: 0.038;
       pointer-events: none;
       mix-blend-mode: overlay;
     }
@@ -147,6 +146,100 @@
     .glass > * {
       position: relative;
       z-index: 1;
+    }
+
+    /* Rocket Launch Preloader */
+    #loader {
+      position: fixed;
+      inset: 0;
+      z-index: 99;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: radial-gradient(circle at 50% 42%, #0c1730 0%, #030712 72%);
+      transition: opacity 0.5s ease, visibility 0.5s ease;
+    }
+
+    #loader.done {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .loader-rocket-wrap {
+      position: relative;
+      width: 112px;
+      height: 152px;
+      display: grid;
+      place-items: center;
+      margin-bottom: 18px;
+    }
+
+    .loader-stars {
+      position: absolute;
+      inset: -14px;
+      border-radius: 50%;
+      background:
+        radial-gradient(1.5px 1.5px at 18% 22%, #ffffff 90%, transparent),
+        radial-gradient(2px 2px at 82% 28%, #38f2ff 90%, transparent),
+        radial-gradient(1.5px 1.5px at 26% 78%, #38ff9c 90%, transparent),
+        radial-gradient(2px 2px at 74% 84%, #ffffff 90%, transparent);
+      animation: starDrift 1.4s linear infinite;
+    }
+
+    @keyframes starDrift {
+      0% { transform: translateY(-10px); opacity: 0.35; }
+      50% { opacity: 1; }
+      100% { transform: translateY(14px); opacity: 0.35; }
+    }
+
+    .loader-svg {
+      width: 72px;
+      height: 120px;
+      animation: rocketThrust 0.9s ease-in-out infinite alternate;
+      filter: drop-shadow(0 0 18px rgba(56, 242, 255, 0.45));
+    }
+
+    @keyframes rocketThrust {
+      0% { transform: translateY(3px); }
+      100% { transform: translateY(-5px); }
+    }
+
+    .loader-flame {
+      transform-origin: 36px 90px;
+      animation: flamePulse 0.18s ease-in-out infinite alternate;
+    }
+
+    @keyframes flamePulse {
+      0% { transform: scaleY(0.86) scaleX(0.92); opacity: 0.85; }
+      100% { transform: scaleY(1.16) scaleX(1.06); opacity: 1; }
+    }
+
+    .loader-telemetry {
+      font-family: var(--mono);
+      font-size: 11.5px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--cyan);
+      margin-bottom: 10px;
+    }
+
+    .loader-track {
+      width: 220px;
+      height: 4px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.12);
+      overflow: hidden;
+    }
+
+    #loader-bar {
+      width: 12%;
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--cyan), var(--emerald));
+      box-shadow: 0 0 12px rgba(56, 242, 255, 0.8);
+      transition: width 0.25s ease;
     }
 
     /* HUD */
@@ -174,21 +267,28 @@
       display: inline-flex;
       align-items: center;
       gap: 10px;
-      padding: 8px 15px;
+      padding: 7px 14px;
       border-radius: 999px;
       font-size: 13px;
       white-space: nowrap;
     }
 
-    .brand-star {
-      color: var(--warm-gold);
-      font-size: 15px;
-      text-shadow: 0 0 10px rgba(255, 217, 120, 0.8);
-      line-height: 1;
+    .status-led {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--cyan);
+      box-shadow: 0 0 10px var(--cyan);
+      animation: pulseLed 2s ease-in-out infinite;
+      flex-shrink: 0;
+    }
+
+    @keyframes pulseLed {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.55; transform: scale(0.84); }
     }
 
     .brand-name {
-      font-family: var(--display);
       font-weight: 700;
       letter-spacing: -0.015em;
     }
@@ -196,7 +296,7 @@
     .brand-sep {
       width: 1px;
       height: 12px;
-      background: rgba(255, 248, 232, 0.28);
+      background: rgba(255, 255, 255, 0.22);
     }
 
     .brand-role {
@@ -204,14 +304,33 @@
       font-size: 12.5px;
     }
 
-    .badge-chip {
+    .btc-chip {
+      font-family: var(--mono);
       font-size: 11.5px;
       font-weight: 700;
-      padding: 2px 8px;
+      padding: 2px 9px;
       border-radius: 999px;
-      background: rgba(255, 217, 120, 0.18);
-      border: 1px solid rgba(255, 224, 138, 0.42);
-      color: #ffefc2;
+      background: rgba(247, 168, 27, 0.16);
+      border: 1px solid rgba(247, 168, 27, 0.5);
+      color: #ffd97d;
+    }
+
+    .replay-btn {
+      width: 24px;
+      height: 24px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      border: 1px solid rgba(56, 242, 255, 0.34);
+      background: rgba(56, 242, 255, 0.12);
+      font-size: 12px;
+      padding: 0;
+      transition: transform 0.18s ease, background 0.18s ease;
+    }
+
+    .replay-btn:hover {
+      background: rgba(56, 242, 255, 0.25);
+      transform: scale(1.06);
     }
 
     .station-nav {
@@ -238,7 +357,7 @@
     }
 
     .nav-btn:hover {
-      background: rgba(255, 250, 238, 0.12);
+      background: rgba(255, 255, 255, 0.1);
       color: var(--ink);
     }
 
@@ -247,8 +366,8 @@
     }
 
     .nav-btn.active {
-      background: rgba(255, 244, 214, 0.2);
-      border-color: rgba(255, 234, 178, 0.52);
+      background: rgba(56, 242, 255, 0.16);
+      border-color: rgba(56, 242, 255, 0.48);
       color: #ffffff;
     }
 
@@ -260,17 +379,18 @@
       transition: transform 0.2s ease, box-shadow 0.2s ease;
     }
 
-    .nav-btn[data-goto="WORK"] .nav-dot { background: #72e6ff; }
-    .nav-btn[data-goto="EDUCATION"] .nav-dot { background: #ffe07a; }
-    .nav-btn[data-goto="PROJECTS"] .nav-dot { background: #ffa688; }
-    .nav-btn[data-goto="CONTACT"] .nav-dot { background: #ffa8d2; }
+    .nav-btn[data-goto="WORK"] .nav-dot { background: var(--cyan); }
+    .nav-btn[data-goto="EDUCATION"] .nav-dot { background: var(--emerald); }
+    .nav-btn[data-goto="PROJECTS"] .nav-dot { background: var(--crimson); }
+    .nav-btn[data-goto="CONTACT"] .nav-dot { background: var(--purple); }
 
-    .nav-btn.active .nav-dot {
-      transform: scale(1.25);
+    .nav-btn.active .nav-dot,
+    .nav-btn.visited .nav-dot {
+      transform: scale(1.18);
       box-shadow: 0 0 8px currentColor;
     }
 
-    /* 3D Projected Cozy Sign Bubbles */
+    /* Projected Floating 3D Station Badges */
     #station-markers {
       position: absolute;
       inset: 0;
@@ -279,83 +399,142 @@
 
     .station-tag {
       position: absolute;
-      left: 0;
       top: 0;
-      transform: translate(-50%, -100%);
-      pointer-events: auto;
+      left: 0;
       display: inline-flex;
       align-items: center;
-      gap: 7px;
-      padding: 6px 13px;
+      gap: 6px;
+      padding: 5px 12px;
       border-radius: 999px;
-      font-size: 12px;
+      font-family: var(--mono);
+      font-size: 11px;
       font-weight: 700;
-      color: #fffdf8;
-      background: rgba(22, 36, 68, 0.56);
-      backdrop-filter: blur(14px) saturate(160%);
-      -webkit-backdrop-filter: blur(14px) saturate(160%);
-      border: 1.5px solid rgba(255, 248, 232, 0.32);
-      box-shadow: 0 10px 26px rgba(6, 10, 26, 0.42), inset 0 1px 0 rgba(255, 252, 244, 0.38);
-      transition: opacity 0.2s ease, transform 0.16s ease, border-color 0.2s ease;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--ink);
+      background: rgba(7, 11, 22, 0.68);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(155, 224, 255, 0.26);
+      box-shadow: 0 10px 26px rgba(0, 4, 14, 0.45);
+      pointer-events: auto;
+      transform: translate3d(-50%, -100%, 0);
+      transition: opacity 0.25s ease, border-color 0.2s ease, background 0.2s ease;
       white-space: nowrap;
-      will-change: transform, opacity;
     }
 
     .station-tag:hover {
-      border-color: rgba(255, 236, 178, 0.72);
-      background: rgba(34, 52, 92, 0.68);
+      background: rgba(14, 24, 46, 0.84);
+      border-color: rgba(56, 242, 255, 0.6);
     }
 
-    .station-tag-dot {
-      width: 7px;
-      height: 7px;
+    .station-tag .dot {
+      width: 6px;
+      height: 6px;
       border-radius: 50%;
     }
 
-    /* Iconic Animal Crossing Dialogue Bubble Panel (Frosted Glass Edition!) */
+    .station-tag.active {
+      border-color: rgba(255, 255, 255, 0.72);
+      background: rgba(18, 30, 56, 0.88);
+    }
+
+    /* Controls Pill & Toast */
+    #controls-hint {
+      position: absolute;
+      left: max(18px, env(safe-area-inset-left));
+      bottom: max(16px, env(safe-area-inset-bottom));
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 13px;
+      border-radius: 999px;
+      font-size: 12px;
+      color: var(--ink-soft);
+      transition: opacity 0.5s ease;
+    }
+
+    #controls-hint.faded {
+      opacity: 0.52;
+    }
+
+    #controls-hint kbd {
+      display: inline-block;
+      padding: 1px 6px;
+      border-radius: 6px;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      font-family: var(--mono);
+      font-size: 10.5px;
+      font-weight: 700;
+      color: #ffffff;
+    }
+
+    #btc-toast {
+      position: fixed;
+      top: 70px;
+      left: 50%;
+      transform: translate(-50%, -10px) scale(0.95);
+      z-index: 6;
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-family: var(--mono);
+      font-size: 12px;
+      font-weight: 700;
+      color: #ffe28c;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.28s ease, transform 0.34s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    #btc-toast.show {
+      opacity: 1;
+      transform: translate(-50%, 0) scale(1);
+    }
+
+    /* Futuristic Station Info Glass Card */
     #panel-wrap {
       position: fixed;
       left: 50%;
-      bottom: max(22px, env(safe-area-inset-bottom));
-      transform: translateX(-50%) translateY(20px) scale(0.96);
+      bottom: max(18px, env(safe-area-inset-bottom));
       width: min(560px, calc(100vw - 32px));
-      z-index: 6;
+      z-index: 5;
       pointer-events: none;
       opacity: 0;
-      visibility: hidden;
-      transition: opacity 0.28s cubic-bezier(0.22, 1, 0.36, 1), transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+      transform: translate(-50%, 26px) scale(0.97);
+      transition: opacity 0.3s cubic-bezier(0.22, 1, 0.36, 1), transform 0.36s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     #panel-wrap.open {
       opacity: 1;
-      visibility: visible;
-      transform: translateX(-50%) translateY(0) scale(1);
+      transform: translate(-50%, 0) scale(1);
       pointer-events: auto;
     }
 
-    /* Classic AC perched pill nameplate on top-left corner of dialogue box */
     #panel-pill {
       position: relative;
       z-index: 2;
       display: inline-flex;
       align-items: center;
       gap: 7px;
-      margin: 0 0 -14px 20px;
-      padding: 6px 16px;
+      margin-left: 20px;
+      margin-bottom: -12px;
+      padding: 5px 14px;
       border-radius: 999px;
-      font-family: var(--display);
-      font-size: 13px;
+      font-family: var(--mono);
+      font-size: 11px;
       font-weight: 800;
-      letter-spacing: 0.02em;
-      color: #1a243d;
-      background: #ffe07a;
-      box-shadow: 0 6px 18px rgba(8, 12, 28, 0.36), inset 0 1.5px 0 rgba(255, 255, 255, 0.65);
-      transform: rotate(-1.2deg);
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: #040914;
+      background: var(--cyan);
+      border: 1.5px solid rgba(255, 255, 255, 0.72);
+      box-shadow: 0 8px 20px rgba(0, 8, 22, 0.45);
     }
 
     #station-panel {
-      border-radius: 30px;
-      padding: 24px 24px 18px;
+      border-radius: 24px;
+      padding: 22px 22px 16px;
     }
 
     .panel-head-row {
@@ -368,54 +547,52 @@
 
     .panel-heading {
       margin: 0;
-      font-family: var(--display);
-      font-size: 21px;
-      font-weight: 800;
+      font-size: 20px;
+      font-weight: 700;
       letter-spacing: -0.02em;
-      color: var(--cream);
+      line-height: 1.15;
     }
 
     .panel-lede {
       margin: 4px 0 0;
       font-size: 13.5px;
-      line-height: 1.44;
+      line-height: 1.45;
       color: var(--ink-soft);
     }
 
     .panel-close {
-      width: 32px;
-      height: 32px;
-      border-radius: 50%;
-      border: 1.5px solid rgba(255, 248, 232, 0.28);
-      background: rgba(255, 250, 238, 0.12);
-      color: var(--cream);
+      flex-shrink: 0;
+      width: 30px;
+      height: 30px;
       display: grid;
       place-items: center;
-      font-size: 18px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      background: rgba(255, 255, 255, 0.09);
+      color: var(--ink);
+      font-size: 16px;
       line-height: 1;
-      flex-shrink: 0;
-      transition: background 0.18s ease, transform 0.16s ease;
+      transition: background 0.18s ease;
     }
 
     .panel-close:hover {
-      background: rgba(255, 250, 238, 0.24);
-      transform: scale(1.06);
+      background: rgba(255, 255, 255, 0.2);
     }
 
     .panel-list {
-      list-style: none;
-      margin: 12px 0 0;
+      margin: 0;
       padding: 0;
+      list-style: none;
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
       gap: 8px;
     }
 
     .panel-item {
       padding: 10px 13px;
-      border-radius: 18px;
-      background: rgba(255, 250, 238, 0.08);
-      border: 1px solid rgba(255, 248, 232, 0.16);
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.14);
       font-size: 13px;
       line-height: 1.4;
       color: var(--ink-soft);
@@ -423,164 +600,35 @@
 
     .panel-item strong {
       display: block;
-      color: var(--cream);
+      font-size: 12.5px;
       font-weight: 700;
-      font-size: 13px;
+      color: #ffffff;
       margin-bottom: 2px;
     }
 
     .panel-item a {
-      color: #ffe79e;
+      color: var(--cyan);
       text-decoration: none;
-      border-bottom: 1px solid rgba(255, 231, 158, 0.45);
-    }
-
-    .panel-item a:hover {
-      color: #ffffff;
-      border-bottom-color: #ffffff;
+      font-weight: 600;
+      border-bottom: 1px solid rgba(56, 242, 255, 0.35);
     }
 
     .panel-foot {
-      margin-top: 12px;
-      padding-top: 10px;
-      border-top: 1px solid rgba(255, 248, 232, 0.14);
+      margin-top: 10px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      font-size: 12px;
+      font-size: 11.5px;
       color: var(--ink-muted);
     }
 
     .panel-foot a {
-      color: #ffe79e;
-      font-weight: 600;
+      color: #ffd97d;
       text-decoration: none;
-    }
-
-    /* Desktop Control Hint */
-    #controls-hint {
-      position: absolute;
-      left: max(18px, env(safe-area-inset-left));
-      bottom: max(20px, env(safe-area-inset-bottom));
-      padding: 8px 14px;
-      border-radius: 999px;
-      font-size: 12px;
-      color: var(--ink-soft);
-      display: inline-flex;
-      align-items: center;
-      gap: 9px;
-      transition: opacity 0.4s ease;
-    }
-
-    #controls-hint.faded {
-      opacity: 0.46;
-    }
-
-    #controls-hint kbd {
-      font-family: var(--font);
-      font-size: 10.5px;
-      font-weight: 700;
-      padding: 2px 6px;
-      border-radius: 7px;
-      background: rgba(255, 250, 238, 0.16);
-      border: 1px solid rgba(255, 248, 232, 0.28);
-      color: var(--cream);
-    }
-
-    body.touch-mode #controls-hint {
-      display: none;
-    }
-
-    /* Cozy Star Collect Toast */
-    #star-toast {
-      position: fixed;
-      top: 74px;
-      left: 50%;
-      transform: translateX(-50%) translateY(-8px);
-      padding: 7px 16px;
-      border-radius: 999px;
-      font-size: 12.5px;
-      font-weight: 700;
-      color: #ffefc2;
-      z-index: 7;
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.25s ease, transform 0.25s ease;
-    }
-
-    #star-toast.show {
-      opacity: 1;
-      transform: translateX(-50%) translateY(0);
-    }
-
-    /* Mobile Touch Joystick */
-    #joystick-zone {
-      position: fixed;
-      left: max(16px, env(safe-area-inset-left));
-      bottom: max(18px, env(safe-area-inset-bottom));
-      width: 112px;
-      height: 112px;
-      z-index: 5;
-      pointer-events: auto;
-      display: none;
-      align-items: center;
-      justify-content: center;
-      touch-action: none;
-    }
-
-    body.touch-mode #joystick-zone {
-      display: flex;
-    }
-
-    #joystick-base {
-      width: 100px;
-      height: 100px;
-      border-radius: 50%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      background: rgba(24, 38, 72, 0.44);
-      backdrop-filter: blur(18px) saturate(165%);
-      -webkit-backdrop-filter: blur(18px) saturate(165%);
-      border: 1.5px solid rgba(255, 248, 232, 0.3);
-      box-shadow: 0 12px 28px rgba(6, 10, 26, 0.44), inset 0 1px 0 rgba(255, 252, 244, 0.38);
-    }
-
-    #joystick-knob {
-      width: 42px;
-      height: 42px;
-      border-radius: 50%;
-      background: linear-gradient(145deg, rgba(255, 248, 224, 0.56), rgba(255, 214, 130, 0.3));
-      border: 1.5px solid rgba(255, 252, 244, 0.68);
-      box-shadow: 0 6px 16px rgba(6, 10, 26, 0.38);
-      transform: translate3d(0, 0, 0);
-      will-change: transform;
-    }
-
-    #touch-hint {
-      position: fixed;
-      right: max(16px, env(safe-area-inset-right));
-      bottom: max(26px, env(safe-area-inset-bottom));
-      padding: 7px 13px;
-      border-radius: 999px;
-      font-size: 11.5px;
       font-weight: 600;
-      color: var(--ink-soft);
-      z-index: 4;
-      display: none;
-      pointer-events: none;
-      transition: opacity 0.4s ease;
     }
 
-    body.touch-mode #touch-hint {
-      display: inline-flex;
-    }
-
-    #touch-hint.faded {
-      opacity: 0;
-    }
-
-    /* Cozy Animal Crossing Welcome Modal */
+    /* Welcome Overlay */
     #welcome {
       position: fixed;
       inset: 0;
@@ -588,8 +636,8 @@
       display: grid;
       place-items: center;
       padding: 20px;
-      background: radial-gradient(circle at 50% 45%, rgba(10, 18, 42, 0.1), rgba(6, 10, 26, 0.52));
-      transition: opacity 0.35s ease, visibility 0.35s ease;
+      background: radial-gradient(circle at 50% 45%, rgba(4, 10, 22, 0.14), rgba(2, 5, 14, 0.56));
+      transition: opacity 0.38s ease, visibility 0.38s ease;
     }
 
     #welcome.dismissed {
@@ -599,40 +647,39 @@
     }
 
     .welcome-card {
-      width: min(430px, 100%);
-      border-radius: 32px;
-      padding: 28px 28px 24px;
-      text-align: left;
+      width: min(440px, 100%);
+      border-radius: 28px;
+      padding: 26px 26px 22px;
     }
 
     .welcome-pill {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
+      gap: 7px;
       padding: 4px 12px;
       border-radius: 999px;
-      background: rgba(255, 217, 120, 0.2);
-      border: 1px solid rgba(255, 224, 138, 0.45);
-      color: #ffefc2;
-      font-size: 11.5px;
+      font-family: var(--mono);
+      font-size: 11px;
       font-weight: 700;
-      letter-spacing: 0.04em;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--cyan);
+      background: rgba(56, 242, 255, 0.12);
+      border: 1px solid rgba(56, 242, 255, 0.36);
       margin-bottom: 12px;
     }
 
     .welcome-card h1 {
-      margin: 0 0 10px;
-      font-family: var(--display);
-      font-size: clamp(29px, 5vw, 35px);
-      font-weight: 800;
+      margin: 0 0 8px;
+      font-size: clamp(28px, 4.4vw, 35px);
+      font-weight: 750;
       letter-spacing: -0.025em;
-      line-height: 1.08;
-      color: var(--cream);
+      line-height: 1.06;
     }
 
     .welcome-sub {
-      margin: 0 0 22px;
-      font-size: 14px;
+      margin: 0 0 20px;
+      font-size: 14.5px;
       line-height: 1.5;
       color: var(--ink-soft);
     }
@@ -642,54 +689,114 @@
       align-items: center;
       justify-content: space-between;
       gap: 14px;
-      flex-wrap: wrap;
     }
 
     #enter-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 12px 24px;
+      padding: 11px 22px;
       border-radius: 999px;
-      border: 1.5px solid rgba(255, 240, 192, 0.72);
-      background: linear-gradient(135deg, #ffe07a, #ffba7a);
-      color: #1b2440;
-      font-size: 14.5px;
+      border: 1px solid rgba(255, 255, 255, 0.5);
+      background: linear-gradient(135deg, #5ff6ff 0%, #38ff9c 100%);
+      color: #030a14;
+      font-size: 14px;
       font-weight: 800;
-      box-shadow: 0 10px 26px rgba(10, 16, 38, 0.4), inset 0 1.5px 0 rgba(255, 255, 255, 0.72);
-      transition: transform 0.18s ease, filter 0.18s ease;
+      box-shadow: 0 12px 28px rgba(56, 242, 255, 0.34);
+      transition: transform 0.16s ease, filter 0.16s ease;
     }
 
     #enter-btn:hover {
+      transform: translateY(-1px);
       filter: brightness(1.06);
-      transform: translateY(-1.5px);
-    }
-
-    #enter-btn:active {
-      transform: scale(0.97);
     }
 
     .welcome-meta {
-      font-size: 12px;
-      font-weight: 600;
+      font-family: var(--mono);
+      font-size: 11.5px;
       color: var(--ink-muted);
     }
 
-    /* Mobile Portrait (390x844) */
+    /* Mobile Virtual Joystick */
+    #joystick-zone {
+      position: fixed;
+      left: max(16px, env(safe-area-inset-left));
+      bottom: max(18px, env(safe-area-inset-bottom));
+      width: 114px;
+      height: 114px;
+      z-index: 6;
+      display: none;
+      touch-action: none;
+    }
+
+    #joystick-base {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      background: rgba(8, 14, 28, 0.56);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1.5px solid rgba(155, 224, 255, 0.3);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22), 0 14px 32px rgba(0, 4, 14, 0.45);
+    }
+
+    #joystick-knob {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: 44px;
+      height: 44px;
+      margin-left: -22px;
+      margin-top: -22px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 32% 30%, #ffffff 0%, #7ff6ff 58%, #28c8e6 100%);
+      border: 1.5px solid rgba(255, 255, 255, 0.85);
+      box-shadow: 0 6px 16px rgba(56, 242, 255, 0.35);
+      transform: translate3d(0, 0, 0);
+      pointer-events: none;
+    }
+
+    #touch-hint {
+      position: fixed;
+      right: max(16px, env(safe-area-inset-right));
+      bottom: max(22px, env(safe-area-inset-bottom));
+      z-index: 4;
+      display: none;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      color: var(--ink-soft);
+      pointer-events: none;
+      transition: opacity 0.45s ease;
+    }
+
+    #touch-hint.faded {
+      opacity: 0;
+    }
+
+    body.touch-mode #controls-hint {
+      display: none;
+    }
+
+    body.touch-mode #joystick-zone,
+    body.touch-mode #touch-hint {
+      display: block;
+    }
+
     @media (max-width: 680px) {
       #topbar {
-        top: max(12px, env(safe-area-inset-top));
-        left: max(12px, env(safe-area-inset-left));
-        right: max(12px, env(safe-area-inset-right));
         flex-direction: column;
         align-items: stretch;
         gap: 8px;
       }
 
       .brand-pill {
-        justify-content: center;
-        padding: 7px 14px;
+        justify-content: space-between;
+        padding: 6px 12px;
         font-size: 12.5px;
+      }
+
+      .brand-sep,
+      .brand-role {
+        display: none;
       }
 
       .station-nav {
@@ -713,8 +820,8 @@
       }
 
       #station-panel {
-        padding: 20px 16px 14px;
-        border-radius: 24px;
+        padding: 18px 16px 14px;
+        border-radius: 22px;
       }
 
       .panel-heading {
@@ -733,18 +840,43 @@
   </style>
 </head>
 <body>
-  <canvas id="scene" tabindex="0" aria-label="Jason Tsang cozy Animal Crossing moon village portfolio"></canvas>
+  <!-- Instant Rocket Launch Preloader -->
+  <div id="loader" aria-live="polite">
+    <div class="loader-rocket-wrap">
+      <div class="loader-stars"></div>
+      <svg class="loader-svg" viewBox="0 0 72 120" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <!-- Raptor Plasma Exhaust -->
+        <path class="loader-flame" d="M36 89 C27 97 30 112 36 118 C42 112 45 97 36 89 Z" fill="#38f2ff"/>
+        <path class="loader-flame" d="M36 89 C32 95 33 105 36 110 C39 105 40 95 36 89 Z" fill="#ffffff"/>
+        <!-- Aft Aero Flaps -->
+        <path d="M22 70 L14 84 L23 86 Z" fill="#1b2434" stroke="#88f4ff" stroke-width="1"/>
+        <path d="M50 70 L58 84 L49 86 Z" fill="#1b2434" stroke="#88f4ff" stroke-width="1"/>
+        <!-- Starship Hull -->
+        <path d="M36 8 C26 24 23 38 23 88 L49 88 C49 38 46 24 36 8 Z" fill="#e8eff8" stroke="#ffffff" stroke-width="1.4"/>
+        <path d="M36 8 C44 24 46 38 46 88 L49 88 C49 38 46 24 36 8 Z" fill="#161c28"/>
+        <!-- Forward Flaps & Telemetry Window -->
+        <path d="M25 32 L18 40 L25 43 Z" fill="#1b2434"/>
+        <path d="M47 32 L54 40 L47 43 Z" fill="#1b2434"/>
+        <circle cx="36" cy="40" r="4.5" fill="#0d1b30" stroke="#38f2ff" stroke-width="1.5"/>
+      </svg>
+    </div>
+    <div class="loader-telemetry" id="loader-status">IGNITION SEQUENCE START</div>
+    <div class="loader-track"><div id="loader-bar"></div></div>
+  </div>
+
+  <canvas id="scene" tabindex="0" aria-label="Jason Tsang futuristic SpaceX and Tesla lunar outpost"></canvas>
 
   <div id="hud">
     <header id="topbar">
       <div class="brand-pill glass">
-        <span class="brand-star" aria-hidden="true">★</span>
+        <span class="status-led" aria-hidden="true"></span>
         <span class="brand-name">Jason Tsang</span>
         <span class="brand-sep" aria-hidden="true"></span>
         <span class="brand-role">IT Trainee · AAHK</span>
-        <span class="badge-chip" id="star-counter">★ 0/5</span>
+        <span class="btc-chip" id="btc-counter">₿ 0/5</span>
+        <button class="replay-btn" id="replay-btn" type="button" title="Replay Starship landing burn" aria-label="Replay Starship landing">🚀</button>
       </div>
-      <nav class="station-nav glass" aria-label="Moon village stations">
+      <nav class="station-nav glass" aria-label="Lunar base modules">
         <button class="nav-btn" type="button" data-goto="WORK"><span class="nav-dot"></span>Work</button>
         <button class="nav-btn" type="button" data-goto="EDUCATION"><span class="nav-dot"></span>Education</button>
         <button class="nav-btn" type="button" data-goto="PROJECTS"><span class="nav-dot"></span>Projects</button>
@@ -755,14 +887,14 @@
     <div id="station-markers" aria-hidden="true"></div>
 
     <div id="controls-hint" class="glass">
-      <span><kbd>WASD</kbd> stroll</span>
-      <span><kbd>Shift</kbd> dash</span>
+      <span><kbd>WASD</kbd> move</span>
+      <span><kbd>Shift</kbd> sprint</span>
       <span>·</span>
       <span>Drag to orbit</span>
     </div>
   </div>
 
-  <div id="star-toast" class="glass">★ Found a Star Fragment!</div>
+  <div id="btc-toast" class="glass">₿ Collected Bitcoin!</div>
 
   <div id="joystick-zone" aria-label="Touch movement joystick">
     <div id="joystick-base">
@@ -771,9 +903,9 @@
   </div>
   <div id="touch-hint" class="glass">Drag sky to look</div>
 
-  <!-- Animal Crossing Dialogue Bubble Card -->
+  <!-- Obsidian Glass Station Info Panel -->
   <div id="panel-wrap" role="dialog" aria-modal="false" aria-labelledby="panel-title">
-    <div id="panel-pill">Work · Moon Skyport</div>
+    <div id="panel-pill">Work · Starship Pad</div>
     <section id="station-panel" class="glass">
       <div class="panel-head-row">
         <div>
@@ -792,12 +924,12 @@
 
   <div id="welcome" role="dialog" aria-modal="true" aria-labelledby="welcome-title">
     <div class="welcome-card glass">
-      <div class="welcome-pill">★ Moon Village · Hong Kong</div>
+      <div class="welcome-pill">Lunar Base · Hong Kong</div>
       <h1 id="welcome-title">Jason Tsang</h1>
-      <p class="welcome-sub">IT Trainee at Airport Authority Hong Kong &amp; CUHK Data Science graduate (First Class). Stroll around my cozy moon village to visit four spots.</p>
+      <p class="welcome-sub">IT Trainee at Airport Authority Hong Kong &amp; CUHK Data Science graduate (First Class). Explore the SpaceX &amp; Tesla lunar outpost.</p>
       <div class="welcome-actions">
-        <button id="enter-btn" type="button">Visit Village</button>
-        <span class="welcome-meta">4 stops · Star fragments</span>
+        <button id="enter-btn" type="button">Enter Base</button>
+        <span class="welcome-meta">4 stations · 5 Bitcoins</span>
       </div>
     </div>
   </div>
@@ -806,73 +938,73 @@
     import * as THREE from './vendor/three.module.js';
     import {
       mulberry32,
-      WORLD_CURVE_UNIFORMS,
-      applyACWorldCurve,
-      curveObjectMaterials,
-      bendWorldPoint,
-      createCozyEnvMap,
+      createSpaceStudioEnvMap,
       createMaterialLibrary,
-      createMoonVillageTerrain,
-      createACVillagerAstronaut,
-      createStarFragmentMesh,
-      createACSkyportStation,
-      createACObservatoryStation,
-      createACWorkshopStation,
-      createACMoonPostStation,
-      createACHKFlag,
-      createACMoonTree,
-      createACStreetLamp,
-      createACBench,
-      createACCrescentChair,
-      createACBush,
-      createACCrystalCluster,
-      createACMoonRock,
-      createACFence,
-      createACFlowerPatch,
-      createACSpaceSky
+      createLunarBaseTerrain,
+      createSpaceXAstronaut,
+      createMoonRabbit,
+      createTeslaCybertruck,
+      createTeslaModel3,
+      createTeslaOptimus,
+      createBitcoinCoin,
+      createHKFlag,
+      createStarshipStation,
+      createObservatoryStation,
+      createCyberGarageStation,
+      createStarlinkStation,
+      createSpaceSky
     } from './assets/models.js';
 
-    // ---------- 4 Cozy Moon Village Stations (Concise, High-Level Copy) ----------
+    const loaderEl = document.getElementById('loader');
+    const loaderStatusEl = document.getElementById('loader-status');
+    const loaderBarEl = document.getElementById('loader-bar');
+    const nextFrame = () => new Promise((r) => requestAnimationFrame(r));
+    function setLoadProgress(pct, msg) {
+      loaderBarEl.style.width = `${pct}%`;
+      loaderStatusEl.textContent = msg;
+    }
+
+    // ---------- 4 Futuristic Base Modules (Concise Portfolio Content) ----------
     const STATIONS = [
       {
         id: 'WORK',
         label: 'Work',
-        pill: 'Work · Moon Skyport',
-        pillColor: '#72e6ff',
+        pill: 'Work · Starship Complex',
+        pillColor: '#38f2ff',
         title: 'Work',
         lede: 'IT Trainee at Airport Authority Hong Kong (2025 intake).',
         entries: [
           { title: 'Airport Authority Hong Kong', text: 'IT Trainee, 2025 intake · Project management & data.' },
           { title: 'Core Focus', text: 'Technology delivery, analytics, and cross-team coordination.' }
         ],
-        pos: new THREE.Vector3(11.4, 0, -10.2),
+        pos: new THREE.Vector3(7.6, 0, -6.2),
         colliderR: 2.35,
-        enterDist: 4.3,
-        exitDist: 5.2,
-        labelHeight: 4.55
+        enterDist: 4.1,
+        exitDist: 5.0,
+        labelHeight: 4.4
       },
       {
         id: 'EDUCATION',
         label: 'Education',
-        pill: 'Education · Observatory',
-        pillColor: '#ffe07a',
+        pill: 'Education · Data Observatory',
+        pillColor: '#38ff9c',
         title: 'Education',
         lede: 'BSc Data Science & Policy Studies, First Class Honours.',
         entries: [
           { title: 'The Chinese University of Hong Kong', text: 'Data Science graduate · First Class Honours.' },
           { title: 'Interests', text: 'Project management, applied data, and digital products.' }
         ],
-        pos: new THREE.Vector3(-11.4, 0, -10.2),
-        colliderR: 2.45,
-        enterDist: 4.35,
-        exitDist: 5.25,
-        labelHeight: 4.35
+        pos: new THREE.Vector3(-7.6, 0, -6.2),
+        colliderR: 2.3,
+        enterDist: 4.1,
+        exitDist: 5.0,
+        labelHeight: 3.65
       },
       {
         id: 'PROJECTS',
         label: 'Projects',
-        pill: 'Projects · Rover Workshop',
-        pillColor: '#ffa688',
+        pill: 'Projects · Tesla Cyber Lab',
+        pillColor: '#ff3355',
         title: 'Projects',
         lede: 'Applied data science, language models, and interactive builds.',
         entries: [
@@ -880,17 +1012,17 @@
           { title: 'Data Hackathons', text: 'Fast prototyping and analytical storytelling under pressure.' },
           { title: 'Interactive Web', text: 'Playable 3D worlds and clean data interfaces.' }
         ],
-        pos: new THREE.Vector3(-11.8, 0, 8.6),
-        colliderR: 2.4,
+        pos: new THREE.Vector3(-7.6, 0, 5.6),
+        colliderR: 2.45,
         enterDist: 4.3,
         exitDist: 5.2,
-        labelHeight: 3.55
+        labelHeight: 3.6
       },
       {
         id: 'CONTACT',
         label: 'Contact',
-        pill: 'Contact · Moon Post',
-        pillColor: '#ffa8d2',
+        pill: 'Contact · Starlink Array',
+        pillColor: '#b48cff',
         title: 'Contact',
         lede: 'Open to conversations in project management and data.',
         entries: [
@@ -898,955 +1030,784 @@
           { title: 'LinkedIn', href: 'https://www.linkedin.com/in/jasontth', text: 'linkedin.com/in/jasontth', external: true },
           { title: 'GitHub', href: 'https://github.com/Jasontth', text: 'github.com/Jasontth', external: true }
         ],
-        pos: new THREE.Vector3(11.8, 0, 8.6),
-        colliderR: 2.35,
-        enterDist: 4.3,
-        exitDist: 5.2,
-        labelHeight: 3.9
+        pos: new THREE.Vector3(7.6, 0, 5.6),
+        colliderR: 2.3,
+        enterDist: 4.1,
+        exitDist: 5.0,
+        labelHeight: 4.2
       }
     ];
 
-    // ---------- Renderer & Cozy Twilight Scene ----------
-    const canvas = document.getElementById('scene');
-    const isCoarsePointer = window.matchMedia('(pointer: coarse)').matches || 'ontouchstart' in window;
-    if (isCoarsePointer) document.body.classList.add('touch-mode');
+    async function init() {
+      const canvas = document.getElementById('scene');
+      const isCoarsePointer = window.matchMedia('(pointer: coarse)').matches || 'ontouchstart' in window;
+      if (isCoarsePointer) document.body.classList.add('touch-mode');
 
-    const renderer = new THREE.WebGLRenderer({
-      canvas,
-      antialias: !isCoarsePointer || window.devicePixelRatio < 2,
-      powerPreference: 'high-performance',
-      alpha: false
-    });
-    renderer.outputColorSpace = THREE.SRGBColorSpace;
-    renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    renderer.toneMappingExposure = 1.08;
-    renderer.shadowMap.enabled = false;
+      setLoadProgress(15, 'INITIALIZING TELEMETRY...');
+      await nextFrame();
 
-    let maxDpr = isCoarsePointer ? 1.65 : 2.0;
-    let currentDpr = Math.min(window.devicePixelRatio || 1, maxDpr);
-    renderer.setPixelRatio(currentDpr);
-    renderer.setSize(window.innerWidth, window.innerHeight, false);
-
-    const scene = new THREE.Scene();
-    scene.background = new THREE.Color(0x09132e);
-    scene.fog = new THREE.FogExp2(0x182b58, 0.0052);
-    const envTex = createCozyEnvMap(renderer);
-
-    const camera = new THREE.PerspectiveCamera(40, window.innerWidth / window.innerHeight, 0.25, 380);
-
-    // Warm Animal Crossing Moonlight + Soft Studio Rim + Twilight Bounce
-    const hemiLight = new THREE.HemisphereLight(0xb8d4ff, 0x454778, 1.15);
-    scene.add(hemiLight);
-
-    const moonSun = new THREE.DirectionalLight(0xfff0d4, 1.95);
-    moonSun.position.set(20, 30, 22);
-    scene.add(moonSun);
-
-    const backRim = new THREE.DirectionalLight(0x7cc8ff, 0.95);
-    backRim.position.set(-22, 16, -24);
-    scene.add(backRim);
-
-    const plazaLight = new THREE.PointLight(0xffcf7a, 2.6, 15, 1.6);
-    plazaLight.position.set(0, 3.0, 0.5);
-    scene.add(plazaLight);
-
-    // ---------- Build Cozy Animal Crossing Moon Village ----------
-    const mats = createMaterialLibrary(envTex);
-
-    const spaceSky = createACSpaceSky();
-    scene.add(spaceSky.group);
-
-    const terrain = createMoonVillageTerrain(mats);
-    scene.add(terrain.group);
-
-    const colliders = [];
-    const stationUpdaters = [];
-
-    // Place the 4 Cozy Stations facing inward toward the village center!
-    for (const st of STATIONS) {
-      let built;
-      if (st.id === 'WORK') built = createACSkyportStation(mats);
-      else if (st.id === 'EDUCATION') built = createACObservatoryStation(mats);
-      else if (st.id === 'PROJECTS') built = createACWorkshopStation(mats);
-      else built = createACMoonPostStation(mats);
-
-      built.group.position.copy(st.pos);
-      built.group.rotation.y = Math.atan2(-st.pos.x, -st.pos.z) * 0.32;
-      scene.add(built.group);
-      stationUpdaters.push({ id: st.id, update: built.update });
-      colliders.push({ x: st.pos.x, z: st.pos.z, r: st.colliderR });
-    }
-
-    // Central Moon Plaza: Hong Kong Bauhinia Flag, Cozy Bench, Glowing Crescent Chair!
-    const hkFlag = createACHKFlag(mats);
-    hkFlag.group.position.set(-2.35, 0.04, -2.1);
-    hkFlag.group.rotation.y = 0.25;
-    scene.add(hkFlag.group);
-    colliders.push({ x: -2.35, z: -2.1, r: 0.72 });
-
-    const plazaBench = createACBench(mats);
-    plazaBench.position.set(2.35, 0.04, -2.0);
-    plazaBench.rotation.y = -0.42;
-    scene.add(plazaBench);
-    colliders.push({ x: 2.35, z: -2.0, r: 0.85 });
-
-    const moonChair = createACCrescentChair(mats);
-    moonChair.position.set(3.2, 0.04, 1.3);
-    moonChair.rotation.y = -0.35;
-    scene.add(moonChair);
-    colliders.push({ x: 3.2, z: 1.3, r: 0.75 });
-
-    // Streetlamps flanking the plaza & pathways
-    const lampCoords = [
-      [-4.4, -0.4, 0],
-      [4.4, -0.4, Math.PI],
-      [-5.8, -5.6, 0.5],
-      [5.8, -5.6, -2.4],
-      [-6.2, 5.2, 0.2],
-      [6.2, 5.2, -2.9]
-    ];
-    for (const [lx, lz, rot] of lampCoords) {
-      const lamp = createACStreetLamp(mats);
-      lamp.position.set(lx, 0, lz);
-      lamp.rotation.y = rot;
-      scene.add(lamp);
-      colliders.push({ x: lx, z: lz, r: 0.35 });
-    }
-
-    // Charming Country Wooden Fences framing pond approaches & northern meadow
-    const fenceSpecs = [
-      [-2.85, 4.18, -0.25],
-      [2.85, 4.18, 0.25],
-      [-3.5, -13.6, 0.08],
-      [3.5, -13.6, -0.08]
-    ];
-    for (const [fx, fz, rot] of fenceSpecs) {
-      const f = createACFence(mats, 2);
-      f.position.set(fx, 0, fz);
-      f.rotation.y = rot;
-      scene.add(f);
-      colliders.push({ x: fx, z: fz, r: 0.75 });
-    }
-
-    // Swaying Animal Crossing Pastel Star-Blossom Moon Trees framing the village!
-    const treePositions = [
-      [-6.4, -14.8, 0, 1.15], [0.4, -15.4, 1, 1.25], [6.6, -14.8, 2, 1.12],
-      [-16.4, -6.2, 1, 1.2], [-17.2, 1.2, 0, 1.1], [-16.6, 13.5, 3, 1.22],
-      [16.4, -6.2, 3, 1.18], [17.2, 1.2, 1, 1.15], [16.6, 13.5, 0, 1.2],
-      [-7.4, 14.6, 2, 1.18], [7.4, 14.6, 1, 1.18], [0.2, -8.8, 3, 1.05],
-      [-15.6, -13.6, 0, 1.3], [15.6, -13.6, 2, 1.28], [-12.2, 16.4, 1, 1.24], [12.2, 16.4, 0, 1.24]
-    ];
-    const swayingTrees = [];
-    for (let i = 0; i < treePositions.length; i++) {
-      const [tx, tz, variant, sc] = treePositions[i];
-      const tr = createACMoonTree(mats, variant, sc);
-      tr.group.position.set(tx, 0, tz);
-      tr.group.rotation.y = i * 1.1;
-      scene.add(tr.group);
-      swayingTrees.push({ canopy: tr.canopy, phase: i * 0.9 });
-      colliders.push({ x: tx, z: tz, r: 0.58 * sc });
-    }
-
-    // Cozy Star Bushes, Glowing Crystals, and Smooth Moon Boulders (keep stepping stone lanes clean!)
-    const pathSegments = [
-      [-2.9, -2.7, -9.8, -9.0],
-      [2.9, -2.7, 9.8, -9.0],
-      [-3.3, 2.3, -10.5, 7.5],
-      [3.3, 2.3, 10.5, 7.5]
-    ];
-    function distToSeg(px, pz, ax, az, bx, bz) {
-      const vx = bx - ax;
-      const vz = bz - az;
-      const denom = vx * vx + vz * vz || 1;
-      const t = Math.max(0, Math.min(1, ((px - ax) * vx + (pz - az) * vz) / denom));
-      return Math.hypot(px - (ax + t * vx), pz - (az + t * vz));
-    }
-
-    const propRand = mulberry32(8088);
-    function isSpotClear(x, z, pad = 2.8) {
-      if (Math.hypot(x, z) < 4.9) return false;
-      if (Math.hypot(x * 0.68, z - 7.8) < 4.5) return false;
-      if (Math.abs(x) < 2.2 && z > 3.5 && z < 12.2) return false;
-      for (const [ax, az, bx, bz] of pathSegments) {
-        if (distToSeg(x, z, ax, az, bx, bz) < 1.35) return false;
-      }
-      for (const st of STATIONS) {
-        if (Math.hypot(x - st.pos.x, z - st.pos.z) < pad + 2.4) return false;
-      }
-      for (const c of colliders) {
-        if (Math.hypot(x - c.x, z - c.z) < c.r + 1.45) return false;
-      }
-      return true;
-    }
-
-    let placedProps = 0;
-    let tries = 0;
-    while (placedProps < 34 && tries < 400) {
-      tries++;
-      const ang = propRand() * Math.PI * 2;
-      const dist = 5.4 + propRand() * 13.8;
-      const x = Math.cos(ang) * dist;
-      const z = Math.sin(ang) * dist;
-      if (!isSpotClear(x, z, 2.2)) continue;
-
-      if (placedProps % 3 === 0) {
-        const bush = createACBush(mats, placedProps);
-        bush.position.set(x, 0, z);
-        scene.add(bush);
-        colliders.push({ x, z, r: 0.62 });
-      } else if (placedProps % 3 === 1) {
-        const crys = createACCrystalCluster(mats, placedProps, 0.72 + propRand() * 0.45);
-        crys.position.set(x, 0, z);
-        scene.add(crys);
-        colliders.push({ x, z, r: 0.48 });
-      } else {
-        const rock = createACMoonRock(mats, 500 + placedProps * 13, 0.7 + propRand() * 0.65);
-        rock.position.set(x, 0, z);
-        scene.add(rock);
-        colliders.push({ x, z, r: 0.55 });
-      }
-      placedProps++;
-    }
-
-    // Walkable 3D Pastel Star-Blossom Flower Patches (NO colliders, keeps strolling smooth!)
-    const flowerRand = mulberry32(9912);
-    let flowerCount = 0;
-    let fTries = 0;
-    while (flowerCount < 24 && fTries < 280) {
-      fTries++;
-      const ang = flowerRand() * Math.PI * 2;
-      const dist = 4.65 + flowerRand() * 13.6;
-      const x = Math.cos(ang) * dist;
-      const z = Math.sin(ang) * dist;
-      if (Math.hypot(x * 0.68, z - 7.8) < 3.95) continue;
-      if (Math.abs(x) < 1.8 && z > 3.6 && z < 11.8) continue;
-      let blocked = false;
-      for (const c of colliders) {
-        if (Math.hypot(x - c.x, z - c.z) < c.r + 0.65) {
-          blocked = true;
-          break;
-        }
-      }
-      if (blocked) continue;
-      const patch = createACFlowerPatch(mats, flowerCount);
-      patch.position.set(x, 0, z);
-      patch.rotation.y = flowerRand() * Math.PI * 2;
-      scene.add(patch);
-      flowerCount++;
-    }
-
-    // 5 Collectible Glowing Animal Crossing Star Fragments around the Moon Village!
-    const starCoords = [
-      [-6.5, -1.8],
-      [6.4, -2.4],
-      [-5.6, 11.4],
-      [5.8, 11.2],
-      [0.0, -12.2]
-    ];
-    const collectibles = [];
-    for (let i = 0; i < starCoords.length; i++) {
-      const [sx, sz] = starCoords[i];
-      const mesh = createStarFragmentMesh(i % 2 === 0 ? mats.glowStar : mats.glowPink, 0.34);
-      mesh.position.set(sx, 0.48, sz);
-      scene.add(mesh);
-      collectibles.push({ mesh, x: sx, z: sz, collected: false, phase: i * 1.3 });
-    }
-    let starsCollected = 0;
-
-    // Playable Adorable Animal Crossing Lunar Villager!
-    const villager = createACVillagerAstronaut(mats);
-    scene.add(villager.group);
-
-    // Puffy White Animal Crossing Footstep Dust Clouds!
-    const PUFF_POOL = 20;
-    const puffGeo = new THREE.SphereGeometry(0.18, 10, 8);
-    const puffs = [];
-    for (let i = 0; i < PUFF_POOL; i++) {
-      const m = new THREE.Mesh(
-        puffGeo,
-        applyACWorldCurve(
-          new THREE.MeshBasicMaterial({ color: 0xf7f4eb, transparent: true, opacity: 0, depthWrite: false })
-        )
-      );
-      m.visible = false;
-      scene.add(m);
-      puffs.push({ mesh: m, life: 0, maxLife: 0.52 });
-    }
-    let puffIdx = 0;
-    let puffTimer = 0;
-
-    function spawnPuff(x, y, z) {
-      const p = puffs[puffIdx];
-      puffIdx = (puffIdx + 1) % PUFF_POOL;
-      p.life = p.maxLife;
-      p.mesh.position.set(x, y + 0.14, z);
-      p.mesh.scale.setScalar(0.55);
-      p.mesh.material.opacity = 0.65;
-      p.mesh.visible = true;
-    }
-
-    // ---------- Village Character & Cozy Camera State ----------
-    const playerPos = new THREE.Vector3(0, 0, 1.4);
-    const playerVel = new THREE.Vector3();
-    let playerYaw = 0; // facing +Z initially (cute face visible toward camera!)
-    let playerSpeed = 0;
-
-    const defaultCamDist = () => (window.innerWidth < 680 ? 17.5 : 14.5);
-    let camYaw = 0; // looking North (-Z) toward the rolling moon horizon & ringed planet!
-    let targetCamYaw = 0;
-    let camPitch = 0.47; // iconic Animal Crossing 3/4 cozy angle showing giant sky & rolling horizon!
-    let targetCamPitch = camPitch;
-    let camDist = defaultCamDist();
-    let targetCamDist = camDist;
-    const camLook = new THREE.Vector3(0, 1.1, 1.4);
-
-    let autoWalkTarget = null;
-
-    // Ground height helper (smoothly rises over the arched wooden bridge at x ∈ [-1.1, 1.1], z ∈ [5.2, 10.4]!)
-    function getGroundHeight(x, z) {
-      if (Math.abs(x) < 1.15 && z > 5.15 && z < 10.45) {
-        const t = (z - 7.8) / 5.3; // -0.5..0.5
-        return Math.max(0, Math.cos(t * Math.PI) * 0.48 + 0.08);
-      }
-      return 0;
-    }
-
-    // ---------- UI Elements & Dialogue Card ----------
-    const welcomeEl = document.getElementById('welcome');
-    const enterBtn = document.getElementById('enter-btn');
-    const controlsHint = document.getElementById('controls-hint');
-    const touchHint = document.getElementById('touch-hint');
-    const starCounterEl = document.getElementById('star-counter');
-    const starToastEl = document.getElementById('star-toast');
-    const panelWrap = document.getElementById('panel-wrap');
-    const panelPill = document.getElementById('panel-pill');
-    const panelTitle = document.getElementById('panel-title');
-    const panelLede = document.getElementById('panel-lede');
-    const panelList = document.getElementById('panel-list');
-    const panelClose = document.getElementById('panel-close');
-    const markersContainer = document.getElementById('station-markers');
-    const navButtons = new Map();
-
-    let toastTimer = null;
-    function showStarToast(msg) {
-      starToastEl.textContent = msg;
-      starToastEl.classList.add('show');
-      clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => starToastEl.classList.remove('show'), 2100);
-    }
-
-    for (const btn of document.querySelectorAll('.nav-btn')) {
-      const id = btn.dataset.goto;
-      navButtons.set(id, btn);
-      btn.addEventListener('click', () => {
-        dismissWelcome();
-        const st = STATIONS.find((s) => s.id === id);
-        if (st) startAutoWalkToStation(st);
+      const renderer = new THREE.WebGLRenderer({
+        canvas,
+        antialias: true,
+        powerPreference: 'high-performance',
+        alpha: false
       });
-    }
+      renderer.outputColorSpace = THREE.SRGBColorSpace;
+      renderer.toneMapping = THREE.ACESFilmicToneMapping;
+      renderer.toneMappingExposure = 1.15;
 
-    const stationTags = new Map();
-    for (const st of STATIONS) {
-      const tag = document.createElement('button');
-      tag.type = 'button';
-      tag.className = 'station-tag';
-      tag.innerHTML = `<span class="station-tag-dot" style="background:${st.pillColor}"></span><span>${st.label}</span>`;
-      tag.addEventListener('click', () => {
-        dismissWelcome();
-        startAutoWalkToStation(st);
-      });
-      markersContainer.appendChild(tag);
-      stationTags.set(st.id, tag);
-    }
+      const gl = renderer.getContext();
+      const dbg = gl.getExtension('WEBGL_debug_renderer_info');
+      const renStr = dbg ? String(gl.getParameter(dbg.UNMASKED_RENDERER_WEBGL)) : '';
+      const isSoftwareGL = /SwiftShader|llvmpipe|Software/i.test(renStr);
 
-    let welcomeOpen = true;
-    let activeStation = null;
-    let dismissedStationId = null;
-    const visitedStations = new Set();
-    let hasMoved = false;
-
-    function dismissWelcome() {
-      if (!welcomeOpen) return;
-      welcomeOpen = false;
-      welcomeEl.classList.add('dismissed');
-      canvas.focus({ preventScroll: true });
-    }
-    enterBtn.addEventListener('click', dismissWelcome);
-
-    function startAutoWalkToStation(st) {
-      // Stop in front (+Z inward side) of each station so the cottage, rocket/rover/dish & villager sit above the dialogue panel
-      const dx = st.pos.x < 0 ? 1.95 : -1.95;
-      const dz = 2.85;
-      const len = Math.hypot(dx, dz) || 1;
-      const stopDist = st.colliderR + 1.05;
-      autoWalkTarget = {
-        x: st.pos.x + (dx / len) * stopDist,
-        z: st.pos.z + (dz / len) * stopDist,
-        stationId: st.id
-      };
-      dismissedStationId = null;
-    }
-
-    function openStationPanel(st) {
-      if (autoWalkTarget && autoWalkTarget.stationId === st.id) autoWalkTarget = null;
-      activeStation = st;
-      visitedStations.add(st.id);
-
-      panelPill.textContent = st.pill;
-      panelPill.style.background = st.pillColor;
-      panelTitle.textContent = st.title;
-      panelLede.textContent = st.lede;
-      panelList.innerHTML = '';
-
-      for (const entry of st.entries) {
-        const li = document.createElement('li');
-        li.className = 'panel-item';
-        const strong = document.createElement('strong');
-        strong.textContent = entry.title;
-        li.appendChild(strong);
-        if (entry.href) {
-          const a = document.createElement('a');
-          a.href = entry.href;
-          a.textContent = entry.text;
-          if (entry.external) {
-            a.target = '_blank';
-            a.rel = 'noopener noreferrer';
-          }
-          li.appendChild(a);
-        } else {
-          li.appendChild(document.createTextNode(entry.text));
-        }
-        panelList.appendChild(li);
+      renderer.shadowMap.enabled = true;
+      renderer.shadowMap.type = isSoftwareGL ? THREE.PCFShadowMap : THREE.PCFSoftShadowMap;
+      if (isSoftwareGL) {
+        renderer.shadowMap.autoUpdate = false;
+        renderer.shadowMap.needsUpdate = true;
       }
 
-      panelWrap.classList.add('open');
-      syncNav();
-    }
-
-    function closeStationPanel(manual = false) {
-      if (!activeStation) return;
-      if (manual) dismissedStationId = activeStation.id;
-      activeStation = null;
-      panelWrap.classList.remove('open');
-      syncNav();
-    }
-
-    function syncNav() {
-      for (const st of STATIONS) {
-        navButtons.get(st.id).classList.toggle('active', Boolean(activeStation && activeStation.id === st.id));
-      }
-    }
-
-    panelClose.addEventListener('click', () => closeStationPanel(true));
-
-    // ---------- Input Controls (WASD / Arrows / Shift / Drag / Pinch / Touch Joystick) ----------
-    const keys = new Set();
-    const MOVE_KEYS = new Set(['KeyW', 'KeyA', 'KeyS', 'KeyD', 'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight']);
-
-    window.addEventListener('keydown', (e) => {
-      if (e.code === 'Escape') {
-        if (activeStation) closeStationPanel(true);
-        else if (welcomeOpen) dismissWelcome();
-        return;
-      }
-      if (welcomeOpen && (e.code === 'Enter' || e.code === 'Space')) {
-        e.preventDefault();
-        dismissWelcome();
-        return;
-      }
-      if (e.code === 'ShiftLeft' || e.code === 'ShiftRight') {
-        keys.add(e.code);
-        return;
-      }
-      if (MOVE_KEYS.has(e.code)) {
-        e.preventDefault();
-        if (welcomeOpen) dismissWelcome();
-        keys.add(e.code);
-        autoWalkTarget = null;
-      }
-    });
-
-    window.addEventListener('keyup', (e) => keys.delete(e.code));
-    window.addEventListener('blur', () => {
-      keys.clear();
-      joyVec.set(0, 0);
-      resetJoyVisual();
-    });
-
-    const activePointers = new Map();
-    let lastPinch = 0;
-
-    canvas.addEventListener('pointerdown', (e) => {
-      if (e.pointerType === 'touch') document.body.classList.add('touch-mode');
-      try { canvas.setPointerCapture(e.pointerId); } catch {}
-      activePointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
-      if (activePointers.size === 1) canvas.classList.add('dragging');
-      else if (activePointers.size === 2) {
-        const pts = Array.from(activePointers.values());
-        lastPinch = Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y);
-      }
-    });
-
-    canvas.addEventListener('pointermove', (e) => {
-      const prev = activePointers.get(e.pointerId);
-      if (!prev) return;
-      const dx = e.clientX - prev.x;
-      const dy = e.clientY - prev.y;
-      prev.x = e.clientX;
-      prev.y = e.clientY;
-
-      if (activePointers.size === 1) {
-        const sens = e.pointerType === 'touch' ? 0.0065 : 0.005;
-        targetCamYaw -= dx * sens;
-        targetCamPitch = THREE.MathUtils.clamp(targetCamPitch + dy * sens * 0.72, 0.28, 0.92);
-        if (Math.hypot(dx, dy) > 2) touchHint.classList.add('faded');
-      } else if (activePointers.size === 2) {
-        const pts = Array.from(activePointers.values());
-        const dist = Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y);
-        if (lastPinch > 0) {
-          targetCamDist = THREE.MathUtils.clamp(targetCamDist + (lastPinch - dist) * 0.03, 9.5, 22.0);
-        }
-        lastPinch = dist;
-      }
-    });
-
-    function endPtr(e) {
-      activePointers.delete(e.pointerId);
-      if (activePointers.size < 2) lastPinch = 0;
-      if (activePointers.size === 0) canvas.classList.remove('dragging');
-    }
-    canvas.addEventListener('pointerup', endPtr);
-    canvas.addEventListener('pointercancel', endPtr);
-
-    canvas.addEventListener('wheel', (e) => {
-      e.preventDefault();
-      targetCamDist = THREE.MathUtils.clamp(targetCamDist + e.deltaY * 0.008, 9.5, 22.0);
-    }, { passive: false });
-
-    // Mobile Touch Virtual Joystick
-    const joyZone = document.getElementById('joystick-zone');
-    const joyKnob = document.getElementById('joystick-knob');
-    const joyVec = new THREE.Vector2(0, 0);
-    let joyPtrId = null;
-    let joyCenter = { x: 0, y: 0 };
-    const JOY_R = 32;
-
-    function resetJoyVisual() {
-      joyKnob.style.transform = 'translate3d(0px, 0px, 0px)';
-    }
-
-    function updateJoy(cx, cy) {
-      let dx = cx - joyCenter.x;
-      let dy = cy - joyCenter.y;
-      const d = Math.hypot(dx, dy);
-      if (d > JOY_R) {
-        dx = (dx / d) * JOY_R;
-        dy = (dy / d) * JOY_R;
-      }
-      joyKnob.style.transform = `translate3d(${dx.toFixed(1)}px, ${dy.toFixed(1)}px, 0px)`;
-      const nx = dx / JOY_R;
-      const ny = -dy / JOY_R;
-      if (Math.hypot(nx, ny) < 0.08) joyVec.set(0, 0);
-      else {
-        joyVec.set(nx, ny);
-        autoWalkTarget = null;
-      }
-    }
-
-    joyZone.addEventListener('pointerdown', (e) => {
-      e.preventDefault();
-      e.stopPropagation();
-      document.body.classList.add('touch-mode');
-      if (welcomeOpen) dismissWelcome();
-      joyPtrId = e.pointerId;
-      try { joyZone.setPointerCapture(e.pointerId); } catch {}
-      const r = joyZone.getBoundingClientRect();
-      joyCenter.x = r.left + r.width / 2;
-      joyCenter.y = r.top + r.height / 2;
-      updateJoy(e.clientX, e.clientY);
-    });
-
-    joyZone.addEventListener('pointermove', (e) => {
-      if (e.pointerId !== joyPtrId) return;
-      e.preventDefault();
-      updateJoy(e.clientX, e.clientY);
-    });
-
-    function releaseJoy(e) {
-      if (e.pointerId !== joyPtrId) return;
-      joyPtrId = null;
-      joyVec.set(0, 0);
-      resetJoyVisual();
-    }
-    joyZone.addEventListener('pointerup', releaseJoy);
-    joyZone.addEventListener('pointercancel', releaseJoy);
-
-    window.addEventListener('resize', () => {
-      camera.aspect = window.innerWidth / window.innerHeight;
-      camera.updateProjectionMatrix();
+      let maxDpr = isSoftwareGL ? 1.0 : isCoarsePointer ? 1.65 : 2.0;
+      let currentDpr = Math.min(window.devicePixelRatio || 1, maxDpr);
+      renderer.setPixelRatio(currentDpr);
       renderer.setSize(window.innerWidth, window.innerHeight, false);
-    });
 
-    // ---------- 120 Hz Fixed-Timestep Simulation ----------
-    const FIXED_DT = 1 / 120;
-    const WALK_SPEED = 6.2;
-    const DASH_SPEED = 9.0;
-    const PLAYER_R = 0.5;
-    const VILLAGE_BOUND = 18.6;
-    let simTime = 0;
+      const scene = new THREE.Scene();
+      scene.background = new THREE.Color(0x030712);
+      scene.fog = new THREE.FogExp2(0x060b18, 0.0082);
+      const envTex = createSpaceStudioEnvMap(renderer);
 
-    const vDesired = new THREE.Vector3();
-    const vProj = new THREE.Vector3();
-    const vBend = new THREE.Vector3();
+      const camera = new THREE.PerspectiveCamera(44, window.innerWidth / window.innerHeight, 0.2, 360);
 
-    function stepPhysics(dt) {
-      simTime += dt;
+      // Bright Crisp Lunar Sun + Cool Space Fill + Cyber Neon Rim + Plaza Practical Light
+      const hemiLight = new THREE.HemisphereLight(0xd6ecff, 0x3b4a68, 1.1);
+      scene.add(hemiLight);
 
-      if (welcomeOpen) {
-        targetCamYaw = Math.sin(simTime * 0.25) * 0.22;
+      const moonSun = new THREE.DirectionalLight(0xffffff, 3.1);
+      moonSun.position.set(18, 22, 16);
+      moonSun.castShadow = true;
+      const shadowRes = (isCoarsePointer || isSoftwareGL) ? 1024 : 2048;
+      moonSun.shadow.mapSize.set(shadowRes, shadowRes);
+      moonSun.shadow.camera.near = 2;
+      moonSun.shadow.camera.far = 65;
+      moonSun.shadow.camera.left = -16;
+      moonSun.shadow.camera.right = 16;
+      moonSun.shadow.camera.top = 16;
+      moonSun.shadow.camera.bottom = -16;
+      moonSun.shadow.bias = -0.0004;
+      moonSun.shadow.normalBias = 0.028;
+      moonSun.shadow.radius = 2.0;
+      scene.add(moonSun);
+
+      const backRim = new THREE.DirectionalLight(0x38e8ff, 1.15);
+      backRim.position.set(-18, 12, -20);
+      scene.add(backRim);
+
+      const plazaLight = new THREE.PointLight(0x5ef2ff, 2.8, 14, 1.5);
+      plazaLight.position.set(0, 3.0, 0.2);
+      scene.add(plazaLight);
+
+      setLoadProgress(40, 'SYNTHESIZING PBR SURFACES...');
+      await nextFrame();
+      const mats = createMaterialLibrary(envTex);
+
+      setLoadProgress(65, 'DEPLOYING LUNAR OUTPOST...');
+      await nextFrame();
+      const spaceSky = createSpaceSky();
+      scene.add(spaceSky.group);
+
+      const terrain = createLunarBaseTerrain(mats);
+      scene.add(terrain.group);
+
+      const colliders = [];
+      const stationUpdaters = [];
+      let starshipStation = null;
+
+      for (const st of STATIONS) {
+        let built;
+        if (st.id === 'WORK') {
+          built = createStarshipStation(mats);
+          starshipStation = built;
+        } else if (st.id === 'EDUCATION') {
+          built = createObservatoryStation(mats);
+        } else if (st.id === 'PROJECTS') {
+          built = createCyberGarageStation(mats);
+        } else {
+          built = createStarlinkStation(mats);
+        }
+
+        built.group.position.copy(st.pos);
+        built.group.rotation.y = Math.atan2(-st.pos.x, -st.pos.z) * 0.25;
+        scene.add(built.group);
+        stationUpdaters.push({ id: st.id, update: built.update });
+        colliders.push({ x: st.pos.x, z: st.pos.z, r: st.colliderR });
       }
 
-      let ix = joyVec.x;
-      let iy = joyVec.y;
-      if (keys.has('KeyD') || keys.has('ArrowRight')) ix += 1;
-      if (keys.has('KeyA') || keys.has('ArrowLeft')) ix -= 1;
-      if (keys.has('KeyW') || keys.has('ArrowUp')) iy += 1;
-      if (keys.has('KeyS') || keys.has('ArrowDown')) iy -= 1;
+      setLoadProgress(85, 'ASSEMBLING TESLA FLEET & CREW...');
+      await nextFrame();
 
-      const dashing = keys.has('ShiftLeft') || keys.has('ShiftRight');
-      const maxSpd = dashing ? DASH_SPEED : WALK_SPEED;
+      // Tesla Cybertruck parked proudly outside Cyber Garage
+      const cybertruck = createTeslaCybertruck(mats);
+      cybertruck.position.set(-4.8, 0, 3.6);
+      cybertruck.rotation.y = 0.72;
+      scene.add(cybertruck);
+      colliders.push({ x: -4.8, z: 3.6, r: 1.45 });
 
-      vDesired.set(0, 0, 0);
-      const inputLen = Math.hypot(ix, iy);
+      // Tesla Model 3 Highland + V4 Supercharger Monolith
+      const model3 = createTeslaModel3(mats);
+      model3.position.set(4.6, 0, 2.4);
+      model3.rotation.y = -0.68;
+      scene.add(model3);
+      colliders.push({ x: 4.6, z: 2.4, r: 1.35 });
 
-      if (!welcomeOpen && inputLen > 0.01) {
-        const sc = Math.min(1, inputLen);
-        ix = (ix / inputLen) * sc;
-        iy = (iy / inputLen) * sc;
-        // View-relative movement on the moon ground!
-        const sinY = Math.sin(camYaw);
-        const cosY = Math.cos(camYaw);
-        vDesired.x = (cosY * ix - sinY * iy) * sc;
-        vDesired.z = (-sinY * ix - cosY * iy) * sc;
-        if (!hasMoved) {
-          hasMoved = true;
-          controlsHint.classList.add('faded');
-        }
-      } else if (!welcomeOpen && autoWalkTarget) {
-        const dx = autoWalkTarget.x - playerPos.x;
-        const dz = autoWalkTarget.z - playerPos.z;
-        const dist = Math.hypot(dx, dz);
-        if (dist < 0.45) {
-          autoWalkTarget = null;
-        } else {
-          vDesired.set(dx / dist, 0, dz / dist);
-          // Smooth tangent obstacle avoidance during auto-walk
-          for (let i = 0; i < colliders.length; i++) {
-            const c = colliders[i];
-            const cdx = c.x - playerPos.x;
-            const cdz = c.z - playerPos.z;
-            const cd = Math.hypot(cdx, cdz);
-            const avoidR = c.r + PLAYER_R + 0.9;
-            if (cd < avoidR && cd > 0.01) {
-              const nx = cdx / cd;
-              const nz = cdz / cd;
-              if (vDesired.x * nx + vDesired.z * nz > 0.05) {
-                let tx = -nz;
-                let tz = nx;
-                if (tx * vDesired.x + tz * vDesired.z < 0) {
-                  tx = -tx;
-                  tz = -tz;
-                }
-                vDesired.x = THREE.MathUtils.lerp(vDesired.x, tx, 0.75);
-                vDesired.z = THREE.MathUtils.lerp(vDesired.z, tz, 0.75);
-                vDesired.normalize();
-              }
+      // Tesla Optimus Gen 2 Robot on plaza rim
+      const optimus = createTeslaOptimus(mats);
+      optimus.group.position.set(2.35, 0, -1.85);
+      optimus.group.rotation.y = -0.45;
+      scene.add(optimus.group);
+      colliders.push({ x: 2.35, z: -1.85, r: 0.55 });
+
+      // Futuristic Hong Kong Bauhinia Flag
+      const hkFlag = createHKFlag(mats);
+      hkFlag.group.position.set(-2.35, 0, -1.85);
+      hkFlag.group.rotation.y = 0.25;
+      scene.add(hkFlag.group);
+      colliders.push({ x: -2.35, z: -1.85, r: 0.55 });
+
+      // Hopping Chinese Jade Moon Rabbit (玉兔)
+      const rabbit = createMoonRabbit(mats);
+      scene.add(rabbit.group);
+
+      // 5 Spinning Metallic-Gold 3D Bitcoin Collectibles
+      const btcCoords = [
+        [-4.4, -2.6],
+        [4.4, -2.6],
+        [0.0, -7.8],
+        [-2.0, 6.2],
+        [2.0, 6.2]
+      ];
+      const collectibles = [];
+      for (let i = 0; i < btcCoords.length; i++) {
+        const [bx, bz] = btcCoords[i];
+        const btc = createBitcoinCoin(mats, i * 1.1);
+        btc.group.position.set(bx, 0, bz);
+        scene.add(btc.group);
+        collectibles.push({ coin: btc, x: bx, z: bz, collected: false });
+      }
+      let bitcoinsCollected = 0;
+
+      // Playable Realistic SpaceX EVA Astronaut
+      const astronaut = createSpaceXAstronaut(mats);
+      scene.add(astronaut.group);
+
+      // Landing Burn State
+      let landingProgress = 0;
+      const landingDuration = 2.2;
+      if (starshipStation) starshipStation.setLandingProgress(0);
+
+      // Player & Camera State
+      const playerPos = new THREE.Vector3(0, 0, 1.2);
+      const playerVel = new THREE.Vector3();
+      let playerYaw = 0;
+      let playerSpeed = 0;
+
+      const defaultCamDist = () => (window.innerWidth < 680 ? 17.0 : 12.8);
+      let camYaw = 0;
+      let targetCamYaw = 0;
+      let camPitch = 0.33;
+      let targetCamPitch = camPitch;
+      let camDist = defaultCamDist();
+      let targetCamDist = camDist;
+      const camLook = new THREE.Vector3(0, 1.45, 0.8);
+
+      let autoWalkTarget = null;
+
+      // UI Elements
+      const welcomeEl = document.getElementById('welcome');
+      const enterBtn = document.getElementById('enter-btn');
+      const replayBtn = document.getElementById('replay-btn');
+      const controlsHint = document.getElementById('controls-hint');
+      const touchHint = document.getElementById('touch-hint');
+      const btcCounterEl = document.getElementById('btc-counter');
+      const btcToastEl = document.getElementById('btc-toast');
+      const panelWrap = document.getElementById('panel-wrap');
+      const panelPill = document.getElementById('panel-pill');
+      const panelTitle = document.getElementById('panel-title');
+      const panelLede = document.getElementById('panel-lede');
+      const panelList = document.getElementById('panel-list');
+      const panelClose = document.getElementById('panel-close');
+      const markersContainer = document.getElementById('station-markers');
+      const navButtons = new Map();
+
+      let toastTimer = null;
+      function showBtcToast(msg) {
+        btcToastEl.textContent = msg;
+        btcToastEl.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => btcToastEl.classList.remove('show'), 2100);
+      }
+
+      document.querySelectorAll('.nav-btn').forEach((btn) => {
+        const id = btn.dataset.goto;
+        navButtons.set(id, btn);
+        btn.addEventListener('click', () => {
+          dismissWelcome();
+          const st = STATIONS.find((s) => s.id === id);
+          if (st) startAutoWalkToStation(st);
+        });
+      });
+
+      const stationTags = new Map();
+      for (const st of STATIONS) {
+        const tag = document.createElement('button');
+        tag.type = 'button';
+        tag.className = 'station-tag';
+        tag.innerHTML = `<span class="dot" style="background:${st.pillColor};box-shadow:0 0 8px ${st.pillColor}"></span>${st.label}`;
+        tag.addEventListener('click', () => {
+          dismissWelcome();
+          startAutoWalkToStation(st);
+        });
+        markersContainer.appendChild(tag);
+        stationTags.set(st.id, tag);
+      }
+
+      let welcomeOpen = true;
+      let activeStation = null;
+      let dismissedStationId = null;
+      const visitedStations = new Set();
+
+      function dismissWelcome() {
+        if (!welcomeOpen) return;
+        welcomeOpen = false;
+        welcomeEl.classList.add('dismissed');
+        canvas.focus({ preventScroll: true });
+      }
+      enterBtn.addEventListener('click', dismissWelcome);
+
+      replayBtn.addEventListener('click', () => {
+        landingProgress = 0;
+        if (starshipStation) starshipStation.setLandingProgress(0);
+      });
+
+      function startAutoWalkToStation(st) {
+        const dx = st.pos.x < 0 ? 1.65 : -1.65;
+        const dz = 2.65;
+        const len = Math.hypot(dx, dz) || 1;
+        const stopDist = st.colliderR + 0.85;
+        autoWalkTarget = {
+          x: st.pos.x + (dx / len) * stopDist,
+          z: st.pos.z + (dz / len) * stopDist,
+          stationId: st.id
+        };
+        dismissedStationId = null;
+      }
+
+      function openStationPanel(st) {
+        if (autoWalkTarget && autoWalkTarget.stationId === st.id) autoWalkTarget = null;
+        activeStation = st;
+        visitedStations.add(st.id);
+
+        panelPill.textContent = st.pill;
+        panelPill.style.background = st.pillColor;
+        panelTitle.textContent = st.title;
+        panelLede.textContent = st.lede;
+        panelList.innerHTML = '';
+
+        for (const entry of st.entries) {
+          const li = document.createElement('li');
+          li.className = 'panel-item';
+          const strong = document.createElement('strong');
+          strong.textContent = entry.title;
+          li.appendChild(strong);
+          if (entry.href) {
+            const a = document.createElement('a');
+            a.href = entry.href;
+            a.textContent = entry.text;
+            if (entry.external) {
+              a.target = '_blank';
+              a.rel = 'noopener noreferrer';
             }
+            li.appendChild(a);
+          } else {
+            li.appendChild(document.createTextNode(entry.text));
           }
-          // Smooth tangent avoidance around the Stardust Pond shoreline (except along the wooden bridge lane)
-          if (Math.abs(playerPos.x) > 1.05 || playerPos.z < 4.5 || playerPos.z > 11.0) {
-            const pdx = playerPos.x * 0.68;
-            const pdz = playerPos.z - 7.8;
-            const pd = Math.hypot(pdx, pdz);
-            if (pd < 4.35 && pd > 0.01) {
-              const gx = -(pdx * 0.68);
-              const gz = -pdz;
-              const gLen = Math.hypot(gx, gz) || 1;
-              const nx = gx / gLen;
-              const nz = gz / gLen;
-              if (vDesired.x * nx + vDesired.z * nz > 0.02) {
-                let tx = -nz;
-                let tz = nx;
-                const dotT = tx * vDesired.x + tz * vDesired.z;
-                if (Math.abs(dotT) < 0.18) {
-                  const wantZ = autoWalkTarget.z >= 7.8 ? 1 : playerPos.z >= 7.8 ? 1 : -1;
-                  if (tz * wantZ < 0) {
+          panelList.appendChild(li);
+        }
+
+        panelWrap.classList.add('open');
+        syncNav();
+      }
+
+      function closeStationPanel(manual = false) {
+        if (!activeStation) return;
+        if (manual) dismissedStationId = activeStation.id;
+        activeStation = null;
+        panelWrap.classList.remove('open');
+        syncNav();
+      }
+
+      function syncNav() {
+        for (const [id, btn] of navButtons) {
+          btn.classList.toggle('active', activeStation && activeStation.id === id);
+          btn.classList.toggle('visited', visitedStations.has(id));
+          const tag = stationTags.get(id);
+          if (tag) tag.classList.toggle('active', activeStation && activeStation.id === id);
+        }
+      }
+      panelClose.addEventListener('click', () => closeStationPanel(true));
+
+      // ---------- Controls (WASD / Arrows / Shift / Drag / Pinch / Touch Joystick) ----------
+      const keys = new Set();
+      const MOVE_KEYS = new Set(['KeyW', 'KeyA', 'KeyS', 'KeyD', 'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight']);
+
+      window.addEventListener('keydown', (e) => {
+        if (e.code === 'Escape') {
+          if (activeStation) closeStationPanel(true);
+          else if (welcomeOpen) dismissWelcome();
+          return;
+        }
+        if (welcomeOpen && (e.code === 'Enter' || e.code === 'Space')) {
+          e.preventDefault();
+          dismissWelcome();
+          return;
+        }
+        if (e.code === 'ShiftLeft' || e.code === 'ShiftRight') {
+          keys.add(e.code);
+          return;
+        }
+        if (MOVE_KEYS.has(e.code)) {
+          e.preventDefault();
+          if (welcomeOpen) dismissWelcome();
+          keys.add(e.code);
+          autoWalkTarget = null;
+        }
+      });
+
+      window.addEventListener('keyup', (e) => keys.delete(e.code));
+      window.addEventListener('blur', () => {
+        keys.clear();
+        joyVec.set(0, 0);
+        resetJoyVisual();
+      });
+
+      const activePointers = new Map();
+      let lastPinch = 0;
+
+      canvas.addEventListener('pointerdown', (e) => {
+        if (e.pointerType === 'touch') document.body.classList.add('touch-mode');
+        try { canvas.setPointerCapture(e.pointerId); } catch {}
+        activePointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+        if (activePointers.size === 1) canvas.classList.add('dragging');
+        else if (activePointers.size === 2) {
+          const pts = Array.from(activePointers.values());
+          lastPinch = Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y);
+        }
+      });
+
+      canvas.addEventListener('pointermove', (e) => {
+        if (!activePointers.has(e.pointerId)) return;
+        const prev = activePointers.get(e.pointerId);
+        const dx = e.clientX - prev.x;
+        const dy = e.clientY - prev.y;
+        activePointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+
+        if (activePointers.size === 1) {
+          const sens = e.pointerType === 'touch' ? 0.0065 : 0.005;
+          targetCamYaw -= dx * sens;
+          targetCamPitch = THREE.MathUtils.clamp(targetCamPitch + dy * sens * 0.72, 0.20, 0.92);
+          if (Math.hypot(dx, dy) > 2) touchHint.classList.add('faded');
+        } else if (activePointers.size === 2) {
+          const pts = Array.from(activePointers.values());
+          const d = Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y);
+          if (lastPinch > 0) targetCamDist = THREE.MathUtils.clamp(targetCamDist - (d - lastPinch) * 0.025, 8.5, 22);
+          lastPinch = d;
+        }
+      });
+
+      function endPointer(e) {
+        activePointers.delete(e.pointerId);
+        if (activePointers.size < 2) lastPinch = 0;
+        if (activePointers.size === 0) canvas.classList.remove('dragging');
+      }
+      canvas.addEventListener('pointerup', endPointer);
+      canvas.addEventListener('pointercancel', endPointer);
+
+      canvas.addEventListener('wheel', (e) => {
+        e.preventDefault();
+        targetCamDist = THREE.MathUtils.clamp(targetCamDist + e.deltaY * 0.009, 8.5, 22);
+      }, { passive: false });
+
+      // Mobile Virtual Joystick
+      const joyZone = document.getElementById('joystick-zone');
+      const joyKnob = document.getElementById('joystick-knob');
+      const joyVec = new THREE.Vector2();
+      let joyPointerId = null;
+
+      function resetJoyVisual() {
+        joyKnob.style.transform = 'translate3d(0, 0, 0)';
+      }
+
+      function updateJoy(cx, cy) {
+        const rect = joyZone.getBoundingClientRect();
+        const centerX = rect.left + rect.width * 0.5;
+        const centerY = rect.top + rect.height * 0.5;
+        const maxR = rect.width * 0.36;
+        let dx = cx - centerX;
+        let dy = cy - centerY;
+        const len = Math.hypot(dx, dy);
+        if (len > maxR) {
+          dx = (dx / len) * maxR;
+          dy = (dy / len) * maxR;
+        }
+        joyKnob.style.transform = `translate3d(${dx.toFixed(1)}px, ${dy.toFixed(1)}px, 0)`;
+        joyVec.set(dx / maxR, -dy / maxR);
+        autoWalkTarget = null;
+        if (welcomeOpen) dismissWelcome();
+      }
+
+      joyZone.addEventListener('pointerdown', (e) => {
+        e.preventDefault();
+        document.body.classList.add('touch-mode');
+        joyPointerId = e.pointerId;
+        try { joyZone.setPointerCapture(e.pointerId); } catch {}
+        updateJoy(e.clientX, e.clientY);
+      });
+      joyZone.addEventListener('pointermove', (e) => {
+        if (e.pointerId !== joyPointerId) return;
+        updateJoy(e.clientX, e.clientY);
+      });
+      function endJoy(e) {
+        if (e.pointerId !== joyPointerId) return;
+        joyPointerId = null;
+        joyVec.set(0, 0);
+        resetJoyVisual();
+      }
+      joyZone.addEventListener('pointerup', endJoy);
+      joyZone.addEventListener('pointercancel', endJoy);
+
+      window.addEventListener('resize', () => {
+        camera.aspect = window.innerWidth / window.innerHeight;
+        camera.updateProjectionMatrix();
+        renderer.setSize(window.innerWidth, window.innerHeight, false);
+        targetCamDist = THREE.MathUtils.clamp(defaultCamDist(), 8.5, 22);
+      });
+
+      // ---------- 120 Hz Fixed-Timestep Simulation ----------
+      const FIXED_DT = 1 / 120;
+      const WALK_SPEED = 4.6;
+      const RUN_SPEED = 6.9;
+      const PLAYER_R = 0.44;
+      const WORLD_LIMIT_R = 13.4;
+
+      let simTime = 0;
+      let hasMoved = false;
+
+      const vDesired = new THREE.Vector3();
+      const vProj = new THREE.Vector3();
+      const vWorld = new THREE.Vector3();
+
+      function shortestAngle(from, to) {
+        let diff = (to - from) % (Math.PI * 2);
+        if (diff > Math.PI) diff -= Math.PI * 2;
+        if (diff < -Math.PI) diff += Math.PI * 2;
+        return diff;
+      }
+
+      function stepPhysics(dt) {
+        simTime += dt;
+
+        // Advance Starship Landing Burn smoothly
+        if (landingProgress < 1) {
+          landingProgress = Math.min(1, landingProgress + dt / landingDuration);
+          if (starshipStation) starshipStation.setLandingProgress(landingProgress);
+        }
+
+        let ix = joyVec.x;
+        let iy = joyVec.y;
+        if (keys.has('KeyA') || keys.has('ArrowLeft')) ix -= 1;
+        if (keys.has('KeyD') || keys.has('ArrowRight')) ix += 1;
+        if (keys.has('KeyW') || keys.has('ArrowUp')) iy += 1;
+        if (keys.has('KeyS') || keys.has('ArrowDown')) iy -= 1;
+
+        const running = keys.has('ShiftLeft') || keys.has('ShiftRight') || autoWalkTarget !== null;
+        const maxSpd = running ? RUN_SPEED : WALK_SPEED;
+
+        vDesired.set(0, 0, 0);
+        const inputLen = Math.hypot(ix, iy);
+
+        if (!welcomeOpen && inputLen > 0.01) {
+          const sc = Math.min(1, inputLen);
+          ix = (ix / inputLen) * sc;
+          iy = (iy / inputLen) * sc;
+          const sinY = Math.sin(camYaw);
+          const cosY = Math.cos(camYaw);
+          vDesired.x = (cosY * ix - sinY * iy) * sc;
+          vDesired.z = (-sinY * ix - cosY * iy) * sc;
+          if (!hasMoved) {
+            hasMoved = true;
+            controlsHint.classList.add('faded');
+          }
+        } else if (!welcomeOpen && autoWalkTarget) {
+          const dx = autoWalkTarget.x - playerPos.x;
+          const dz = autoWalkTarget.z - playerPos.z;
+          const dist = Math.hypot(dx, dz);
+          if (dist < 0.42) {
+            autoWalkTarget = null;
+          } else {
+            vDesired.set(dx / dist, 0, dz / dist);
+            // Smooth circular obstacle tangent avoidance
+            for (let i = 0; i < colliders.length; i++) {
+              const c = colliders[i];
+              const cdx = c.x - playerPos.x;
+              const cdz = c.z - playerPos.z;
+              const cd = Math.hypot(cdx, cdz);
+              const avoidR = c.r + PLAYER_R + 0.85;
+              if (cd < avoidR && cd > 0.01) {
+                const nx = cdx / cd;
+                const nz = cdz / cd;
+                if (vDesired.x * nx + vDesired.z * nz > 0.05) {
+                  let tx = -nz;
+                  let tz = nx;
+                  if (tx * vDesired.x + tz * vDesired.z < 0) {
                     tx = -tx;
                     tz = -tz;
                   }
-                } else if (dotT < 0) {
-                  tx = -tx;
-                  tz = -tz;
+                  vDesired.x = THREE.MathUtils.lerp(vDesired.x, tx, 0.78);
+                  vDesired.z = THREE.MathUtils.lerp(vDesired.z, tz, 0.78);
+                  vDesired.normalize();
                 }
-                vDesired.x = THREE.MathUtils.lerp(vDesired.x, tx, 0.85);
-                vDesired.z = THREE.MathUtils.lerp(vDesired.z, tz, 0.85);
-                vDesired.normalize();
               }
             }
           }
         }
-      }
 
-      const accel = vDesired.lengthSq() > 0.01 ? 15.0 : 13.0;
-      playerVel.x = THREE.MathUtils.lerp(playerVel.x, vDesired.x * maxSpd, Math.min(1, dt * accel));
-      playerVel.z = THREE.MathUtils.lerp(playerVel.z, vDesired.z * maxSpd, Math.min(1, dt * accel));
-      playerSpeed = Math.hypot(playerVel.x, playerVel.z);
+        const accel = vDesired.lengthSq() > 0.01 ? 15.0 : 13.0;
+        playerVel.x = THREE.MathUtils.lerp(playerVel.x, vDesired.x * maxSpd, Math.min(1, dt * accel));
+        playerVel.z = THREE.MathUtils.lerp(playerVel.z, vDesired.z * maxSpd, Math.min(1, dt * accel));
+        playerSpeed = Math.hypot(playerVel.x, playerVel.z);
 
-      playerPos.x += playerVel.x * dt;
-      playerPos.z += playerVel.z * dt;
+        playerPos.x += playerVel.x * dt;
+        playerPos.z += playerVel.z * dt;
 
-      // Soft circular collision with buildings, trees, lamps, and stardust pond (except across the wooden bridge!)
-      const onBridge = Math.abs(playerPos.x) < 1.08 && playerPos.z > 5.0 && playerPos.z < 10.6;
-      if (!onBridge) {
-        const pdx = playerPos.x * 0.68;
-        const pdz = playerPos.z - 7.8;
-        const pd = Math.hypot(pdx, pdz);
-        if (pd < 3.45 && pd > 0.001) {
-          const push = (3.45 - pd);
-          playerPos.x += (pdx / pd) * push / 0.68;
-          playerPos.z += (pdz / pd) * push;
+        // Resolve circular collisions with buildings, vehicles & pillars
+        for (let i = 0; i < colliders.length; i++) {
+          const c = colliders[i];
+          const dx = playerPos.x - c.x;
+          const dz = playerPos.z - c.z;
+          const d = Math.hypot(dx, dz);
+          const minD = c.r + PLAYER_R;
+          if (d < minD && d > 0.001) {
+            playerPos.x = c.x + (dx / d) * minD;
+            playerPos.z = c.z + (dz / d) * minD;
+          }
         }
-      }
 
-      for (let i = 0; i < colliders.length; i++) {
-        const c = colliders[i];
-        const dx = playerPos.x - c.x;
-        const dz = playerPos.z - c.z;
-        const d = Math.hypot(dx, dz);
-        const minD = c.r + PLAYER_R;
-        if (d < minD && d > 0.001) {
-          playerPos.x = c.x + (dx / d) * minD;
-          playerPos.z = c.z + (dz / d) * minD;
+        const rFromCenter = Math.hypot(playerPos.x, playerPos.z);
+        if (rFromCenter > WORLD_LIMIT_R) {
+          const sc = WORLD_LIMIT_R / rFromCenter;
+          playerPos.x *= sc;
+          playerPos.z *= sc;
         }
-      }
+        playerPos.y = 0;
 
-      // Cozy circular village rim boundary
-      const rFromCenter = Math.hypot(playerPos.x, playerPos.z);
-      if (rFromCenter > VILLAGE_BOUND) {
-        playerPos.x = (playerPos.x / rFromCenter) * VILLAGE_BOUND;
-        playerPos.z = (playerPos.z / rFromCenter) * VILLAGE_BOUND;
-      }
-
-      playerPos.y = getGroundHeight(playerPos.x, playerPos.z);
-
-      // Smoothly turn adorable villager toward movement direction
-      if (playerSpeed > 0.2) {
-        const targetYaw = Math.atan2(playerVel.x, playerVel.z);
-        let diff = targetYaw - playerYaw;
-        while (diff > Math.PI) diff -= Math.PI * 2;
-        while (diff < -Math.PI) diff += Math.PI * 2;
-        playerYaw += diff * Math.min(1, dt * 15);
-      }
-
-      villager.group.position.copy(playerPos);
-      villager.group.rotation.y = playerYaw;
-      villager.animate(dt, playerSpeed / WALK_SPEED);
-
-      // Update Animal Crossing Rolling-Horizon Curve Center to track player smoothly!
-      WORLD_CURVE_UNIFORMS.uCurveCenter.value.set(playerPos.x, 0, playerPos.z);
-
-      // Puffy white Animal Crossing footstep clouds!
-      if (playerSpeed > 1.3) {
-        puffTimer -= dt * (playerSpeed / WALK_SPEED);
-        if (puffTimer <= 0) {
-          spawnPuff(playerPos.x, playerPos.y, playerPos.z);
-          puffTimer = 0.22;
+        if (playerSpeed > 0.14) {
+          const desiredYaw = Math.atan2(playerVel.x, playerVel.z);
+          playerYaw += shortestAngle(playerYaw, desiredYaw) * Math.min(1, dt * 13);
         }
-      }
-      for (let i = 0; i < PUFF_POOL; i++) {
-        const p = puffs[i];
-        if (p.life > 0) {
-          p.life -= dt;
-          if (p.life <= 0) p.mesh.visible = false;
-          else {
-            const k = p.life / p.maxLife;
-            p.mesh.position.y += dt * 0.45;
-            p.mesh.material.opacity = k * 0.62;
-            p.mesh.scale.setScalar(0.5 + (1 - k) * 1.1);
+
+        astronaut.group.position.copy(playerPos);
+        astronaut.group.rotation.y = playerYaw;
+        astronaut.animate(dt, playerSpeed / WALK_SPEED);
+
+        // Collect Spinning Gold Bitcoins
+        for (const col of collectibles) {
+          if (col.collected) continue;
+          col.coin.update(simTime);
+          if (!welcomeOpen && Math.hypot(playerPos.x - col.x, playerPos.z - col.z) < 1.15) {
+            col.collected = true;
+            col.coin.group.visible = false;
+            bitcoinsCollected++;
+            btcCounterEl.textContent = `₿ ${bitcoinsCollected}/${collectibles.length}`;
+            showBtcToast(
+              bitcoinsCollected === collectibles.length
+                ? `₿ All ${collectibles.length} Bitcoins Secured!`
+                : `₿ Collected Bitcoin! · ${bitcoinsCollected}/${collectibles.length}`
+            );
+          }
+        }
+
+        // Smooth camera tracking
+        camYaw = THREE.MathUtils.lerp(camYaw, targetCamYaw, Math.min(1, dt * 9));
+        camPitch = THREE.MathUtils.lerp(camPitch, targetCamPitch, Math.min(1, dt * 9));
+        camDist = THREE.MathUtils.lerp(camDist, targetCamDist, Math.min(1, dt * 9));
+
+        const targetLookX = activeStation ? THREE.MathUtils.lerp(playerPos.x, activeStation.pos.x, 0.55) : playerPos.x;
+        const targetLookZ = activeStation
+          ? THREE.MathUtils.lerp(playerPos.z - 0.5, activeStation.pos.z + 1.1, 0.82)
+          : playerPos.z - 0.5;
+        const lookRate = activeStation ? 12.0 : 7.5;
+        camLook.x = THREE.MathUtils.lerp(camLook.x, targetLookX, Math.min(1, dt * lookRate));
+        camLook.y = THREE.MathUtils.lerp(camLook.y, 1.45, Math.min(1, dt * lookRate));
+        camLook.z = THREE.MathUtils.lerp(camLook.z, targetLookZ, Math.min(1, dt * lookRate));
+
+        const horizD = Math.cos(camPitch) * camDist;
+        const vertD = Math.sin(camPitch) * camDist;
+        camera.position.set(
+          camLook.x + Math.sin(camYaw) * horizD,
+          camLook.y + vertD,
+          camLook.z + Math.cos(camYaw) * horizD
+        );
+        camera.lookAt(camLook);
+
+        // Station Proximity Panel Auto-Open & Auto-Close
+        if (!welcomeOpen) {
+          let nearest = null;
+          let nearestD = Infinity;
+          for (const st of STATIONS) {
+            const d = Math.hypot(playerPos.x - st.pos.x, playerPos.z - st.pos.z);
+            if (d < nearestD) {
+              nearestD = d;
+              nearest = st;
+            }
+          }
+
+          if (activeStation) {
+            const curD = Math.hypot(playerPos.x - activeStation.pos.x, playerPos.z - activeStation.pos.z);
+            if (curD > activeStation.exitDist) closeStationPanel(false);
+          }
+
+          if (dismissedStationId) {
+            const dSt = STATIONS.find((s) => s.id === dismissedStationId);
+            if (!dSt || Math.hypot(playerPos.x - dSt.pos.x, playerPos.z - dSt.pos.z) > dSt.exitDist) {
+              dismissedStationId = null;
+            }
+          }
+
+          if (!activeStation && nearest && nearestD <= nearest.enterDist && nearest.id !== dismissedStationId) {
+            openStationPanel(nearest);
           }
         }
       }
 
-      // Collect shimmering Star Fragments when walking nearby!
-      for (const star of collectibles) {
-        if (star.collected) continue;
-        star.mesh.rotation.y = simTime * 2.2 + star.phase;
-        star.mesh.position.y = 0.5 + Math.sin(simTime * 2.8 + star.phase) * 0.14;
-        if (!welcomeOpen && Math.hypot(playerPos.x - star.x, playerPos.z - star.z) < 1.35) {
-          star.collected = true;
-          star.mesh.visible = false;
-          starsCollected++;
-          starCounterEl.textContent = `★ ${starsCollected}/${collectibles.length}`;
-          showStarToast(
-            starsCollected === collectibles.length
-              ? '★ Collected all 5 Star Fragments!'
-              : `★ Star Fragment found! (${starsCollected}/${collectibles.length})`
-          );
-        }
-      }
-
-      // Smooth Animal Crossing camera following player + rolling horizon
-      camYaw = THREE.MathUtils.lerp(camYaw, targetCamYaw, Math.min(1, dt * 9));
-      camPitch = THREE.MathUtils.lerp(camPitch, targetCamPitch, Math.min(1, dt * 9));
-      camDist = THREE.MathUtils.lerp(camDist, targetCamDist, Math.min(1, dt * 9));
-
-      const targetLookX = activeStation ? THREE.MathUtils.lerp(playerPos.x, activeStation.pos.x, 0.55) : playerPos.x;
-      const targetLookZ = activeStation
-        ? THREE.MathUtils.lerp(playerPos.z - 0.6, activeStation.pos.z + 1.25, 0.85)
-        : playerPos.z - 0.8;
-      const lookRate = activeStation ? 12.0 : 7.5;
-      camLook.x = THREE.MathUtils.lerp(camLook.x, targetLookX, Math.min(1, dt * lookRate));
-      camLook.y = THREE.MathUtils.lerp(camLook.y, playerPos.y + 1.15, Math.min(1, dt * lookRate));
-      camLook.z = THREE.MathUtils.lerp(camLook.z, targetLookZ, Math.min(1, dt * lookRate));
-
-      const horizD = Math.cos(camPitch) * camDist;
-      const vertD = Math.sin(camPitch) * camDist;
-      camera.position.set(
-        camLook.x + Math.sin(camYaw) * horizD,
-        camLook.y + vertD,
-        camLook.z + Math.cos(camYaw) * horizD
-      );
-      camera.lookAt(camLook);
-
-      // Station proximity check (open dialogue card on approach, auto-close on leaving!)
-      if (!welcomeOpen) {
-        let nearest = null;
-        let nearestD = Infinity;
+      function updateStationMarkers() {
+        const w = window.innerWidth;
+        const h = window.innerHeight;
         for (const st of STATIONS) {
-          const d = Math.hypot(playerPos.x - st.pos.x, playerPos.z - st.pos.z);
-          if (d < nearestD) {
-            nearestD = d;
-            nearest = st;
+          const tag = stationTags.get(st.id);
+          if (welcomeOpen) {
+            tag.style.opacity = '0';
+            tag.style.pointerEvents = 'none';
+            continue;
           }
-        }
-
-        if (activeStation) {
-          const curD = Math.hypot(playerPos.x - activeStation.pos.x, playerPos.z - activeStation.pos.z);
-          if (curD > activeStation.exitDist) closeStationPanel(false);
-        }
-
-        if (dismissedStationId) {
-          const dSt = STATIONS.find((s) => s.id === dismissedStationId);
-          if (!dSt || Math.hypot(playerPos.x - dSt.pos.x, playerPos.z - dSt.pos.z) > dSt.exitDist) {
-            dismissedStationId = null;
+          vWorld.set(st.pos.x, st.labelHeight, st.pos.z);
+          vProj.copy(vWorld).project(camera);
+          if (vProj.z > 1 || Math.abs(vProj.x) > 1.05 || Math.abs(vProj.y) > 1.05) {
+            tag.style.opacity = '0';
+            tag.style.pointerEvents = 'none';
+            continue;
           }
-        }
-
-        if (!activeStation && nearest && nearestD <= nearest.enterDist && nearest.id !== dismissedStationId) {
-          openStationPanel(nearest);
-        }
-      }
-    }
-
-    // ---------- Project Cozy Station Sign Bubbles (matching AC world bend!) ----------
-    function updateStationMarkers() {
-      const w = window.innerWidth;
-      const h = window.innerHeight;
-      for (const st of STATIONS) {
-        const tag = stationTags.get(st.id);
-        if (welcomeOpen) {
-          tag.style.opacity = '0';
-          tag.style.pointerEvents = 'none';
-          continue;
-        }
-        vBend.set(st.pos.x, st.labelHeight, st.pos.z);
-        bendWorldPoint(vBend, vBend);
-        vProj.copy(vBend).project(camera);
-        if (vProj.z > 1 || Math.abs(vProj.x) > 1.05 || Math.abs(vProj.y) > 1.05) {
-          tag.style.opacity = '0';
-          tag.style.pointerEvents = 'none';
-          continue;
-        }
-        const sx = (vProj.x * 0.5 + 0.5) * w;
-        const sy = (-vProj.y * 0.5 + 0.5) * h;
-        tag.style.transform = `translate3d(${sx.toFixed(1)}px, ${sy.toFixed(1)}px, 0) translate(-50%, -100%)`;
-        tag.style.opacity = '1';
-        tag.style.pointerEvents = 'auto';
-      }
-    }
-
-    // ---------- Adaptive Pixel Ratio & Main Render Loop ----------
-    let lastNow = performance.now();
-    let accumulator = 0;
-    let avgFrameMs = 16.6;
-    let dprCooldown = 0;
-    let frameCount = 0;
-
-    stepPhysics(FIXED_DT);
-
-    function animate(now) {
-      requestAnimationFrame(animate);
-      const rawDt = Math.min(0.083, Math.max(0, (now - lastNow) / 1000));
-      lastNow = now;
-
-      avgFrameMs = avgFrameMs * 0.94 + rawDt * 1000 * 0.06;
-      dprCooldown -= rawDt;
-      if (dprCooldown <= 0) {
-        if (avgFrameMs > 28 && currentDpr > 1.0) {
-          currentDpr = Math.max(1.0, currentDpr - 0.25);
-          renderer.setPixelRatio(currentDpr);
-          dprCooldown = 2.0;
-        } else if (avgFrameMs < 15 && currentDpr < Math.min(window.devicePixelRatio || 1, maxDpr)) {
-          currentDpr = Math.min(window.devicePixelRatio || 1, maxDpr, currentDpr + 0.25);
-          renderer.setPixelRatio(currentDpr);
-          dprCooldown = 3.0;
+          const sx = (vProj.x * 0.5 + 0.5) * w;
+          const sy = (-vProj.y * 0.5 + 0.5) * h;
+          tag.style.transform = `translate3d(${sx.toFixed(1)}px, ${sy.toFixed(1)}px, 0) translate(-50%, -100%)`;
+          tag.style.opacity = '1';
+          tag.style.pointerEvents = 'auto';
         }
       }
 
-      accumulator += rawDt;
-      let steps = 0;
-      while (accumulator >= FIXED_DT && steps < 10) {
-        stepPhysics(FIXED_DT);
-        accumulator -= FIXED_DT;
-        steps++;
-      }
-
+      setLoadProgress(100, 'LANDING BURN ACTIVE');
+      stepPhysics(FIXED_DT);
       spaceSky.update(simTime);
-      terrain.update(simTime);
+      rabbit.update(simTime);
+      optimus.update(simTime);
       hkFlag.update(simTime);
-      for (const s of stationUpdaters) {
-        s.update(simTime, activeStation && activeStation.id === s.id);
-      }
-      for (const tr of swayingTrees) {
-        tr.canopy.rotation.z = Math.sin(simTime * 1.45 + tr.phase) * 0.045;
+      for (const s of stationUpdaters) s.update(simTime, false);
+      renderer.render(scene, camera);
+      await nextFrame();
+      loaderEl.classList.add('done');
+
+      let lastNow = performance.now();
+      let accumulator = 0;
+      let avgFrameMs = 16.6;
+      let dprCooldown = 0;
+      let frameCount = 0;
+
+      function animate(now) {
+        requestAnimationFrame(animate);
+        const unClampedMs = Math.max(0, now - lastNow);
+        const rawDt = Math.min(isSoftwareGL ? 0.14 : 0.083, unClampedMs / 1000);
+        lastNow = now;
+
+        avgFrameMs = avgFrameMs * 0.9 + Math.min(250, unClampedMs) * 0.1;
+        dprCooldown -= rawDt;
+        if (dprCooldown <= 0) {
+          if (avgFrameMs > 28 && currentDpr > 1.0) {
+            currentDpr = Math.max(1.0, currentDpr - 0.25);
+            renderer.setPixelRatio(currentDpr);
+            dprCooldown = 2.0;
+          } else if (avgFrameMs < 15 && currentDpr < Math.min(window.devicePixelRatio || 1, maxDpr)) {
+            currentDpr = Math.min(window.devicePixelRatio || 1, maxDpr, currentDpr + 0.25);
+            renderer.setPixelRatio(currentDpr);
+            dprCooldown = 3.0;
+          }
+        }
+
+        accumulator += rawDt;
+        let steps = 0;
+        const maxSteps = isSoftwareGL ? 18 : 10;
+        while (accumulator >= FIXED_DT && steps < maxSteps) {
+          stepPhysics(FIXED_DT);
+          accumulator -= FIXED_DT;
+          steps++;
+        }
+
+        spaceSky.update(simTime);
+        rabbit.update(simTime);
+        optimus.update(simTime);
+        hkFlag.update(simTime);
+        for (const s of stationUpdaters) {
+          s.update(simTime, activeStation && activeStation.id === s.id);
+        }
+
+        updateStationMarkers();
+        if (isSoftwareGL && frameCount % 6 === 0) renderer.shadowMap.needsUpdate = true;
+        renderer.render(scene, camera);
+        frameCount++;
       }
 
-      updateStationMarkers();
-      renderer.render(scene, camera);
-      frameCount++;
+      requestAnimationFrame(animate);
+
+      window.__PORTFOLIO__ = {
+        getState: () => ({
+          welcomeOpen,
+          activeStation: activeStation ? activeStation.id : null,
+          visited: Array.from(visitedStations),
+          bitcoinsCollected,
+          landingProgress,
+          landingComplete: landingProgress >= 0.999,
+          playerPos: [playerPos.x, playerPos.y, playerPos.z],
+          camPitch,
+          camYaw,
+          dpr: currentDpr,
+          frameCount
+        }),
+        stations: STATIONS.map((s) => ({ id: s.id, pos: [s.pos.x, s.pos.y, s.pos.z] })),
+        walkTo: (id) => {
+          dismissWelcome();
+          const st = STATIONS.find((s) => s.id === id);
+          if (st) startAutoWalkToStation(st);
+        },
+        replayLanding: () => {
+          landingProgress = 0;
+          if (starshipStation) starshipStation.setLandingProgress(0);
+        }
+      };
     }
 
-    requestAnimationFrame(animate);
-
-    window.__PORTFOLIO__ = {
-      getState: () => ({
-        welcomeOpen,
-        activeStation: activeStation ? activeStation.id : null,
-        visited: Array.from(visitedStations),
-        starsCollected,
-        playerPos: [playerPos.x, playerPos.y, playerPos.z],
-        camPitch,
-        camYaw,
-        dpr: currentDpr,
-        frameCount
-      }),
-      stations: STATIONS.map((s) => ({ id: s.id, pos: [s.pos.x, s.pos.y, s.pos.z] })),
-      walkTo: (id) => {
-        dismissWelcome();
-        const st = STATIONS.find((s) => s.id === id);
-        if (st) startAutoWalkToStation(st);
-      }
-    };
+    init().catch((err) => {
+      console.error('Failed to initialize 3D outpost:', err);
+      loaderStatusEl.textContent = 'SYSTEM FAULT — CHECK CONSOLE';
+    });
   </script>
 </body>
 </html>
