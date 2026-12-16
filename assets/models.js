@@ -1512,17 +1512,46 @@ export function createSpaceXAstronaut(mats) {
   coreGlass.position.set(0, 0.06, 0.285);
   torso.add(coreRing, coreGlass);
 
-  // Cute Pill-Shaped SpaceX Jetpack with Frosted Glass Core & Twin Mini Chrome Nozzles
+  // Cute Pill-Shaped SpaceX Jetpack with Frosted Glass Core, Twin Nozzles & Live Cyan Thruster Flames!
   const pack = new THREE.Group();
   pack.position.set(0, 0.05, -0.28);
   torso.add(pack);
   pack.add(new THREE.Mesh(createRoundedBoxGeo(0.36, 0.38, 0.2, 0.085, 4), mats.clayWhite));
   pack.add(new THREE.Mesh(createRoundedBoxGeo(0.2, 0.2, 0.06, 0.025, 3), mats.frostedGlass).translateZ(-0.1));
   pack.add(new THREE.Mesh(new THREE.SphereGeometry(0.065, 16, 12), mats.glowCyan).translateZ(-0.08));
+
+  const flameMat = new THREE.MeshBasicMaterial({
+    color: 0x72f8ff,
+    transparent: true,
+    opacity: 0,
+    blending: THREE.AdditiveBlending,
+    depthWrite: false
+  });
+  const flameCoreMat = new THREE.MeshBasicMaterial({
+    color: 0xfff4cc,
+    transparent: true,
+    opacity: 0,
+    blending: THREE.AdditiveBlending,
+    depthWrite: false
+  });
+  const thrusterFlames = [];
   for (const s of [-0.1, 0.1]) {
     const noz = new THREE.Mesh(new THREE.CylinderGeometry(0.032, 0.052, 0.1, 20), mats.brushedAlloy);
     noz.position.set(s, -0.21, -0.02);
     pack.add(noz);
+
+    const fGroup = new THREE.Group();
+    fGroup.position.set(s, -0.26, -0.02);
+    const outerCone = new THREE.Mesh(new THREE.ConeGeometry(0.068, 0.42, 12), flameMat);
+    outerCone.rotation.x = Math.PI;
+    outerCone.position.y = -0.2;
+    const innerCone = new THREE.Mesh(new THREE.ConeGeometry(0.036, 0.26, 10), flameCoreMat);
+    innerCone.rotation.x = Math.PI;
+    innerCone.position.y = -0.13;
+    fGroup.add(outerCone, innerCone);
+    fGroup.visible = false;
+    pack.add(fGroup);
+    thrusterFlames.push(fGroup);
   }
 
   // Adorable Chubby Stubby Arms & Rounded Mittens
@@ -1599,27 +1628,64 @@ export function createSpaceXAstronaut(mats) {
   setShadows(root, true, true);
   shadow.castShadow = false;
   shadow.receiveShadow = false;
+  for (const fg of thrusterFlames) {
+    fg.traverse((c) => { c.castShadow = false; c.receiveShadow = false; });
+  }
 
   let walkPhase = 0;
   let totalT = 0;
-  function animate(dt, speedRatio) {
+  function animate(dt, speedRatio, jumpY = 0, jetBoost = 0) {
     totalT += dt;
+    const airborne = jumpY > 0.03;
     const moving = speedRatio > 0.04;
     if (moving) {
       walkPhase += dt * (8.5 + speedRatio * 5.2);
     } else {
       walkPhase += dt * 2.1;
     }
-    const swing = moving ? Math.min(0.75, speedRatio * 0.65) : 0;
+    const swing = !airborne && moving ? Math.min(0.75, speedRatio * 0.65) : 0;
     const s = Math.sin(walkPhase);
-    leftLeg.rotation.x = s * swing;
-    rightLeg.rotation.x = -s * swing;
-    leftArm.rotation.x = -s * swing * 0.85;
-    rightArm.rotation.x = s * swing * 0.85;
-    // Adorable Animal Crossing / Astro Bot waddle bounce!
-    rig.position.y = moving ? Math.abs(Math.cos(walkPhase)) * 0.095 : Math.sin(walkPhase) * 0.02;
-    rig.rotation.z = moving ? s * 0.075 : Math.sin(walkPhase * 0.5) * 0.015;
+
+    if (airborne) {
+      // Adorable floaty Astro-Bot Moon Jump pose!
+      leftLeg.rotation.x = THREE.MathUtils.lerp(leftLeg.rotation.x, -0.42, Math.min(1, dt * 12));
+      rightLeg.rotation.x = THREE.MathUtils.lerp(rightLeg.rotation.x, 0.35, Math.min(1, dt * 12));
+      leftArm.rotation.z = THREE.MathUtils.lerp(leftArm.rotation.z, -1.05, Math.min(1, dt * 12));
+      rightArm.rotation.z = THREE.MathUtils.lerp(rightArm.rotation.z, 1.05, Math.min(1, dt * 12));
+      leftArm.rotation.x = THREE.MathUtils.lerp(leftArm.rotation.x, -0.35, Math.min(1, dt * 12));
+      rightArm.rotation.x = THREE.MathUtils.lerp(rightArm.rotation.x, -0.35, Math.min(1, dt * 12));
+      rig.position.y = jumpY;
+      rig.rotation.z = THREE.MathUtils.lerp(rig.rotation.z, 0, Math.min(1, dt * 10));
+      rig.rotation.x = THREE.MathUtils.lerp(rig.rotation.x, moving ? 0.14 : -0.05, Math.min(1, dt * 10));
+    } else {
+      leftLeg.rotation.x = s * swing;
+      rightLeg.rotation.x = -s * swing;
+      leftArm.rotation.x = -s * swing * 0.85;
+      rightArm.rotation.x = s * swing * 0.85;
+      leftArm.rotation.z = THREE.MathUtils.lerp(leftArm.rotation.z, 0, Math.min(1, dt * 14));
+      rightArm.rotation.z = THREE.MathUtils.lerp(rightArm.rotation.z, 0, Math.min(1, dt * 14));
+      // Adorable Animal Crossing / Astro Bot waddle bounce!
+      rig.position.y = moving ? Math.abs(Math.cos(walkPhase)) * 0.095 : Math.sin(walkPhase) * 0.02;
+      rig.rotation.z = moving ? s * 0.075 : Math.sin(walkPhase * 0.5) * 0.015;
+      rig.rotation.x = THREE.MathUtils.lerp(rig.rotation.x, speedRatio > 1.15 ? 0.14 : 0, Math.min(1, dt * 10));
+    }
+
+    // Contact shadow stays grounded and softens nicely with jump altitude
+    shadow.scale.setScalar(Math.max(0.45, 1.0 - jumpY * 0.28));
     head.rotation.y = moving ? s * 0.08 : Math.sin(totalT * 0.85) * 0.14;
+
+    // Live Twin Jetpack Thruster Flames on Jump or Shift Dash!
+    const thrust = Math.max(jetBoost, airborne ? 0.95 : speedRatio > 1.18 ? 0.55 : 0);
+    const activeFlame = thrust > 0.05;
+    flameMat.opacity = activeFlame ? Math.min(0.92, thrust * 0.88) : 0;
+    flameCoreMat.opacity = activeFlame ? Math.min(0.98, thrust * 0.95) : 0;
+    const flicker = 0.86 + Math.sin(totalT * 46) * 0.18;
+    for (const fg of thrusterFlames) {
+      fg.visible = activeFlame;
+      if (activeFlame) {
+        fg.scale.set(0.75 + thrust * 0.35, (0.45 + thrust * 0.95) * flicker, 0.75 + thrust * 0.35);
+      }
+    }
 
     // Periodic cute blink!
     const blinkCycle = totalT % 3.8;
@@ -1757,11 +1823,29 @@ export function createMoonRabbit(mats) {
     out.set(x, 0, z);
   }
 
-  function update(t) {
+  let flipTimer = 0;
+  function triggerFlip() {
+    flipTimer = 1.15;
+  }
+
+  function update(t, dt = 0.016) {
     const theta = t * 0.26;
     orbitPoint(theta, root.position);
     orbitPoint(theta + 0.05, tmpNext);
     root.lookAt(tmpNext.x, 0, tmpNext.z);
+
+    if (flipTimer > 0) {
+      flipTimer = Math.max(0, flipTimer - dt);
+      const fp = 1 - flipTimer / 1.15;
+      const flipH = Math.sin(fp * Math.PI) * 1.65;
+      rig.position.y = flipH;
+      rig.rotation.x = fp * Math.PI * 2;
+      shadow.scale.setScalar(Math.max(0.35, 1.0 - flipH * 0.35));
+      for (const ear of ears) ear.rotation.x = -0.2 - Math.sin(fp * Math.PI) * 0.55;
+      dustRing.scale.setScalar(1.0 + fp * 2.2);
+      ringMat.opacity = Math.sin(fp * Math.PI) * 0.72;
+      return;
+    }
 
     const hopCycle = (t * 1.45) % 1;
     const hopHeight = 4 * hopCycle * (1 - hopCycle) * 0.78;
@@ -1782,7 +1866,7 @@ export function createMoonRabbit(mats) {
     }
   }
 
-  return { group: root, update };
+  return { group: root, update, triggerFlip };
 }
 
 // ============================================================================
@@ -1861,16 +1945,20 @@ export function createTeslaModel3(mats) {
   }
 
   // Cute Highland LED Headlights + Soft Glow Halos (+Z) & Rear Crimson Tailbar (-Z)
+  const m3HeadMat = mats.glowWhite.clone();
+  const m3TailMat = mats.glowCrimson.clone();
+  const m3Halos = [];
   for (const s of [-0.46, 0.46]) {
-    const hl = new THREE.Mesh(createRoundedBoxGeo(0.28, 0.06, 0.06, 0.02, 2), mats.glowWhite);
+    const hl = new THREE.Mesh(createRoundedBoxGeo(0.28, 0.06, 0.06, 0.02, 2), m3HeadMat);
     hl.position.set(s, 0.48, 1.32);
     hl.rotation.y = s * -0.35;
     car.add(hl);
     const halo = createSoftHaloSprite(mats.haloCyanTex, 0.68, 0.55);
     halo.position.set(s, 0.48, 1.39);
     car.add(halo);
+    m3Halos.push(halo);
 
-    const tl = new THREE.Mesh(createRoundedBoxGeo(0.32, 0.065, 0.05, 0.02, 2), mats.glowCrimson);
+    const tl = new THREE.Mesh(createRoundedBoxGeo(0.32, 0.065, 0.05, 0.02, 2), m3TailMat);
     tl.position.set(s, 0.62, -1.28);
     car.add(tl);
   }
@@ -1897,13 +1985,29 @@ export function createTeslaModel3(mats) {
   g.add(sc);
   sc.add(new THREE.Mesh(createRoundedBoxGeo(0.42, 1.48, 0.28, 0.09, 4), mats.clayWhite).translateY(0.74));
   sc.add(new THREE.Mesh(createRoundedBoxGeo(0.26, 1.08, 0.3, 0.05, 3), mats.spaceSlate).translateY(0.76));
-  sc.add(new THREE.Mesh(createRoundedBoxGeo(0.08, 0.62, 0.03, 0.02, 2), mats.glowCrimson).translateY(0.92).translateZ(0.155));
+  sc.add(new THREE.Mesh(createRoundedBoxGeo(0.08, 0.62, 0.03, 0.02, 2), m3TailMat).translateY(0.92).translateZ(0.155));
   const cable = new THREE.CatmullRomCurve3([
     new THREE.Vector3(-0.14, 1.05, 0.08),
     new THREE.Vector3(-0.4, 0.56, 0.04),
     new THREE.Vector3(-0.62, 0.52, -0.08)
   ]);
   sc.add(new THREE.Mesh(new THREE.TubeGeometry(cable, 16, 0.022, 10, false), mats.spaceSlate));
+
+  let m3ShowT = 0;
+  g.userData.triggerLightShow = () => { m3ShowT = 2.4; };
+  g.userData.updateLightShow = (dt, t) => {
+    if (m3ShowT > 0) {
+      m3ShowT = Math.max(0, m3ShowT - dt);
+      const pulse = 0.5 + 0.5 * Math.sin(t * 22);
+      m3HeadMat.emissiveIntensity = 1.6 + pulse * 3.2;
+      m3TailMat.emissiveIntensity = 1.5 + (1 - pulse) * 3.0;
+      for (const h of m3Halos) h.scale.setScalar(0.68 + pulse * 0.55);
+    } else {
+      m3HeadMat.emissiveIntensity = 2.3;
+      m3TailMat.emissiveIntensity = 2.1;
+      for (const h of m3Halos) h.scale.setScalar(0.68);
+    }
+  };
 
   setShadows(g, true, true);
   carShadow.castShadow = false;
@@ -1972,18 +2076,22 @@ export function createTeslaCybertruck(mats) {
   g.add(cabinGlass);
 
   // Blazing Full-Width White Front Lightbar (+Z) with Soft Halo + Crimson Rear Bar (-Z)
-  const frontBar = new THREE.Mesh(createRoundedBoxGeo(1.44, 0.065, 0.05, 0.015, 2), mats.glowWhite);
+  const ctHeadMat = mats.glowWhite.clone();
+  const ctUnderMat = mats.glowCyan.clone();
+  const frontBar = new THREE.Mesh(createRoundedBoxGeo(1.44, 0.065, 0.05, 0.015, 2), ctHeadMat);
   frontBar.position.set(0, 0.71, 1.46);
   const rearBar = new THREE.Mesh(createRoundedBoxGeo(1.4, 0.06, 0.05, 0.015, 2), mats.glowCrimson);
   rearBar.position.set(0, 0.92, -1.49);
-  const underGlow = new THREE.Mesh(createRoundedBoxGeo(1.24, 0.024, 2.35, 0.008, 2), mats.glowCyan);
+  const underGlow = new THREE.Mesh(createRoundedBoxGeo(1.24, 0.024, 2.35, 0.008, 2), ctUnderMat);
   underGlow.position.y = 0.24;
   g.add(frontBar, rearBar, underGlow);
 
+  const ctHalos = [];
   for (const sx of [-0.52, 0.52]) {
     const h = createSoftHaloSprite(mats.haloCyanTex, 0.75, 0.5);
     h.position.set(sx, 0.71, 1.54);
     g.add(h);
+    ctHalos.push(h);
   }
 
   // 4 Chunky Oversized Off-Road Cyber Wheels + Geometric 7-Spoke Aero Covers
@@ -2000,6 +2108,26 @@ export function createTeslaCybertruck(mats) {
     }
   }
 
+  let ctShowT = 0;
+  g.userData.triggerLightShow = () => { ctShowT = 2.4; };
+  g.userData.updateLightShow = (dt, t) => {
+    if (ctShowT > 0) {
+      ctShowT = Math.max(0, ctShowT - dt);
+      const pulse = 0.5 + 0.5 * Math.sin(t * 24);
+      ctHeadMat.emissiveIntensity = 1.6 + pulse * 3.6;
+      ctUnderMat.emissiveIntensity = 1.8 + (1 - pulse) * 3.0;
+      bayMat.opacity = 0.45 + pulse * 0.48;
+      bay.scale.setScalar(1.0 + pulse * 0.08);
+      for (const h of ctHalos) h.scale.setScalar(0.75 + pulse * 0.65);
+    } else {
+      ctHeadMat.emissiveIntensity = 2.3;
+      ctUnderMat.emissiveIntensity = 2.1;
+      bayMat.opacity = 0.45;
+      bay.scale.setScalar(1.0);
+      for (const h of ctHalos) h.scale.setScalar(0.75);
+    }
+  };
+
   setShadows(g, true, true);
   bay.castShadow = false;
   carShadow.castShadow = false;
@@ -2008,94 +2136,336 @@ export function createTeslaCybertruck(mats) {
 }
 
 // ============================================================================
-// 6. CUTE CHIBI TESLA BOT (OPTIMUS MINI COMPANION)
+// 6. HERO TESLA OPTIMUS GEN 2 (SHOWPIECE HUMANOID ROBOT + FLOATING HOLOGRAM!)
 // ============================================================================
 
 export function createTeslaOptimus(mats) {
   const g = new THREE.Group();
 
-  // Frosted-Glass Hover Charge Pad
-  const pad = new THREE.Mesh(new THREE.CylinderGeometry(0.5, 0.56, 0.06, 32), mats.spaceSlate);
-  pad.position.y = 0.03;
-  const glassRim = new THREE.Mesh(new THREE.TorusGeometry(0.51, 0.022, 10, 36), mats.glowCyan);
-  glassRim.rotation.x = Math.PI / 2;
-  glassRim.position.y = 0.062;
-  g.add(pad, glassRim);
+  // Illuminated Frosted-Glass Cyber Showcase Pedestal
+  const stageBase = new THREE.Mesh(new THREE.CylinderGeometry(0.68, 0.78, 0.11, 44), mats.spaceSlate);
+  stageBase.position.y = 0.055;
+  const stageTop = new THREE.Mesh(new THREE.CylinderGeometry(0.6, 0.64, 0.03, 44), mats.brushedAlloy);
+  stageTop.position.y = 0.115;
+  const outerLedMat = mats.glowCyan.clone();
+  const outerLed = new THREE.Mesh(new THREE.TorusGeometry(0.7, 0.024, 12, 48), outerLedMat);
+  outerLed.rotation.x = Math.PI / 2;
+  outerLed.position.y = 0.115;
+  const innerLed = new THREE.Mesh(new THREE.TorusGeometry(0.52, 0.015, 10, 44), mats.glowWhite);
+  innerLed.rotation.x = Math.PI / 2;
+  innerLed.position.y = 0.132;
+  const glassCollar = new THREE.Mesh(
+    new THREE.CylinderGeometry(0.65, 0.65, 0.22, 44, 1, true),
+    mats.frostedGlass
+  );
+  glassCollar.position.y = 0.21;
+  const stageHalo = createSoftHaloSprite(mats.haloCyanTex, 2.2, 0.42);
+  stageHalo.position.y = 0.18;
+  g.add(stageBase, stageTop, outerLed, innerLed, glassCollar, stageHalo);
 
+  // Main Articulated Optimus Gen 2 Rig (~1.72m hero showcase scale above stage!)
   const rig = new THREE.Group();
-  rig.position.y = 0.06;
+  rig.position.y = 0.13;
   g.add(rig);
 
-  // Chubby cute robotic legs (~1.16m cute height!)
-  for (const s of [-1, 1]) {
-    const leg = new THREE.Mesh(new THREE.CapsuleGeometry(0.072, 0.2, 12, 22), mats.clayWhite);
-    leg.position.set(s * 0.125, 0.24, 0);
-    const knee = new THREE.Mesh(new THREE.SphereGeometry(0.068, 16, 12), mats.spaceSlate);
-    knee.position.set(s * 0.125, 0.24, 0.015);
-    const foot = new THREE.Mesh(createRoundedBoxGeo(0.16, 0.085, 0.22, 0.035, 3), mats.spaceSlate);
-    foot.position.set(s * 0.125, 0.05, 0.03);
-    rig.add(leg, knee, foot);
+  // Helper: Articulated 5-Finger Gen-2 Cybernetic Hand
+  function makeOptimusHand(side) {
+    const hand = new THREE.Group();
+    const palm = new THREE.Mesh(createRoundedBoxGeo(0.088, 0.11, 0.048, 0.018, 3), mats.spaceSlate);
+    palm.position.y = -0.045;
+    const backPlate = new THREE.Mesh(createRoundedBoxGeo(0.082, 0.085, 0.024, 0.012, 2), mats.clayWhite);
+    backPlate.position.set(0, -0.042, -0.02);
+    const wristServo = new THREE.Mesh(new THREE.CylinderGeometry(0.034, 0.038, 0.045, 16), mats.brushedAlloy);
+    hand.add(wristServo, palm, backPlate);
+
+    // 4 sculpted articulated fingers with gold/alloy knuckle joints
+    for (let f = 0; f < 4; f++) {
+      const fx = (-0.03 + f * 0.02) * side;
+      const len = f === 1 || f === 2 ? 0.072 : 0.06;
+      const finger = new THREE.Mesh(new THREE.CapsuleGeometry(0.0085, len, 6, 10), mats.spaceSlate);
+      finger.position.set(fx, -0.115 - len * 0.25, 0.006);
+      finger.rotation.x = 0.16;
+      const knuckle = new THREE.Mesh(new THREE.SphereGeometry(0.01, 8, 8), mats.bitcoinRim);
+      knuckle.position.set(fx, -0.095, 0.004);
+      hand.add(finger, knuckle);
+    }
+    // Opposable thumb
+    const thumb = new THREE.Mesh(new THREE.CapsuleGeometry(0.0095, 0.048, 6, 10), mats.spaceSlate);
+    thumb.position.set(-side * 0.052, -0.068, 0.022);
+    thumb.rotation.set(0.28, 0, side * 0.62);
+    hand.add(thumb);
+    return hand;
   }
+
+  // Sculpted Optimus Gen-2 Humanoid Legs (Pearl-White Armor Shells over Obsidian Mechanical Joints!)
+  for (const s of [-1, 1]) {
+    const legGroup = new THREE.Group();
+    legGroup.position.set(s * 0.155, 0, 0);
+    rig.add(legGroup);
+
+    // Gen-2 Flat Articulated Sensor Foot + White Toe Cap + Glowing Cyan Sole Accent
+    const footSole = new THREE.Mesh(createRoundedBoxGeo(0.145, 0.055, 0.25, 0.022, 3), mats.spaceSlate);
+    footSole.position.set(0, 0.03, 0.045);
+    const toeArmor = new THREE.Mesh(createRoundedBoxGeo(0.132, 0.048, 0.14, 0.02, 3), mats.clayWhite);
+    toeArmor.position.set(0, 0.065, 0.08);
+    const soleGlow = new THREE.Mesh(createRoundedBoxGeo(0.12, 0.016, 0.21, 0.006, 2), mats.glowCyan);
+    soleGlow.position.set(0, 0.009, 0.045);
+    const anklePiston = new THREE.Mesh(new THREE.CylinderGeometry(0.036, 0.042, 0.1, 16), mats.brushedAlloy);
+    anklePiston.position.set(0, 0.105, -0.01);
+
+    // Lower Shin (Obsidian inner shaft + Sleek tapered pearl-white front shin armor)
+    const shinCore = new THREE.Mesh(new THREE.CylinderGeometry(0.048, 0.038, 0.34, 18), mats.spaceSlate);
+    shinCore.position.set(0, 0.28, -0.005);
+    const shinPlate = new THREE.Mesh(new THREE.CapsuleGeometry(0.064, 0.23, 12, 22), mats.clayWhite);
+    shinPlate.scale.set(0.95, 1.0, 1.08);
+    shinPlate.position.set(0, 0.29, 0.015);
+
+    // Exposed Obsidian Mechanical Knee Joint + Brushed-Alloy Rotary Cap
+    const kneeJoint = new THREE.Mesh(new THREE.SphereGeometry(0.064, 18, 14), mats.spaceSlate);
+    kneeJoint.position.set(0, 0.46, 0.005);
+    const kneeCap = new THREE.Mesh(new THREE.CylinderGeometry(0.04, 0.04, 0.135, 16).rotateZ(Math.PI / 2), mats.brushedAlloy);
+    kneeCap.position.set(0, 0.46, 0.005);
+
+    // Sculpted Athletic Upper Thigh Armor (Broad white quad shell over black inner core)
+    const thighCore = new THREE.Mesh(new THREE.CylinderGeometry(0.068, 0.054, 0.34, 18), mats.spaceSlate);
+    thighCore.position.set(0, 0.65, 0);
+    const thighArmor = new THREE.Mesh(new THREE.CapsuleGeometry(0.082, 0.23, 12, 24), mats.clayWhite);
+    thighArmor.scale.set(1.02, 1.0, 1.1);
+    thighArmor.position.set(0, 0.66, 0.012);
+
+    legGroup.add(footSole, toeArmor, soleGlow, anklePiston, shinCore, shinPlate, kneeJoint, kneeCap, thighCore, thighArmor);
+  }
+
+  // Pelvis & Iconic Tapered Matte-Obsidian Mechanical Wasp-Waist + Twin Spine Pistons!
+  const pelvis = new THREE.Mesh(createRoundedBoxGeo(0.38, 0.14, 0.24, 0.05, 4), mats.spaceSlate);
+  pelvis.position.y = 0.84;
+  const hipTrim = new THREE.Mesh(createRoundedBoxGeo(0.32, 0.085, 0.255, 0.035, 3), mats.clayWhite);
+  hipTrim.position.set(0, 0.85, 0.01);
+  rig.add(pelvis, hipTrim);
 
   const upperBody = new THREE.Group();
-  upperBody.position.y = 0.48;
+  upperBody.position.y = 0.94;
   rig.add(upperBody);
 
-  // Plump sleek white ceramic torso with glowing cyan glass heart strip
-  const chest = new THREE.Mesh(createRoundedBoxGeo(0.42, 0.36, 0.28, 0.1, 4), mats.clayWhite);
-  chest.position.y = 0.14;
-  const waist = new THREE.Mesh(new THREE.CylinderGeometry(0.14, 0.16, 0.12, 24), mats.spaceSlate);
-  waist.position.y = -0.06;
-  const heart = new THREE.Mesh(createRoundedBoxGeo(0.11, 0.16, 0.04, 0.02, 3), mats.glowCyan);
-  heart.position.set(0, 0.15, 0.135);
-  upperBody.add(waist, chest, heart);
-
-  // Big Cute Rounded Optimus Visor Head with Animated Cyan Eyes!
-  const head = new THREE.Group();
-  head.position.set(0, 0.52, 0);
-  upperBody.add(head);
-  const skull = new THREE.Mesh(new THREE.SphereGeometry(0.245, 32, 24), mats.clayWhite);
-  skull.scale.set(1.04, 0.98, 0.96);
-  const face = new THREE.Mesh(new THREE.SphereGeometry(0.23, 32, 24), mats.visorGlass);
-  face.scale.set(0.95, 0.86, 0.9);
-  face.position.z = 0.052;
-  head.add(skull, face);
-
-  for (const s of [-0.075, 0.075]) {
-    const eye = new THREE.Mesh(new THREE.SphereGeometry(0.026, 14, 10), mats.glowCyan);
-    eye.scale.set(1.1, 1.35, 0.5);
-    eye.position.set(s, 0.02, 0.255);
-    head.add(eye);
+  // Tapered Mechanical Obsidian Waist Core + Twin Hydraulic Alloy Pistons
+  const waistCore = new THREE.Mesh(new THREE.CylinderGeometry(0.145, 0.125, 0.22, 24), mats.spaceSlate);
+  waistCore.scale.set(1.12, 1.0, 0.85);
+  waistCore.position.y = 0.07;
+  upperBody.add(waistCore);
+  for (const s of [-0.11, 0.11]) {
+    const piston = new THREE.Mesh(new THREE.CylinderGeometry(0.018, 0.022, 0.22, 12), mats.brushedAlloy);
+    piston.position.set(s, 0.08, 0.06);
+    piston.rotation.z = s * -0.45;
+    upperBody.add(piston);
   }
 
-  // Cute stubby arms (right arm waving happily!)
-  const leftArm = new THREE.Group();
-  leftArm.position.set(-0.26, 0.22, 0);
-  leftArm.add(new THREE.Mesh(new THREE.SphereGeometry(0.068, 16, 12), mats.spaceSlate));
-  leftArm.add(new THREE.Mesh(new THREE.CapsuleGeometry(0.062, 0.18, 10, 18), mats.clayWhite).translateY(-0.14));
-  leftArm.add(new THREE.Mesh(new THREE.SphereGeometry(0.066, 16, 12), mats.spaceSlate).translateY(-0.27));
-  upperBody.add(leftArm);
+  // Sculpted Athletic Tesla Optimus Gen-2 Pearl-White Chest Carapace + Obsidian Inner V-Yoke!
+  const chestCore = new THREE.Mesh(createRoundedBoxGeo(0.46, 0.38, 0.26, 0.085, 4), mats.spaceSlate);
+  chestCore.position.y = 0.32;
+  // Sleek white sculptural left & right pectoral armor shells + upper collarbone cowl
+  const chestPlate = new THREE.Mesh(createRoundedBoxGeo(0.5, 0.34, 0.275, 0.095, 4), mats.clayWhite);
+  chestPlate.position.set(0, 0.34, 0.012);
+  const chestVInset = new THREE.Mesh(createRoundedBoxGeo(0.22, 0.26, 0.06, 0.025, 3), mats.spaceSlate);
+  chestVInset.position.set(0, 0.35, 0.13);
+  const backPackFin = new THREE.Mesh(createRoundedBoxGeo(0.34, 0.32, 0.12, 0.05, 3), mats.clayWhite);
+  backPackFin.position.set(0, 0.35, -0.14);
+  upperBody.add(chestCore, chestPlate, chestVInset, backPackFin);
 
-  const rightArm = new THREE.Group();
-  rightArm.position.set(0.26, 0.22, 0);
-  rightArm.add(new THREE.Mesh(new THREE.SphereGeometry(0.068, 16, 12), mats.spaceSlate));
-  const rLimb = new THREE.Group();
-  rLimb.add(new THREE.Mesh(new THREE.CapsuleGeometry(0.062, 0.18, 10, 18), mats.clayWhite).translateY(-0.14));
-  rLimb.add(new THREE.Mesh(new THREE.SphereGeometry(0.066, 16, 12), mats.spaceSlate).translateY(-0.27));
-  rightArm.add(rLimb);
-  upperBody.add(rightArm);
+  // Iconic Glowing Cyan Tesla "T" Light Emblem right on Optimus's Chest!
+  const chestTMat = mats.glowCyan.clone();
+  const tTop = new THREE.Mesh(createRoundedBoxGeo(0.155, 0.022, 0.022, 0.008, 2), chestTMat);
+  tTop.position.set(0, 0.42, 0.162);
+  const tArch = new THREE.Mesh(createRoundedBoxGeo(0.115, 0.016, 0.02, 0.006, 2), chestTMat);
+  tArch.position.set(0, 0.39, 0.162);
+  const tStem = new THREE.Mesh(createRoundedBoxGeo(0.028, 0.115, 0.022, 0.008, 2), chestTMat);
+  tStem.position.set(0, 0.335, 0.162);
+  upperBody.add(tTop, tArch, tStem);
+
+  // Sleek Matte-Obsidian Mechanical Neck + Brushed-Alloy Collar Ring
+  const neck = new THREE.Mesh(new THREE.CylinderGeometry(0.052, 0.068, 0.14, 20), mats.spaceSlate);
+  neck.position.y = 0.56;
+  const neckCollar = new THREE.Mesh(new THREE.TorusGeometry(0.095, 0.02, 10, 28), mats.brushedAlloy);
+  neckCollar.rotation.x = Math.PI / 2;
+  neckCollar.position.y = 0.525;
+  upperBody.add(neck, neckCollar);
+
+  // ICONIC TESLA OPTIMUS GEN-2 HEAD (Sculpted Pearl-White Hood + Curved Jet-Black Glass Teardrop Visor!)
+  const head = new THREE.Group();
+  head.position.set(0, 0.72, 0.015);
+  upperBody.add(head);
+
+  // Sculpted slightly elongated humanoid head cowl (distinct from round astronaut helmet!)
+  const skull = new THREE.Mesh(new THREE.SphereGeometry(0.195, 36, 28), mats.clayWhite);
+  skull.scale.set(0.92, 1.14, 1.02);
+  // Sleek glossy obsidian-black curved Optimus face-screen visor
+  const visorFace = new THREE.Mesh(new THREE.SphereGeometry(0.184, 36, 28), mats.visorGlass);
+  visorFace.scale.set(0.84, 1.04, 0.88);
+  visorFace.position.set(0, -0.012, 0.054);
+  // Subtle sleek matte-black chin guard + side temple accents
+  const templeBand = new THREE.Mesh(new THREE.TorusGeometry(0.168, 0.015, 10, 32), mats.spaceSlate);
+  templeBand.rotation.x = Math.PI / 2;
+  templeBand.scale.set(1.02, 1.1, 1.0);
+  templeBand.position.set(0, 0.02, -0.01);
+  head.add(skull, visorFace, templeBand);
+
+  // Expressive Glowing Cyan Optical Visor Strip + Cute Animated Blinking Eyes inside the Black Face!
+  const visorBarMat = mats.glowCyan.clone();
+  const visorStrip = new THREE.Mesh(createRoundedBoxGeo(0.19, 0.014, 0.02, 0.005, 2), visorBarMat);
+  visorStrip.position.set(0, 0.045, 0.212);
+  head.add(visorStrip);
+
+  const optEyes = [];
+  for (const s of [-0.056, 0.056]) {
+    const eye = new THREE.Mesh(new THREE.CapsuleGeometry(0.017, 0.026, 8, 14), visorBarMat);
+    eye.position.set(s, 0.0, 0.214);
+    eye.rotation.y = s > 0 ? 0.22 : -0.22;
+    head.add(eye);
+    optEyes.push(eye);
+  }
+
+  // LEFT ARM: Articulated White/Black Arm Presenting a FLOATING GLOWING HOLOGRAPHIC DATA CORE!
+  const leftShoulder = new THREE.Group();
+  leftShoulder.position.set(-0.31, 0.43, 0);
+  upperBody.add(leftShoulder);
+
+  const lJoint = new THREE.Mesh(new THREE.SphereGeometry(0.072, 18, 14), mats.spaceSlate);
+  const lPauldron = new THREE.Mesh(new THREE.SphereGeometry(0.088, 22, 16, 0, Math.PI * 2, 0, Math.PI * 0.62), mats.clayWhite);
+  lPauldron.rotation.z = 0.42;
+  lPauldron.position.set(-0.015, 0.015, 0);
+  const lUpperArm = new THREE.Mesh(new THREE.CapsuleGeometry(0.052, 0.2, 10, 18), mats.clayWhite);
+  lUpperArm.position.y = -0.14;
+  const lElbow = new THREE.Mesh(new THREE.SphereGeometry(0.048, 16, 12), mats.spaceSlate);
+  lElbow.position.y = -0.27;
+  leftShoulder.add(lJoint, lPauldron, lUpperArm, lElbow);
+
+  const leftForearm = new THREE.Group();
+  leftForearm.position.set(0, -0.27, 0);
+  leftForearm.rotation.set(-1.18, 0.18, 0.14);
+  leftShoulder.add(leftForearm);
+
+  const lForeMesh = new THREE.Mesh(new THREE.CapsuleGeometry(0.046, 0.19, 10, 18), mats.clayWhite);
+  lForeMesh.position.y = -0.13;
+  const lHand = makeOptimusHand(-1);
+  lHand.position.y = -0.26;
+  lHand.rotation.x = -0.6;
+  leftForearm.add(lForeMesh, lHand);
+
+  // FLOATING FROSTED-GLASS & CYAN HOLOGRAPHIC DATA CUBE ABOVE OPTIMUS'S LEFT PALM!
+  const holoGroup = new THREE.Group();
+  holoGroup.position.set(-0.33, 0.24, 0.34);
+  upperBody.add(holoGroup);
+
+  const holoCoreMat = mats.glowCyan.clone();
+  const holoCore = new THREE.Mesh(new THREE.OctahedronGeometry(0.085, 0), holoCoreMat);
+  const holoGlassShell = new THREE.Mesh(createRoundedBoxGeo(0.19, 0.19, 0.19, 0.03, 2), mats.frostedGlass);
+  const holoRingA = new THREE.Mesh(new THREE.TorusGeometry(0.16, 0.009, 8, 32), holoCoreMat);
+  const holoRingB = new THREE.Mesh(new THREE.TorusGeometry(0.21, 0.007, 8, 32), mats.glowWarm);
+  holoRingB.rotation.x = Math.PI / 2.4;
+  const holoGlow = createSoftHaloSprite(mats.haloCyanTex, 0.85, 0.65);
+  holoGroup.add(holoCore, holoGlassShell, holoRingA, holoRingB, holoGlow);
+
+  // RIGHT ARM: Articulated Gen-2 Waving Arm with 5-Finger Hand!
+  const rightShoulder = new THREE.Group();
+  rightShoulder.position.set(0.31, 0.43, 0);
+  upperBody.add(rightShoulder);
+
+  const rJoint = new THREE.Mesh(new THREE.SphereGeometry(0.072, 18, 14), mats.spaceSlate);
+  const rPauldron = new THREE.Mesh(new THREE.SphereGeometry(0.088, 22, 16, 0, Math.PI * 2, 0, Math.PI * 0.62), mats.clayWhite);
+  rPauldron.rotation.z = -0.42;
+  rPauldron.position.set(0.015, 0.015, 0);
+  const rUpperArm = new THREE.Mesh(new THREE.CapsuleGeometry(0.052, 0.2, 10, 18), mats.clayWhite);
+  rUpperArm.position.y = -0.14;
+  const rElbow = new THREE.Mesh(new THREE.SphereGeometry(0.048, 16, 12), mats.spaceSlate);
+  rElbow.position.y = -0.27;
+  rightShoulder.add(rJoint, rPauldron, rUpperArm, rElbow);
+
+  const rightForearm = new THREE.Group();
+  rightForearm.position.set(0, -0.27, 0);
+  rightShoulder.add(rightForearm);
+
+  const rForeMesh = new THREE.Mesh(new THREE.CapsuleGeometry(0.046, 0.19, 10, 18), mats.clayWhite);
+  rForeMesh.position.y = -0.13;
+  const rHand = makeOptimusHand(1);
+  rHand.position.y = -0.26;
+  rightForearm.add(rForeMesh, rHand);
 
   setShadows(g, true, true);
+  glassCollar.castShadow = false;
+  holoGlassShell.castShadow = false;
 
-  function update(t) {
-    head.rotation.y = Math.sin(t * 1.1) * 0.22;
-    head.rotation.z = Math.sin(t * 0.7) * 0.06;
-    upperBody.position.y = 0.48 + Math.sin(t * 2.6) * 0.015;
-    rightArm.rotation.z = 2.45 + Math.sin(t * 4.5) * 0.26;
-    rightArm.rotation.x = -0.2;
+  let greetTimer = 0;
+  let currentHeadYaw = 0;
+  const tmpWorld = new THREE.Vector3();
+
+  function greet() {
+    greetTimer = 2.6;
   }
 
-  return { group: g, update };
+  function update(t, dt = 0.016, lookTargetPos = null) {
+    if (greetTimer > 0) greetTimer = Math.max(0, greetTimer - dt);
+    const excited = greetTimer > 0 ? Math.min(1, greetTimer * 1.2) : 0;
+
+    // Subtle servo breathing float
+    upperBody.position.y = 0.94 + Math.sin(t * 2.4) * 0.012;
+
+    // Smooth live head-tracking toward astronaut when nearby!
+    let targetHeadYaw = Math.sin(t * 0.95) * 0.22;
+    if (lookTargetPos) {
+      g.getWorldPosition(tmpWorld);
+      const dx = lookTargetPos.x - tmpWorld.x;
+      const dz = lookTargetPos.z - tmpWorld.z;
+      const d = Math.hypot(dx, dz);
+      if (d < 6.5 && d > 0.2) {
+        const worldAngle = Math.atan2(dx, dz);
+        let rel = (worldAngle - g.rotation.y) % (Math.PI * 2);
+        if (rel > Math.PI) rel -= Math.PI * 2;
+        if (rel < -Math.PI) rel += Math.PI * 2;
+        targetHeadYaw = THREE.MathUtils.clamp(rel, -0.68, 0.68);
+      }
+    }
+    currentHeadYaw = THREE.MathUtils.lerp(currentHeadYaw, targetHeadYaw, Math.min(1, dt * 6));
+    head.rotation.y = currentHeadYaw;
+    head.rotation.z = Math.sin(t * 0.75) * 0.05 + excited * Math.sin(t * 7) * 0.08;
+    upperBody.rotation.y = currentHeadYaw * 0.26;
+
+    // Friendly articulated Optimus wave (extra enthusiastic during greet!)
+    const waveFreq = excited > 0.05 ? 9.5 : 3.8;
+    const waveAmp = excited > 0.05 ? 0.34 : 0.2;
+    rightShoulder.rotation.z = 2.15 + excited * 0.25 + Math.sin(t * waveFreq) * waveAmp * 0.45;
+    rightShoulder.rotation.x = -0.35;
+    rightForearm.rotation.z = 0.35 + Math.sin(t * waveFreq + 0.5) * waveAmp;
+    rightForearm.rotation.x = -0.25;
+
+    // Left arm gently cradles the floating hologram
+    leftShoulder.rotation.x = -0.28 + Math.sin(t * 1.9) * 0.05;
+    leftShoulder.rotation.z = -0.14 - excited * 0.14;
+
+    // Spinning holographic cube & glowing orbital rings!
+    const spinMul = 1.0 + excited * 2.8;
+    holoGroup.position.y = 0.28 + Math.sin(t * 2.8) * 0.032 + excited * 0.06;
+    holoCore.rotation.y = t * 1.8 * spinMul;
+    holoCore.rotation.x = t * 1.2 * spinMul;
+    holoGlassShell.rotation.y = -t * 1.1 * spinMul;
+    holoGlassShell.rotation.z = Math.sin(t * 1.4) * 0.35;
+    holoRingA.rotation.z = t * 1.6 * spinMul;
+    holoRingA.rotation.x = 0.9 + Math.sin(t * 1.1) * 0.25;
+    holoRingB.rotation.y = -t * 2.1 * spinMul;
+    const hScale = 1.0 + excited * 0.26;
+    holoGroup.scale.setScalar(hScale);
+
+    // Subtle emissive surge on greet
+    const glowBoost = 2.1 + excited * 1.5;
+    chestTMat.emissiveIntensity = glowBoost;
+    outerLedMat.emissiveIntensity = glowBoost;
+    holoCoreMat.emissiveIntensity = glowBoost;
+
+    // Cute periodic blink on Optimus face screen
+    const blinkCycle = (t + 1.4) % 4.2;
+    const eyeSy = blinkCycle > 4.04 ? 0.14 : 1.0 + excited * 0.22;
+    for (const eye of optEyes) eye.scale.y = eyeSy;
+  }
+
+  return { group: g, update, greet };
 }
 
 // ============================================================================
@@ -2900,13 +3270,312 @@ export function createSpaceSky(mats) {
   const stationHalo = createSoftHaloSprite(mats.haloCyanTex, 11.5, 0.34);
   glassStation.add(stationHalo);
 
+  // DREAMY TRANSLUCENT COSMIC GLASS AURORA RIBBONS (sweeping softly behind Earthrise & Orbital Station!)
+  const auroraMat = new THREE.ShaderMaterial({
+    transparent: true,
+    depthWrite: false,
+    fog: false,
+    side: THREE.DoubleSide,
+    blending: THREE.AdditiveBlending,
+    uniforms: {
+      uTime: { value: 0 },
+      uColorA: { value: new THREE.Color(0x4cf4ff) },
+      uColorB: { value: new THREE.Color(0x62ffb8) },
+      uColorC: { value: new THREE.Color(0xb88cff) }
+    },
+    vertexShader: `
+      uniform float uTime;
+      varying vec2 vUv;
+      void main() {
+        vUv = uv;
+        vec3 p = position;
+        float wave = sin(uv.x * 8.5 + uTime * 0.55) * 2.2 + cos(uv.x * 4.2 - uTime * 0.38) * 1.4;
+        p.y += wave * (0.4 + uv.y * 0.8);
+        p.z += cos(uv.x * 6.0 + uTime * 0.42) * 3.0;
+        gl_Position = projectionMatrix * modelViewMatrix * vec4(p, 1.0);
+      }
+    `,
+    fragmentShader: `
+      uniform float uTime;
+      uniform vec3 uColorA;
+      uniform vec3 uColorB;
+      uniform vec3 uColorC;
+      varying vec2 vUv;
+      void main() {
+        float edgeX = smoothstep(0.0, 0.18, vUv.x) * (1.0 - smoothstep(0.82, 1.0, vUv.x));
+        float edgeY = smoothstep(0.0, 0.28, vUv.y) * (1.0 - smoothstep(0.55, 1.0, vUv.y));
+        float curtain = 0.55 + 0.45 * sin(vUv.x * 26.0 - uTime * 0.9 + sin(vUv.x * 7.0) * 2.0);
+        vec3 c1 = mix(uColorA, uColorB, smoothstep(0.15, 0.72, vUv.x));
+        vec3 col = mix(c1, uColorC, smoothstep(0.35, 0.95, vUv.y));
+        float alpha = edgeX * edgeY * curtain * 0.28;
+        gl_FragColor = vec4(col, alpha);
+      }
+    `
+  });
+
+  const auroraRibbonA = new THREE.Mesh(new THREE.PlaneGeometry(132, 18, 48, 8), auroraMat);
+  auroraRibbonA.position.set(0, 14, -124);
+  auroraRibbonA.rotation.z = 0.06;
+  const auroraRibbonB = new THREE.Mesh(new THREE.PlaneGeometry(118, 15, 42, 6), auroraMat);
+  auroraRibbonB.position.set(8, 22, -138);
+  auroraRibbonB.rotation.z = -0.08;
+  group.add(auroraRibbonA, auroraRibbonB);
+
+  // ANIMATED SHOOTING STARS / COSMIC METEORS STREAKING ACROSS THE NIGHT SKY!
+  const meteorCanv = document.createElement('canvas');
+  meteorCanv.width = 128;
+  meteorCanv.height = 16;
+  const mCtx = meteorCanv.getContext('2d');
+  const mGrad = mCtx.createLinearGradient(0, 8, 128, 8);
+  mGrad.addColorStop(0.0, 'rgba(130, 244, 255, 0.0)');
+  mGrad.addColorStop(0.62, 'rgba(140, 245, 255, 0.45)');
+  mGrad.addColorStop(0.92, 'rgba(255, 250, 220, 0.95)');
+  mGrad.addColorStop(1.0, 'rgba(255, 255, 255, 1.0)');
+  mCtx.fillStyle = mGrad;
+  mCtx.fillRect(0, 5, 128, 6);
+  const meteorTex = new THREE.CanvasTexture(meteorCanv);
+  meteorTex.colorSpace = THREE.SRGBColorSpace;
+
+  const meteors = [];
+  const meteorSpecs = [
+    { start: new THREE.Vector3(-48, 24, -110), dir: new THREE.Vector3(1.0, -0.34, 0.05).normalize(), speed: 34, period: 6.8, offset: 0.4 },
+    { start: new THREE.Vector3(44, 28, -116), dir: new THREE.Vector3(-1.0, -0.28, 0.04).normalize(), speed: 38, period: 8.5, offset: 3.1 },
+    { start: new THREE.Vector3(-22, 34, -122), dir: new THREE.Vector3(0.92, -0.42, 0.03).normalize(), speed: 42, period: 10.4, offset: 5.7 },
+    { start: new THREE.Vector3(18, 30, -108), dir: new THREE.Vector3(-0.88, -0.46, 0.05).normalize(), speed: 36, period: 7.9, offset: 1.9 }
+  ];
+  for (const ms of meteorSpecs) {
+    const mat = new THREE.MeshBasicMaterial({
+      map: meteorTex,
+      transparent: true,
+      opacity: 0,
+      blending: THREE.AdditiveBlending,
+      side: THREE.DoubleSide,
+      depthWrite: false,
+      fog: false
+    });
+    const mesh = new THREE.Mesh(new THREE.PlaneGeometry(9.5, 0.52), mat);
+    mesh.rotation.z = Math.atan2(ms.dir.y, ms.dir.x);
+    group.add(mesh);
+    meteors.push({ mesh, mat, ...ms });
+  }
+
   function update(t) {
     starMat.uniforms.uTime.value = t;
+    auroraMat.uniforms.uTime.value = t;
     earth.rotation.y = t * 0.015;
     clouds.rotation.y = t * 0.022;
     glassStation.rotation.z = -0.26 + t * 0.14;
     glassStation.position.y = 2.0 + Math.sin(t * 0.4) * 0.32;
+
+    for (const m of meteors) {
+      const cyc = (t + m.offset) % m.period;
+      if (cyc < 1.35) {
+        const p = cyc / 1.35;
+        m.mesh.visible = true;
+        m.mesh.position.copy(m.start).addScaledVector(m.dir, cyc * m.speed);
+        m.mat.opacity = Math.sin(p * Math.PI) * 0.92;
+      } else {
+        m.mesh.visible = false;
+      }
+    }
   }
 
   return { group, update };
+}
+
+// ============================================================================
+// 13. ZERO-G LUNAR MOTES, 3D SPARK BURSTS, FIREWORKS & TOUCHDOWN SHOCKWAVES
+// ============================================================================
+
+export function createAmbientLunarMagic(mats) {
+  const group = new THREE.Group();
+
+  // 140 Gentle Zero-G Bioluminescent Lunar Dust Motes floating across the diorama
+  const MOTE_COUNT = 140;
+  const mRand = mulberry32(8888);
+  const mPos = new Float32Array(MOTE_COUNT * 3);
+  const mCol = new Float32Array(MOTE_COUNT * 3);
+  const mPhase = new Float32Array(MOTE_COUNT);
+  const mBase = new Float32Array(MOTE_COUNT * 3);
+  const moteColors = [
+    new THREE.Color(0x6cf6ff),
+    new THREE.Color(0x88ffca),
+    new THREE.Color(0xffe18a),
+    new THREE.Color(0xd2b4ff)
+  ];
+  for (let i = 0; i < MOTE_COUNT; i++) {
+    const r = 1.2 + Math.sqrt(mRand()) * 13.5;
+    const a = mRand() * Math.PI * 2;
+    const y = 0.25 + mRand() * 3.8;
+    mBase[i * 3] = Math.cos(a) * r;
+    mBase[i * 3 + 1] = y;
+    mBase[i * 3 + 2] = Math.sin(a) * r;
+    mPos[i * 3] = mBase[i * 3];
+    mPos[i * 3 + 1] = y;
+    mPos[i * 3 + 2] = mBase[i * 3 + 2];
+    const c = moteColors[Math.floor(mRand() * moteColors.length)];
+    mCol[i * 3] = c.r;
+    mCol[i * 3 + 1] = c.g;
+    mCol[i * 3 + 2] = c.b;
+    mPhase[i] = mRand() * Math.PI * 2;
+  }
+  const moteGeo = new THREE.BufferGeometry();
+  const motePosAttr = new THREE.BufferAttribute(mPos, 3);
+  moteGeo.setAttribute('position', motePosAttr);
+  moteGeo.setAttribute('color', new THREE.BufferAttribute(mCol, 3));
+  const moteMat = new THREE.PointsMaterial({
+    size: 0.24,
+    map: mats.haloCyanTex,
+    vertexColors: true,
+    transparent: true,
+    opacity: 0.65,
+    blending: THREE.AdditiveBlending,
+    depthWrite: false
+  });
+  const motePoints = new THREE.Points(moteGeo, moteMat);
+  group.add(motePoints);
+
+  // Reusable 160-Particle 3D Spark Burst / Fireworks Pool
+  const BURST_MAX = 160;
+  const bPos = new Float32Array(BURST_MAX * 3);
+  const bCol = new Float32Array(BURST_MAX * 3);
+  const bVel = new Float32Array(BURST_MAX * 3);
+  const bLife = new Float32Array(BURST_MAX);
+  const bMaxLife = new Float32Array(BURST_MAX);
+  for (let i = 0; i < BURST_MAX; i++) {
+    bPos[i * 3 + 1] = -999;
+    bLife[i] = 0;
+  }
+  const burstGeo = new THREE.BufferGeometry();
+  const burstPosAttr = new THREE.BufferAttribute(bPos, 3);
+  const burstColAttr = new THREE.BufferAttribute(bCol, 3);
+  burstGeo.setAttribute('position', burstPosAttr);
+  burstGeo.setAttribute('color', burstColAttr);
+  const burstMat = new THREE.PointsMaterial({
+    size: 0.36,
+    map: mats.haloWarmTex,
+    vertexColors: true,
+    transparent: true,
+    opacity: 0.95,
+    blending: THREE.AdditiveBlending,
+    depthWrite: false
+  });
+  const burstPoints = new THREE.Points(burstGeo, burstMat);
+  burstPoints.frustumCulled = false;
+  group.add(burstPoints);
+
+  let cursor = 0;
+  const tmpColor = new THREE.Color();
+  function burst(x, y, z, colorHex = 0x58f4ff, count = 22, speed = 3.2) {
+    tmpColor.setHex(colorHex);
+    for (let k = 0; k < count; k++) {
+      const idx = cursor;
+      cursor = (cursor + 1) % BURST_MAX;
+      bPos[idx * 3] = x;
+      bPos[idx * 3 + 1] = y;
+      bPos[idx * 3 + 2] = z;
+      const theta = Math.random() * Math.PI * 2;
+      const up = 0.35 + Math.random() * 0.95;
+      const spd = speed * (0.45 + Math.random() * 0.85);
+      bVel[idx * 3] = Math.cos(theta) * spd * 0.72;
+      bVel[idx * 3 + 1] = up * spd;
+      bVel[idx * 3 + 2] = Math.sin(theta) * spd * 0.72;
+      bCol[idx * 3] = tmpColor.r;
+      bCol[idx * 3 + 1] = tmpColor.g;
+      bCol[idx * 3 + 2] = tmpColor.b;
+      const life = 0.75 + Math.random() * 0.65;
+      bLife[idx] = life;
+      bMaxLife[idx] = life;
+    }
+    burstPosAttr.needsUpdate = true;
+    burstColAttr.needsUpdate = true;
+  }
+
+  // Reusable Pool of 5 Luminous Expanding 3D Ground Shockwave Rings
+  const waves = [];
+  for (let i = 0; i < 5; i++) {
+    const wMat = new THREE.MeshBasicMaterial({
+      color: 0x58f4ff,
+      transparent: true,
+      opacity: 0,
+      blending: THREE.AdditiveBlending,
+      side: THREE.DoubleSide,
+      depthWrite: false
+    });
+    const wMesh = new THREE.Mesh(new THREE.RingGeometry(0.74, 1.0, 48), wMat);
+    wMesh.rotation.x = -Math.PI / 2;
+    wMesh.visible = false;
+    group.add(wMesh);
+    waves.push({ mesh: wMesh, mat: wMat, t: 0, dur: 1, maxR: 4, active: false });
+  }
+  let waveCursor = 0;
+
+  function shockwave(x, z, colorHex = 0x58f4ff, maxR = 6.5, dur = 1.05) {
+    const w = waves[waveCursor];
+    waveCursor = (waveCursor + 1) % waves.length;
+    w.mesh.position.set(x, 0.045, z);
+    w.mat.color.setHex(colorHex);
+    w.t = 0;
+    w.dur = dur;
+    w.maxR = maxR;
+    w.active = true;
+    w.mesh.visible = true;
+    w.mesh.scale.setScalar(0.4);
+    w.mat.opacity = 0.85;
+  }
+
+  function update(t, dt) {
+    // Drift zero-G lunar motes gently upward
+    for (let i = 0; i < MOTE_COUNT; i++) {
+      const ph = mPhase[i];
+      const bx = mBase[i * 3];
+      const by = mBase[i * 3 + 1];
+      const bz = mBase[i * 3 + 2];
+      mPos[i * 3] = bx + Math.sin(t * 0.45 + ph) * 0.38;
+      mPos[i * 3 + 1] = 0.25 + ((by + t * 0.22) % 4.0);
+      mPos[i * 3 + 2] = bz + Math.cos(t * 0.4 + ph * 1.3) * 0.38;
+    }
+    motePosAttr.needsUpdate = true;
+
+    // Update 3D spark bursts with gentle lunar gravity
+    let anyBurst = false;
+    for (let i = 0; i < BURST_MAX; i++) {
+      if (bLife[i] <= 0) continue;
+      anyBurst = true;
+      bLife[i] -= dt;
+      if (bLife[i] <= 0) {
+        bPos[i * 3 + 1] = -999;
+        continue;
+      }
+      bVel[i * 3 + 1] -= 4.2 * dt; // Low-G lunar gravity!
+      bPos[i * 3] += bVel[i * 3] * dt;
+      bPos[i * 3 + 1] = Math.max(0.05, bPos[i * 3 + 1] + bVel[i * 3 + 1] * dt);
+      bPos[i * 3 + 2] += bVel[i * 3 + 2] * dt;
+      const fade = Math.max(0, bLife[i] / bMaxLife[i]);
+      bCol[i * 3] *= 0.992 + fade * 0.006;
+      bCol[i * 3 + 1] *= 0.992 + fade * 0.006;
+      bCol[i * 3 + 2] *= 0.992 + fade * 0.006;
+    }
+    if (anyBurst) {
+      burstPosAttr.needsUpdate = true;
+      burstColAttr.needsUpdate = true;
+    }
+
+    // Expand luminous ground shockwave rings
+    for (const w of waves) {
+      if (!w.active) continue;
+      w.t += dt;
+      const p = w.t / w.dur;
+      if (p >= 1) {
+        w.active = false;
+        w.mesh.visible = false;
+        continue;
+      }
+      const ease = 1 - Math.pow(1 - p, 3);
+      w.mesh.scale.setScalar(0.45 + ease * w.maxR);
+      w.mat.opacity = (1 - p) * (1 - p) * 0.85;
+    }
+  }
+
+  return { group, burst, shockwave, update };
 }
