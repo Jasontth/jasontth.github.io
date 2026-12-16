@@ -4,11 +4,11 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
   <meta name="theme-color" content="#070e24">
-  <meta name="description" content="Jason Tsang — IT Trainee at Airport Authority Hong Kong | AI, IoT &amp; Blockchain enthusiast.">
+  <meta name="description" content="Jason Tsang — IT Trainee at Airport Authority Hong Kong | AI, IoT &amp; Blockchain Enthusiast.">
   <meta name="author" content="Jason Tsang">
   <link rel="canonical" href="https://jasontth.com/">
   <meta property="og:title" content="Jason Tsang">
-  <meta property="og:description" content="Jason Tsang — IT Trainee at Airport Authority Hong Kong | AI, IoT &amp; Blockchain enthusiast.">
+  <meta property="og:description" content="Jason Tsang — IT Trainee at Airport Authority Hong Kong | AI, IoT &amp; Blockchain Enthusiast.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://jasontth.com/">
   <meta property="og:image" content="https://jasontth.com/og.jpg">
@@ -16,7 +16,7 @@
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Jason Tsang">
-  <meta name="twitter:description" content="Jason Tsang — IT Trainee at Airport Authority Hong Kong | AI, IoT &amp; Blockchain enthusiast.">
+  <meta name="twitter:description" content="Jason Tsang — IT Trainee at Airport Authority Hong Kong | AI, IoT &amp; Blockchain Enthusiast.">
   <meta name="twitter:image" content="https://jasontth.com/og.jpg">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -110,17 +110,24 @@
       cursor: grabbing;
     }
 
-    /* Frosted Glassmorphism Surface matching the 3D Frosted Glass Diorama */
+    /* Authentic Liquid Glass Surface (Panels & Modals) */
     .glass {
       position: relative;
-      background: var(--glass-body);
-      backdrop-filter: blur(22px) saturate(172%);
-      -webkit-backdrop-filter: blur(22px) saturate(172%);
-      border: 1.5px solid var(--glass-border);
+      background: linear-gradient(
+        180deg,
+        rgba(20, 28, 48, 0.52) 0%,
+        rgba(12, 18, 34, 0.44) 100%
+      );
+      backdrop-filter: blur(28px) saturate(195%) brightness(1.04);
+      -webkit-backdrop-filter: blur(28px) saturate(195%) brightness(1.04);
+      border: 1px solid rgba(255, 255, 255, 0.24);
       box-shadow:
-        var(--glass-shadow),
-        inset 0 1.5px 0 var(--glass-highlight),
-        inset 0 -1px 0 rgba(255, 255, 255, 0.08);
+        0 20px 50px rgba(0, 0, 0, 0.36),
+        0 2px 10px rgba(0, 0, 0, 0.18),
+        inset 0 1px 0.5px rgba(255, 255, 255, 0.52),
+        inset 0 -1px 0.5px rgba(255, 255, 255, 0.10),
+        inset 1px 0 0.5px rgba(255, 255, 255, 0.16),
+        inset -1px 0 0.5px rgba(255, 255, 255, 0.12);
       overflow: hidden;
     }
 
@@ -130,7 +137,7 @@
       inset: 0;
       background-image: var(--glass-noise);
       background-size: 120px 120px;
-      opacity: 0.04;
+      opacity: 0.025;
       pointer-events: none;
       mix-blend-mode: overlay;
     }
@@ -139,11 +146,57 @@
       content: "";
       position: absolute;
       inset: 0;
-      background: var(--glass-sheen);
+      background: linear-gradient(
+        180deg,
+        rgba(255, 255, 255, 0.12) 0%,
+        rgba(255, 255, 255, 0.02) 38%,
+        transparent 100%
+      );
       pointer-events: none;
     }
 
     .glass > * {
+      position: relative;
+      z-index: 1;
+    }
+
+    /* Crystal-Clear Floating Liquid Glass Capsule (iOS 26/27 Navigation & Toolbars) */
+    .liquid-glass {
+      position: relative;
+      background: linear-gradient(
+        180deg,
+        rgba(255, 255, 255, 0.14) 0%,
+        rgba(255, 255, 255, 0.05) 52%,
+        rgba(255, 255, 255, 0.09) 100%
+      );
+      backdrop-filter: blur(26px) saturate(210%) brightness(1.08);
+      -webkit-backdrop-filter: blur(26px) saturate(210%) brightness(1.08);
+      border: 1px solid rgba(255, 255, 255, 0.26);
+      box-shadow:
+        0 10px 30px rgba(0, 0, 0, 0.24),
+        0 2px 6px rgba(0, 0, 0, 0.14),
+        inset 0 1px 0.5px rgba(255, 255, 255, 0.62),
+        inset 0 -1px 0.5px rgba(255, 255, 255, 0.14),
+        inset 1px 0 0.5px rgba(255, 255, 255, 0.22),
+        inset -1px 0 0.5px rgba(255, 255, 255, 0.16);
+      overflow: hidden;
+    }
+
+    .liquid-glass::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      background: radial-gradient(
+        120% 70% at 50% 0%,
+        rgba(255, 255, 255, 0.20) 0%,
+        rgba(255, 255, 255, 0.03) 55%,
+        transparent 100%
+      );
+      pointer-events: none;
+    }
+
+    .liquid-glass > * {
       position: relative;
       z-index: 1;
     }
@@ -217,7 +270,7 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
+      gap: 10px;
       pointer-events: none;
     }
 
@@ -226,66 +279,78 @@
       display: inline-flex;
       align-items: center;
       gap: 9px;
-      padding: 6px 12px 6px 13px;
+      height: 40px;
+      padding: 0 7px 0 15px;
       border-radius: 999px;
-      font-size: 13px;
+      font-size: 13.5px;
       white-space: nowrap;
     }
 
-    .status-led {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: var(--cyan);
-      box-shadow: 0 0 10px var(--cyan);
-      animation: pulseLed 2s ease-in-out infinite;
-      flex-shrink: 0;
-    }
-
-    @keyframes pulseLed {
-      0%, 100% { opacity: 1; transform: scale(1); }
-      50% { opacity: 0.55; transform: scale(0.84); }
-    }
-
     .brand-name {
-      font-weight: 700;
-      letter-spacing: -0.015em;
+      font-weight: 650;
+      letter-spacing: -0.02em;
+      color: rgba(255, 255, 255, 0.96);
+      text-shadow: 0 1px 6px rgba(0, 0, 0, 0.28);
     }
 
     .btc-chip {
       font-family: var(--mono);
       font-size: 11px;
-      font-weight: 700;
-      padding: 3px 9px;
+      font-weight: 650;
+      font-variant-numeric: tabular-nums;
+      padding: 3px 8.5px;
       border-radius: 999px;
-      background: rgba(255, 190, 56, 0.16);
-      border: 1px solid rgba(255, 198, 86, 0.45);
-      color: #ffe399;
+      background: rgba(255, 206, 86, 0.14);
+      border: 1px solid rgba(255, 214, 112, 0.34);
+      box-shadow: inset 0 1px 0 rgba(255, 240, 190, 0.28);
+      color: #ffe8a6;
+    }
+
+    .brand-div {
+      width: 1px;
+      height: 16px;
+      background: rgba(255, 255, 255, 0.20);
+      margin: 0 1px;
     }
 
     .brand-actions {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
+      gap: 2px;
     }
 
-    .replay-btn {
-      width: 26px;
-      height: 26px;
+    .icon-btn {
+      width: 28px;
+      height: 28px;
       display: grid;
       place-items: center;
       border-radius: 50%;
-      border: 1px solid rgba(200, 234, 255, 0.28);
-      background: rgba(255, 255, 255, 0.08);
-      font-size: 12px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: rgba(255, 255, 255, 0.86);
       padding: 0;
-      transition: transform 0.16s ease, background 0.18s ease, border-color 0.18s ease;
+      transition: background 0.18s ease, border-color 0.18s ease, color 0.18s ease, transform 0.14s ease, box-shadow 0.18s ease;
     }
 
-    .replay-btn:hover {
-      background: rgba(88, 244, 255, 0.22);
-      border-color: rgba(88, 244, 255, 0.56);
-      transform: scale(1.06);
+    .icon-btn svg {
+      width: 15px;
+      height: 15px;
+      display: block;
+    }
+
+    .icon-btn:hover {
+      background: rgba(255, 255, 255, 0.16);
+      border-color: rgba(255, 255, 255, 0.28);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45);
+      color: #ffffff;
+    }
+
+    .icon-btn:active {
+      transform: scale(0.92);
+    }
+
+    .icon-btn.muted {
+      color: rgba(255, 255, 255, 0.46);
     }
 
     .station-nav {
@@ -293,22 +358,23 @@
       margin-left: auto;
       display: inline-flex;
       align-items: center;
-      gap: 3px;
+      gap: 2px;
+      height: 40px;
       padding: 4px;
       border-radius: 999px;
     }
 
     .linkedin-btn {
       pointer-events: auto;
-      width: 38px;
-      height: 38px;
+      width: 40px;
+      height: 40px;
       flex-shrink: 0;
       display: grid;
       place-items: center;
       border-radius: 50%;
-      color: #e8f5ff;
+      color: rgba(255, 255, 255, 0.92);
       text-decoration: none;
-      transition: transform 0.16s ease, border-color 0.2s ease, box-shadow 0.2s ease, color 0.2s ease;
+      transition: transform 0.16s ease, border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease, color 0.2s ease;
     }
 
     .linkedin-btn svg {
@@ -320,64 +386,67 @@
 
     .linkedin-btn:hover {
       color: #ffffff;
-      border-color: rgba(88, 244, 255, 0.68);
+      background: linear-gradient(
+        180deg,
+        rgba(255, 255, 255, 0.24) 0%,
+        rgba(255, 255, 255, 0.10) 100%
+      );
+      border-color: rgba(255, 255, 255, 0.48);
       box-shadow:
-        0 10px 26px rgba(10, 102, 194, 0.42),
-        inset 0 1.5px 0 rgba(255, 255, 255, 0.55);
-      transform: translateY(-1px) scale(1.04);
+        0 10px 26px rgba(0, 0, 0, 0.28),
+        inset 0 1px 0.5px rgba(255, 255, 255, 0.78);
+      transform: translateY(-0.5px);
     }
 
     .linkedin-btn:active {
-      transform: scale(0.95);
+      transform: scale(0.94);
     }
 
     .nav-btn {
+      position: relative;
       display: inline-flex;
       align-items: center;
-      gap: 6px;
-      padding: 6px 13px;
+      justify-content: center;
+      height: 30px;
+      padding: 0 15px;
       border: 1px solid transparent;
       border-radius: 999px;
       background: transparent;
-      font-size: 12.5px;
-      font-weight: 600;
-      color: var(--ink-soft);
-      transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease, transform 0.15s ease;
+      font-size: 13px;
+      font-weight: 550;
+      letter-spacing: -0.01em;
+      color: rgba(255, 255, 255, 0.78);
+      text-shadow: 0 1px 6px rgba(0, 0, 0, 0.25);
+      transition: background 0.22s ease, border-color 0.22s ease, color 0.2s ease, box-shadow 0.22s ease, transform 0.14s ease;
     }
 
     .nav-btn:hover {
       background: rgba(255, 255, 255, 0.11);
-      color: var(--ink);
+      color: #ffffff;
     }
 
     .nav-btn:active {
       transform: scale(0.96);
     }
 
+    /* Raised Liquid Glass Active Lens Pill */
     .nav-btn.active {
-      background: rgba(255, 255, 255, 0.16);
-      border-color: rgba(255, 255, 255, 0.36);
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.32), 0 6px 18px rgba(4, 10, 28, 0.28);
+      background: linear-gradient(
+        180deg,
+        rgba(255, 255, 255, 0.28) 0%,
+        rgba(255, 255, 255, 0.13) 100%
+      );
+      border-color: rgba(255, 255, 255, 0.42);
+      box-shadow:
+        0 3px 12px rgba(0, 0, 0, 0.18),
+        inset 0 1px 0.5px rgba(255, 255, 255, 0.74),
+        inset 0 -0.5px 0 rgba(255, 255, 255, 0.18);
       color: #ffffff;
+      font-weight: 650;
     }
 
-    .nav-dot {
-      width: 6.5px;
-      height: 6.5px;
-      border-radius: 50%;
-      background: rgba(255, 255, 255, 0.34);
-      transition: transform 0.2s ease, box-shadow 0.2s ease;
-    }
-
-    .nav-btn[data-goto="WORK"] .nav-dot { background: var(--cyan); }
-    .nav-btn[data-goto="EDUCATION"] .nav-dot { background: var(--mint); }
-    .nav-btn[data-goto="PROJECTS"] .nav-dot { background: var(--crimson); }
-    .nav-btn[data-goto="CONTACT"] .nav-dot { background: var(--lavender); }
-
-    .nav-btn.active .nav-dot,
-    .nav-btn.visited .nav-dot {
-      transform: scale(1.18);
-      box-shadow: 0 0 8px currentColor;
+    .nav-btn.visited:not(.active) {
+      color: rgba(255, 255, 255, 0.92);
     }
 
     /* Projected Floating 3D Station Badges (auto-hidden on overlap or open panel!) */
@@ -836,6 +905,15 @@
       transition: opacity 0.24s ease, transform 0.12s ease, background 0.16s ease;
     }
 
+    .status-led {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--cyan);
+      box-shadow: 0 0 10px var(--cyan);
+      flex-shrink: 0;
+    }
+
     @media (max-width: 680px) {
       #topbar {
         display: grid;
@@ -847,9 +925,10 @@
       .brand-pill {
         grid-column: 1;
         grid-row: 1;
+        height: 36px;
         justify-content: space-between;
-        padding: 5px 11px;
-        font-size: 12.5px;
+        padding: 0 6px 0 13px;
+        font-size: 13px;
       }
 
       .linkedin-btn {
@@ -860,8 +939,8 @@
       }
 
       .linkedin-btn svg {
-        width: 16px;
-        height: 16px;
+        width: 15px;
+        height: 15px;
       }
 
       .station-nav {
@@ -869,6 +948,7 @@
         grid-row: 2;
         margin-left: 0;
         width: 100%;
+        height: 36px;
         justify-content: space-between;
         padding: 3px;
         gap: 2px;
@@ -876,14 +956,13 @@
 
       .nav-btn {
         flex: 1;
-        justify-content: center;
-        padding: 5px 4px;
-        font-size: 11px;
-        gap: 4px;
+        height: 28px;
+        padding: 0 4px;
+        font-size: 12px;
       }
 
       #btc-toast {
-        top: 106px;
+        top: 102px;
         font-size: 11px;
         padding: 6px 13px;
       }
@@ -953,22 +1032,40 @@
 
   <div id="hud">
     <header id="topbar">
-      <div class="brand-pill glass">
-        <span class="status-led" aria-hidden="true"></span>
+      <div class="brand-pill liquid-glass">
         <span class="brand-name">Jason Tsang</span>
         <span class="btc-chip" id="btc-counter">₿ 0/5</span>
+        <span class="brand-div" aria-hidden="true"></span>
         <span class="brand-actions">
-          <button class="replay-btn" id="replay-btn" type="button" title="Replay Starship landing" aria-label="Replay Starship landing">🚀</button>
-          <button class="replay-btn" id="sound-btn" type="button" title="Toggle glass synth audio" aria-label="Toggle audio">🔊</button>
+          <button class="icon-btn" id="replay-btn" type="button" title="Replay Starship landing" aria-label="Replay Starship landing">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09Z"/>
+              <path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2Z"/>
+              <path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0"/>
+              <path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5"/>
+            </svg>
+          </button>
+          <button class="icon-btn" id="sound-btn" type="button" title="Toggle glass synth audio" aria-label="Toggle audio">
+            <svg id="sound-icon-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" fill="currentColor" stroke="none"/>
+              <path d="M15.54 8.46a5 5 0 0 1 0 7.07"/>
+              <path d="M19.07 4.93a10 10 0 0 1 0 14.14"/>
+            </svg>
+            <svg id="sound-icon-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" hidden>
+              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" fill="currentColor" stroke="none"/>
+              <line x1="22" y1="9" x2="16" y2="15"/>
+              <line x1="16" y1="9" x2="22" y2="15"/>
+            </svg>
+          </button>
         </span>
       </div>
-      <nav class="station-nav glass" aria-label="Lunar base modules">
-        <button class="nav-btn" type="button" data-goto="WORK"><span class="nav-dot"></span>Work</button>
-        <button class="nav-btn" type="button" data-goto="EDUCATION"><span class="nav-dot"></span>Education</button>
-        <button class="nav-btn" type="button" data-goto="PROJECTS"><span class="nav-dot"></span>Projects</button>
-        <button class="nav-btn" type="button" data-goto="CONTACT"><span class="nav-dot"></span>Contact</button>
+      <nav class="station-nav liquid-glass" aria-label="Lunar base modules">
+        <button class="nav-btn" type="button" data-goto="WORK">Work</button>
+        <button class="nav-btn" type="button" data-goto="EDUCATION">Education</button>
+        <button class="nav-btn" type="button" data-goto="PROJECTS">Projects</button>
+        <button class="nav-btn" type="button" data-goto="CONTACT">Contact</button>
       </nav>
-      <a class="linkedin-btn glass" id="linkedin-top" href="https://www.linkedin.com/in/jasontth" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" title="LinkedIn">
+      <a class="linkedin-btn liquid-glass" id="linkedin-top" href="https://www.linkedin.com/in/jasontth" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" title="LinkedIn">
         <svg viewBox="0 0 24 24" aria-hidden="true">
           <path d="M19 3A2 2 0 0 1 21 5V19A2 2 0 0 1 19 21H5A2 2 0 0 1 3 19V5A2 2 0 0 1 5 3H19M18.5 18.5V13.2A3.26 3.26 0 0 0 15.24 9.94C14.39 9.94 13.4 10.46 12.92 11.24V10.13H10.13V18.5H12.92V13.57C12.92 12.8 13.54 12.17 14.31 12.17A1.4 1.4 0 0 1 15.71 13.57V18.5H18.5M6.88 8.56A1.68 1.68 0 0 0 8.56 6.88C8.56 5.95 7.81 5.19 6.88 5.19A1.69 1.69 0 0 0 5.19 6.88C5.19 7.81 5.95 8.56 6.88 8.56M8.27 18.5V10.13H5.5V18.5H8.27Z"/>
         </svg>
@@ -1112,16 +1209,16 @@
           {
             title: 'Climate Fact-Checking Open Source Contributor',
             links: [
-              { label: 'GitHub · climateandtech/factchecker ↗', href: 'https://github.com/climateandtech/factchecker' },
+              { label: 'GitHub ↗', href: 'https://github.com/climateandtech/factchecker' },
               { label: 'Project Page ↗', href: 'https://climateandtech.com/en/research-projects/climate-fact-checker-collaboration' }
             ]
           },
           {
             title: 'Fine-Tuning Pre-Trained Transformers for Climate Claim Verification',
             links: [
-              { label: 'HF Model · climate-fever-plus-RoBERTa ↗', href: 'https://huggingface.co/Jasontth/climate-fever-plus-RoBERTa' },
+              { label: 'HF Model ↗', href: 'https://huggingface.co/Jasontth/climate-fever-plus-RoBERTa' },
               { label: 'HF Dataset ↗', href: 'https://huggingface.co/datasets/Jasontth/climate_fever_plus' },
-              { label: 'Paper (PDF) ↗', href: 'https://www.researchgate.net/publication/381663612_Fine-Tuning_Pre-Trained_Transformers_for_Climate_Claim_Verification?channel=doi&linkId=6679d9801846ca33b84f9238&showFulltext=true' }
+              { label: 'Paper ↗', href: 'https://www.researchgate.net/publication/381663612_Fine-Tuning_Pre-Trained_Transformers_for_Climate_Claim_Verification?channel=doi&linkId=6679d9801846ca33b84f9238&showFulltext=true' }
             ]
           }
         ],
@@ -1475,9 +1572,13 @@
         toastTimer = setTimeout(() => btcToastEl.classList.remove('show'), 2500);
       }
 
+      const soundIconOn = document.getElementById('sound-icon-on');
+      const soundIconOff = document.getElementById('sound-icon-off');
       soundBtn.addEventListener('click', () => {
         soundEnabled = !soundEnabled;
-        soundBtn.textContent = soundEnabled ? '🔊' : '🔇';
+        soundIconOn.hidden = !soundEnabled;
+        soundIconOff.hidden = soundEnabled;
+        soundBtn.classList.toggle('muted', !soundEnabled);
         if (soundEnabled) {
           unlockAudio();
           playSfx('panel');
