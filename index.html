@@ -29,6 +29,9 @@
       --line: rgba(255, 255, 255, .14);
       --font: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", system-ui, sans-serif;
       --display: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", system-ui, sans-serif;
+      --glass: rgba(255, 255, 255, 0.32);
+      --glass-edge: rgba(255, 255, 255, 0.72);
+      --glass-shadow: 0 10px 28px rgba(0, 0, 0, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.8);
     }
 
     * { box-sizing: border-box; }
@@ -119,9 +122,11 @@
       gap: 8px;
       padding: 4px 10px 4px 4px;
       border-radius: 8px;
-      background: #f4f4f2;
-      border: 1px solid rgba(0, 0, 0, .08);
-      box-shadow: 0 2px 8px rgba(0, 0, 0, .12);
+      background: var(--glass);
+      border: 1px solid var(--glass-edge);
+      box-shadow: var(--glass-shadow);
+      -webkit-backdrop-filter: blur(12px) saturate(1.5);
+      backdrop-filter: blur(12px) saturate(1.5);
       color: #1d1d1f;
       font-size: 13px;
       font-weight: 400;
@@ -205,10 +210,12 @@
       bottom: max(24px, env(safe-area-inset-bottom));
       width: 116px;
       height: 116px;
-      border: 1px solid rgba(0, 0, 0, .12);
+      border: 1px solid var(--glass-edge);
       border-radius: 50%;
-      background: rgba(244, 244, 242, .9);
-      box-shadow: none;
+      background: var(--glass);
+      box-shadow: var(--glass-shadow);
+      -webkit-backdrop-filter: blur(12px) saturate(1.5);
+      backdrop-filter: blur(12px) saturate(1.5);
       pointer-events: none;
     }
     #stick-thumb {
@@ -239,16 +246,18 @@
       gap: 8px;
       padding: 6px 12px 6px 6px;
       border-radius: 8px;
-      border: 1px solid rgba(0, 0, 0, .1);
-      background: #f4f4f2;
-      box-shadow: 0 2px 8px rgba(0, 0, 0, .1);
+      border: 1px solid var(--glass-edge);
+      background: var(--glass);
+      box-shadow: var(--glass-shadow);
+      -webkit-backdrop-filter: blur(12px) saturate(1.5);
+      backdrop-filter: blur(12px) saturate(1.5);
       color: #1d1d1f;
       text-decoration: none;
       transition: background .2s ease, border-color .2s ease, transform .2s ease;
     }
     .social-link:hover {
-      background: #fff;
-      border-color: rgba(0, 0, 0, .16);
+      background: rgba(255, 255, 255, 0.62);
+      border-color: rgba(255, 255, 255, .85);
     }
     .social-link:focus-visible {
       outline: 2px solid rgba(255, 255, 255, .85);
@@ -296,11 +305,13 @@
       width: 84px;
       height: 84px;
       padding: 0;
-      border: 1px solid rgba(0, 0, 0, .12);
+      border: 1px solid var(--glass-edge);
       border-radius: 50%;
       outline: none;
-      background: rgba(244, 244, 242, .92);
-      box-shadow: none;
+      background: var(--glass);
+      box-shadow: var(--glass-shadow);
+      -webkit-backdrop-filter: blur(12px) saturate(1.5);
+      backdrop-filter: blur(12px) saturate(1.5);
       color: #1d1d1f;
       font-family: var(--display);
       font-size: 28px;
@@ -495,13 +506,15 @@
     .liquid-glass {
       border-radius: 14px;
       color: #1d1d1f;
-      background: #f4f4f2;
-      border: 1px solid rgba(0, 0, 0, .08);
-      box-shadow: 0 8px 24px rgba(0, 0, 0, .12);
+      background: var(--glass);
+      border: 1px solid var(--glass-edge);
+      box-shadow: var(--glass-shadow);
+      -webkit-backdrop-filter: blur(14px) saturate(1.5);
+      backdrop-filter: blur(14px) saturate(1.5);
     }
     .station-label.liquid-glass {
-      background: #f4f4f2;
-      box-shadow: 0 2px 8px rgba(0, 0, 0, .1);
+      background: var(--glass);
+      box-shadow: 0 4px 16px rgba(0, 0, 0, .12), inset 0 1px 0 rgba(255, 255, 255, .75);
     }
 
     #vignette {
@@ -561,7 +574,7 @@
     body.welcome-open #stick-zone,
     body.welcome-open #action-wrap { opacity: 0; pointer-events: none; }
     .welcome-inner {
-      width: min(480px, 100%);
+      width: min(560px, 100%);
       margin: 0 auto;
       padding: 28px 28px 24px;
     }
@@ -614,13 +627,6 @@
       font-weight: 500;
       letter-spacing: 0;
     }
-    .enter-hint {
-      margin: 0;
-      font-size: 13px;
-      font-weight: 400;
-      letter-spacing: 0;
-      color: #5c5c5e;
-    }
     @media (max-width: 640px) {
       .welcome-inner { padding: 22px 20px 20px; }
       #welcome h1 { font-size: 28px; }
@@ -650,9 +656,7 @@
       const enter = document.querySelector('#enter');
       if (enter && enter.disabled) {
         const label = enter.querySelector('.enter-label');
-        const hint = document.querySelector('#enter-hint');
         if (label) label.textContent = 'Could not load the station';
-        if (hint) hint.textContent = 'Refresh the page to try again';
       }
     });
     window.addEventListener('unhandledrejection', event => {
@@ -665,14 +669,13 @@
 
   <div id="welcome">
     <div class="welcome-inner liquid-glass">
-      <h1>Welcome to my moon station</h1>
+      <h1>Welcome to Jason’s Moon Base</h1>
       <p class="welcome-sub">Jason Tsang, IT Trainee at Airport Authority Hong Kong.
         Four objects out there hold the work, the study, the projects, and how to reach me.</p>
       <div class="welcome-actions">
         <button id="enter" type="button" disabled>
           <span class="enter-label">Preparing the surface</span>
         </button>
-        <p class="enter-hint" id="enter-hint">Loading the station</p>
       </div>
     </div>
   </div>
@@ -738,8 +741,8 @@
         <article class="panel-article" data-panel="PROJECTS" hidden>
           <p class="panel-lede">Research and builds, mostly on language models.</p>
           <ul class="entries">
-            <li><b>Climate claim verification</b> — fine-tuned transformers on 8,115 annotated claim–evidence pairs.</li>
-            <li><b>SIV-ChatGPT</b> — retrieval-augmented vaccination chatbot, published in JMIR 2025.</li>
+            <li><b><a href="https://huggingface.co/Jasontth/climate-fever-plus-RoBERTa" target="_blank" rel="noopener noreferrer">Climate claim verification</a></b> — fine-tuned transformers on 8,115 annotated claim–evidence pairs. <a href="https://huggingface.co/datasets/Jasontth/climate_fever_plus" target="_blank" rel="noopener noreferrer">Dataset</a></li>
+            <li><b>SIV-ChatGPT</b> — retrieval-augmented vaccination chatbot, published in <a href="https://doi.org/10.2196/76849" target="_blank" rel="noopener noreferrer">JMIR 2025</a>.</li>
             <li><b>CUHK Data Hack 2025</b> — 1st runner-up.</li>
           </ul>
           <p class="panel-foot"><a href="https://www.linkedin.com/in/jasontth" target="_blank" rel="noopener noreferrer">Full profile on LinkedIn ↗</a></p>
@@ -895,26 +898,29 @@
     }
 
     const RING = 7.6;
+    // Rocket (right) and habitat dome (left) sit in the sky above the welcome
+    // card, far enough out that a phone and a desktop both hold them whole.
+    const STATION_POS = {
+      WORK:      { x:  3.2, z: -8.2 },
+      EDUCATION: { x: -RING * 0.71, z: -RING * 0.71 },
+      PROJECTS:  { x: -RING * 0.71, z:  RING * 0.71 },
+      CONTACT:   { x: -2.4, z: -10.6 }
+    };
 
     // level pads under every station, the dish and the solar farm so nothing sits on a slope
     const flatSpots = (() => {
       const spots = [{ x: 0, z: 0, r: 5.2 }];                     // spawn apron
-      const k = RING * 0.71;
-      const stations = [
-        [k, -k], [-k, -k], [-k, k], [k, k]                        // WORK, EDU, PROJECTS, CONTACT
-      ];
-      for (const [sx, sz] of stations) spots.push({ x: sx, z: sz, r: 4.6 });
+      for (const spot of Object.values(STATION_POS)) spots.push({ x: spot.x, z: spot.z, r: 4.6 });
 
-      // dish: 4.6 m radially behind EDUCATION
-      const eduLen = Math.hypot(-k, -k);
-      const ex = (-k / eduLen), ez = (-k / eduLen);
-      spots.push({ x: -k + ex * 4.0, z: -k + ez * 4.0, r: 2.4 });
+      // dish: 4 m radially behind EDUCATION
+      const edu = STATION_POS.EDUCATION;
+      const eduLen = Math.hypot(edu.x, edu.z) || 1;
+      const ex = edu.x / eduLen, ez = edu.z / eduLen;
+      spots.push({ x: edu.x + ex * 4.0, z: edu.z + ez * 4.0, r: 2.4 });
 
-      // solar farm: three panels fanned around the WORK axis at RING + 4.2
-      const farmAngle = Math.atan2(-k, k);
-      for (let i = -1; i <= 1; i++) {
-        const a = farmAngle + i * 0.34;
-        spots.push({ x: Math.cos(a) * (RING + 4.2), z: Math.sin(a) * (RING + 4.2), r: 2.7 });
+      // three panels in the gap between the dome and the rocket, above the card
+      for (const spot of [[0.7, -9.0], [1.7, -8.3], [1.1, -7.5]]) {
+        spots.push({ x: spot[0], z: spot[1], r: 1.8 });
       }
       return spots;
     })();
@@ -943,8 +949,6 @@
       return h * level;
     }
 
-    const enterHint = document.querySelector('#enter-hint');
-    enterHint.textContent = 'Loading the ground';
     const [gltf, albedo, normal, metalNormal, metalRough, fabricNormal, grimeMap] = await Promise.all([
       new GLTFLoader().loadAsync('./assets/models_cute.glb'),
       new THREE.TextureLoader().loadAsync('./assets/tex/regolith_albedo.webp?v=4'),
@@ -1183,7 +1187,6 @@
     const rig = new THREE.Group();
 
     // chibi astronaut, built in Blender as five jointed parts (torso, two arms, two legs)
-    enterHint.textContent = 'Loading the astronaut';
     const astroGltf = await new GLTFLoader().loadAsync('./assets/astronaut.glb?v=2');
     const astronaut = astroGltf.scene;
     astronaut.scale.setScalar(1.35);
@@ -1212,7 +1215,6 @@
       legR: limbs.legR ? limbs.legR.rotation.x : 0
     };
     let stridePhase = 0;
-    let jumpQueued = false;
 
     rig.position.copy(player.position);
     scene.add(rig);
@@ -1227,12 +1229,7 @@
       interactables.push({ modelName, key, x: sx, z: sz, group, label, labelHeight, radius });
     }
     // ---- four stations on an even ring, 90° apart, so no part of the site is crowded
-    const STATION = {
-      WORK:      { x:  RING * 0.71, z: -RING * 0.71 },
-      EDUCATION: { x: -RING * 0.71, z: -RING * 0.71 },
-      PROJECTS:  { x: -RING * 0.71, z:  RING * 0.71 },
-      CONTACT:   { x:  RING * 0.71, z:  RING * 0.71 }
-    };
+    const STATION = STATION_POS;
     // solid props: { x, z, r, top } — you can walk around them, or jump over the low ones
     const colliders = [
       { x: STATION.WORK.x, z: STATION.WORK.z, r: 1.30, top: 3.4 },
@@ -1246,17 +1243,12 @@
     addInteractable('dome', 'CONTACT', STATION.CONTACT.x, STATION.CONTACT.z, 3.4, 2.8);
 
 
-    // supporting kit sits behind its station, not scattered at random
-    // solar farm: three panels fanned around the WORK axis, equal radius and equal angle
-    const farmAngle = Math.atan2(STATION.WORK.z, STATION.WORK.x);
-    const farmRadius = RING + 3.4;
+    // solar farm sits in the gap between the dome and the rocket
     const solarPanels = [];
-    for (let i = -1; i <= 1; i++) {
-      const a = farmAngle + i * 0.34;
-      const px = Math.cos(a) * farmRadius;
-      const pz = Math.sin(a) * farmRadius;
-      solarPanels.push(placeProp('solar_array', px, pz, -a + Math.PI / 2));
-      colliders.push({ x: px, z: pz, r: 1.55, top: 1.0 });
+    for (const [px, pz] of [[0.7, -9.0], [1.7, -8.3], [1.1, -7.5]]) {
+      const a = Math.atan2(pz, px);
+      solarPanels.push(placeProp('solar_array', px, pz, -a + Math.PI / 2, 0.75));
+      colliders.push({ x: px, z: pz, r: 1.15, top: 1.0 });
     }
 
     const eduDir = new THREE.Vector2(STATION.EDUCATION.x, STATION.EDUCATION.z).normalize();
@@ -1291,7 +1283,7 @@
         tex.needsUpdate = true;
       };
       img.onerror = () => console.warn('hong kong flag svg failed to load');
-      img.src = './assets/hk-flag.svg?v=2';
+      img.src = './assets/hk-flag.svg?v=3';
       return tex;
     }
 
@@ -1752,10 +1744,6 @@
         event.preventDefault();
         keys.add(event.code);
       }
-      if (event.code === 'Space') {
-        event.preventDefault();
-        if (!event.repeat) jumpQueued = true;
-      }
       if (event.code === 'KeyE' && !event.repeat) {
         event.preventDefault();
         openCurrentPanel();
@@ -1837,29 +1825,16 @@
         }
       }
 
-      // lunar gravity: 1.62 m/s², so a hop hangs for about two seconds
+      // Stay on the surface. A short smooth keeps crater rims from popping the body
+      // up and down, and there is no jump.
       const rawGroundY = terrainHeight(player.position.x, player.position.z);
-      // ease the standing height so 0.8 m grid steps don't read as bumps
+      const groundFollow = 1 - Math.exp(-8 * dt);
       player.groundY = player.groundY === undefined
         ? rawGroundY
-        : player.groundY + (rawGroundY - player.groundY) * Math.min(1, 14 * dt);
-      const groundY = player.grounded ? rawGroundY : rawGroundY;
-      const wantsJump = !activePanel && (keys.has('Space') || jumpQueued);
-      if (wantsJump && player.grounded) {
-        player.verticalVelocity = 3.85;
-        player.grounded = false;
-        jumpQueued = false;
-      }
-      jumpQueued = false;
-      player.verticalVelocity -= 1.35 * dt;
-      player.position.y += player.verticalVelocity * dt;
-      if (player.position.y <= groundY) {
-        player.position.y = player.grounded ? player.groundY : groundY;
-        player.verticalVelocity = 0;
-        player.grounded = true;
-      } else {
-        player.grounded = false;
-      }
+        : player.groundY + (rawGroundY - player.groundY) * groundFollow;
+      player.position.y = player.groundY;
+      player.verticalVelocity = 0;
+      player.grounded = true;
       const horizontalSpeed = Math.hypot(player.velocity.x, player.velocity.z);
       const moving = inputLength > 0 && horizontalSpeed > 0.08;
       const walking = moving && player.grounded;
@@ -1894,9 +1869,11 @@
     }
 
     function updateCamera() {
-      // portrait screens need to sit further back to hold the four stations
+      // portrait screens need to sit further back to hold the four stations.
+      // the desktop welcome view sits a little further back as well, so the
+      // rocket and the dome both clear the top of the frame. walking stays close.
       const aspect = window.innerWidth / window.innerHeight;
-      const pull = aspect < 0.85 ? 1.58 : 1.0;
+      const pull = aspect < 0.85 ? 1.58 : (entered ? 1.0 : 1.18);
       const dist = 11.4 * pull;
       const height = 12.8 * pull;
       desiredCamera.set(
@@ -1988,26 +1965,17 @@
       const swing = THREE.MathUtils.clamp(planarSpeed / 2.4, 0, 1);
       stridePhase += dt * (1.6 + planarSpeed * 2.1);
 
-      // skipping gait: every stride is a little hop, feet tuck at the top of the arc
-      const hopCurve = Math.abs(Math.sin(stridePhase));
-      const airborne = reduceMotion ? 0 : 1 - Math.pow(1 - hopCurve, 2);
+      // Legs swing, but the body stays on the smoothed ground. No skip hop.
       if (limbs.legL && limbs.legR) {
         const stride = Math.sin(stridePhase);
-        const step = stride * 0.70 * swing;
-        const tuck = airborne * 0.42 * swing;
-        limbs.legL.rotation.x = limbBase.legL + step - tuck;
-        limbs.legR.rotation.x = limbBase.legR - step - tuck * 0.75;
-        if (limbs.armL) limbs.armL.rotation.x = limbBase.armL - step * 0.85 - tuck * 0.4;
-        if (limbs.armR) limbs.armR.rotation.x = limbBase.armR + step * 0.85 - tuck * 0.4;
-        if (!player.grounded) {
-          limbs.legL.rotation.x = limbBase.legL - 0.35;
-          limbs.legR.rotation.x = limbBase.legR - 0.20;
-        }
+        const step = stride * 0.55 * swing;
+        limbs.legL.rotation.x = limbBase.legL + step;
+        limbs.legR.rotation.x = limbBase.legR - step;
+        if (limbs.armL) limbs.armL.rotation.x = limbBase.armL - step * 0.7;
+        if (limbs.armR) limbs.armR.rotation.x = limbBase.armR + step * 0.7;
       }
-      astronaut.position.y = astronautBaseY + (player.grounded
-        ? airborne * 0.20 * swing
-        : 0);
-      astronaut.rotation.x = player.grounded ? -airborne * 0.10 * swing : 0;
+      astronaut.position.y = astronautBaseY;
+      astronaut.rotation.x = 0;
       if (limbs.torso) limbs.torso.rotation.z = Math.sin(stridePhase) * 0.03 * swing;
 
       // the dish scans slowly back and forth
@@ -2123,9 +2091,6 @@
     renderer.render(scene, camera);
     enterButton.disabled = false;
     enterButton.querySelector('.enter-label').textContent = 'Enter the station';
-    enterHint.textContent = isTouch
-      ? 'Thumbstick to walk. Drag to look.'
-      : 'WASD to move. Drag to look.';
     document.body.classList.add('scene-ready');
     frameId = requestAnimationFrame(animate);
     window.setTimeout(() => help.classList.add('faded'), 12000);
