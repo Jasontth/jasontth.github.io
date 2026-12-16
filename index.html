@@ -4,11 +4,11 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
   <meta name="theme-color" content="#070e24">
-  <meta name="description" content="Jason Tsang — IT Trainee at Airport Authority Hong Kong and CUHK Data Science graduate. Explore a cute futuristic SpaceX &amp; Tesla moon diorama.">
+  <meta name="description" content="Jason Tsang — IT Trainee at Airport Authority Hong Kong | AI, IoT &amp; Blockchain enthusiast.">
   <meta name="author" content="Jason Tsang">
   <link rel="canonical" href="https://jasontth.com/">
   <meta property="og:title" content="Jason Tsang">
-  <meta property="og:description" content="IT Trainee at Airport Authority Hong Kong · CUHK Data Science (First Class). Playable 3D SpaceX &amp; Tesla Moon Diorama.">
+  <meta property="og:description" content="Jason Tsang — IT Trainee at Airport Authority Hong Kong | AI, IoT &amp; Blockchain enthusiast.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://jasontth.com/">
   <meta property="og:image" content="https://jasontth.com/og.jpg">
@@ -16,7 +16,7 @@
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Jason Tsang">
-  <meta name="twitter:description" content="IT Trainee at Airport Authority Hong Kong · CUHK Data Science (First Class).">
+  <meta name="twitter:description" content="Jason Tsang — IT Trainee at Airport Authority Hong Kong | AI, IoT &amp; Blockchain enthusiast.">
   <meta name="twitter:image" content="https://jasontth.com/og.jpg">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -252,17 +252,6 @@
       letter-spacing: -0.015em;
     }
 
-    .brand-sep {
-      width: 1px;
-      height: 12px;
-      background: rgba(255, 255, 255, 0.22);
-    }
-
-    .brand-role {
-      color: var(--ink-soft);
-      font-size: 12px;
-    }
-
     .btc-chip {
       font-family: var(--mono);
       font-size: 11px;
@@ -301,11 +290,45 @@
 
     .station-nav {
       pointer-events: auto;
+      margin-left: auto;
       display: inline-flex;
       align-items: center;
       gap: 3px;
       padding: 4px;
       border-radius: 999px;
+    }
+
+    .linkedin-btn {
+      pointer-events: auto;
+      width: 38px;
+      height: 38px;
+      flex-shrink: 0;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      color: #e8f5ff;
+      text-decoration: none;
+      transition: transform 0.16s ease, border-color 0.2s ease, box-shadow 0.2s ease, color 0.2s ease;
+    }
+
+    .linkedin-btn svg {
+      width: 17px;
+      height: 17px;
+      fill: currentColor;
+      display: block;
+    }
+
+    .linkedin-btn:hover {
+      color: #ffffff;
+      border-color: rgba(88, 244, 255, 0.68);
+      box-shadow:
+        0 10px 26px rgba(10, 102, 194, 0.42),
+        inset 0 1.5px 0 rgba(255, 255, 255, 0.55);
+      transform: translateY(-1px) scale(1.04);
+    }
+
+    .linkedin-btn:active {
+      transform: scale(0.95);
     }
 
     .nav-btn {
@@ -532,13 +555,6 @@
       line-height: 1.12;
     }
 
-    .panel-lede {
-      margin: 4px 0 0;
-      font-size: 13px;
-      line-height: 1.38;
-      color: var(--ink-soft);
-    }
-
     .panel-close {
       flex-shrink: 0;
       width: 28px;
@@ -567,6 +583,10 @@
       gap: 7px;
     }
 
+    .panel-list.single-col {
+      grid-template-columns: 1fr;
+    }
+
     .panel-item {
       padding: 8px 11px;
       border-radius: 14px;
@@ -579,13 +599,13 @@
 
     .panel-item strong {
       display: block;
-      font-size: 12px;
+      font-size: 12.5px;
       font-weight: 700;
       color: #ffffff;
-      margin-bottom: 1px;
+      margin-bottom: 2px;
     }
 
-    .panel-item a {
+    .panel-item > a {
       color: var(--cyan);
       text-decoration: none;
       font-weight: 600;
@@ -593,19 +613,41 @@
       word-break: break-all;
     }
 
+    .panel-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      margin-top: 5px;
+    }
+
+    .panel-link-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      padding: 2.5px 8.5px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 600;
+      color: #b7f9ff;
+      background: rgba(88, 244, 255, 0.13);
+      border: 1px solid rgba(88, 244, 255, 0.36);
+      text-decoration: none;
+      transition: background 0.16s ease, border-color 0.16s ease, color 0.16s ease;
+    }
+
+    .panel-link-chip:hover {
+      background: rgba(88, 244, 255, 0.25);
+      border-color: rgba(88, 244, 255, 0.68);
+      color: #ffffff;
+    }
+
     .panel-foot {
       margin-top: 9px;
       display: flex;
       align-items: center;
-      justify-content: space-between;
+      justify-content: flex-start;
       font-size: 11px;
       color: var(--ink-muted);
-    }
-
-    .panel-foot a {
-      color: #ffe399;
-      text-decoration: none;
-      font-weight: 600;
     }
 
     /* Welcome Overlay (fades smoothly in once live-3D assembly finishes!) */
@@ -794,27 +836,38 @@
       transition: opacity 0.24s ease, transform 0.12s ease, background 0.16s ease;
     }
 
-    @media (max-width: 920px) {
-      .brand-sep,
-      .brand-role {
-        display: none;
-      }
-    }
-
     @media (max-width: 680px) {
       #topbar {
-        flex-direction: column;
-        align-items: stretch;
+        display: grid;
+        grid-template-columns: 1fr auto;
+        align-items: center;
         gap: 6px;
       }
 
       .brand-pill {
+        grid-column: 1;
+        grid-row: 1;
         justify-content: space-between;
         padding: 5px 11px;
         font-size: 12.5px;
       }
 
+      .linkedin-btn {
+        grid-column: 2;
+        grid-row: 1;
+        width: 36px;
+        height: 36px;
+      }
+
+      .linkedin-btn svg {
+        width: 16px;
+        height: 16px;
+      }
+
       .station-nav {
+        grid-column: 1 / -1;
+        grid-row: 2;
+        margin-left: 0;
         width: 100%;
         justify-content: space-between;
         padding: 3px;
@@ -853,12 +906,6 @@
         font-size: 16.5px;
       }
 
-      .panel-lede {
-        margin-top: 2px;
-        font-size: 12px;
-        line-height: 1.32;
-      }
-
       .panel-list {
         grid-template-columns: 1fr;
         gap: 5px;
@@ -873,6 +920,16 @@
 
       .panel-item strong {
         font-size: 11.5px;
+      }
+
+      .panel-links {
+        gap: 4px;
+        margin-top: 4px;
+      }
+
+      .panel-link-chip {
+        padding: 2px 7.5px;
+        font-size: 10.5px;
       }
 
       .panel-foot {
@@ -899,8 +956,6 @@
       <div class="brand-pill glass">
         <span class="status-led" aria-hidden="true"></span>
         <span class="brand-name">Jason Tsang</span>
-        <span class="brand-sep" aria-hidden="true"></span>
-        <span class="brand-role">IT Trainee · AAHK</span>
         <span class="btc-chip" id="btc-counter">₿ 0/5</span>
         <span class="brand-actions">
           <button class="replay-btn" id="replay-btn" type="button" title="Replay Starship landing" aria-label="Replay Starship landing">🚀</button>
@@ -913,6 +968,11 @@
         <button class="nav-btn" type="button" data-goto="PROJECTS"><span class="nav-dot"></span>Projects</button>
         <button class="nav-btn" type="button" data-goto="CONTACT"><span class="nav-dot"></span>Contact</button>
       </nav>
+      <a class="linkedin-btn glass" id="linkedin-top" href="https://www.linkedin.com/in/jasontth" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" title="LinkedIn">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M19 3A2 2 0 0 1 21 5V19A2 2 0 0 1 19 21H5A2 2 0 0 1 3 19V5A2 2 0 0 1 5 3H19M18.5 18.5V13.2A3.26 3.26 0 0 0 15.24 9.94C14.39 9.94 13.4 10.46 12.92 11.24V10.13H10.13V18.5H12.92V13.57C12.92 12.8 13.54 12.17 14.31 12.17A1.4 1.4 0 0 1 15.71 13.57V18.5H18.5M6.88 8.56A1.68 1.68 0 0 0 8.56 6.88C8.56 5.95 7.81 5.19 6.88 5.19A1.69 1.69 0 0 0 5.19 6.88C5.19 7.81 5.95 8.56 6.88 8.56M8.27 18.5V10.13H5.5V18.5H8.27Z"/>
+        </svg>
+      </a>
     </header>
 
     <div id="station-markers" aria-hidden="true"></div>
@@ -938,19 +998,15 @@
   <div id="panel-wrap" role="dialog" aria-modal="false" aria-labelledby="panel-title">
     <section id="station-panel" class="glass">
       <div class="panel-head-row">
-        <div>
-          <div class="panel-title-wrap">
-            <h2 class="panel-heading" id="panel-title">Work</h2>
-            <span id="panel-pill">Work · Starship Pad</span>
-          </div>
-          <p class="panel-lede" id="panel-lede"></p>
+        <div class="panel-title-wrap">
+          <h2 class="panel-heading" id="panel-title">Work</h2>
+          <span id="panel-pill">Work · Starship Pad</span>
         </div>
         <button class="panel-close" id="panel-close" type="button" aria-label="Close panel">×</button>
       </div>
       <ul class="panel-list" id="panel-list"></ul>
       <div class="panel-foot">
         <span>Tap sky or walk away to close</span>
-        <a href="https://www.linkedin.com/in/jasontth" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
       </div>
     </section>
   </div>
@@ -1009,10 +1065,11 @@
         pill: 'Work · Starship Pad',
         pillColor: '#58f4ff',
         title: 'Work',
-        lede: 'IT Trainee at Airport Authority Hong Kong (2025 intake).',
+        singleCol: true,
         entries: [
-          { title: 'Airport Authority Hong Kong', text: 'IT Trainee, 2025 intake · Project management & data.' },
-          { title: 'Core Focus', text: 'Technology delivery, analytics, and cross-team coordination.' }
+          { title: 'IT Trainee', text: '@ Airport Authority Hong Kong' },
+          { title: 'Intern', text: '@ Laboratory for AI-Powered Financial Technologies' },
+          { title: 'Intern', text: '@ Climind' }
         ],
         pos: new THREE.Vector3(7.6, 0, -6.2),
         colliderR: 2.35,
@@ -1026,10 +1083,10 @@
         pill: 'Education · Data Observatory',
         pillColor: '#58ffa8',
         title: 'Education',
-        lede: 'BSc Data Science & Policy Studies, First Class Honours.',
+        singleCol: true,
         entries: [
-          { title: 'The Chinese University of Hong Kong', text: 'Data Science graduate · First Class Honours.' },
-          { title: 'Interests', text: 'Project management, applied data, and digital products.' }
+          { title: 'The Chinese University of Hong Kong', text: 'Major in Data Science & Policy Studies, First Class Honours' },
+          { title: 'Technical University of Munich', text: 'Exchange student on NLP & LLM' }
         ],
         pos: new THREE.Vector3(-7.6, 0, -6.2),
         colliderR: 2.3,
@@ -1043,11 +1100,30 @@
         pill: 'Projects · Glass Cyber Lab',
         pillColor: '#ff5276',
         title: 'Projects',
-        lede: 'Applied data science, language models, and interactive builds.',
+        singleCol: true,
         entries: [
-          { title: 'Applied NLP & Data', text: 'Language-model research and structured evidence analysis.' },
-          { title: 'Data Hackathons', text: 'Fast prototyping and analytical storytelling under pressure.' },
-          { title: 'Interactive Web', text: 'Playable 3D worlds and clean data interfaces.' }
+          {
+            title: 'Q1 Journal Author · JMIR',
+            text: 'ChatGPT with RAG (SIV-ChatGPT) for Seasonal Influenza Vaccination Uptake Among Older Adults',
+            links: [
+              { label: 'JMIR Paper ↗', href: 'https://www.jmir.org/2025/1/e76849' }
+            ]
+          },
+          {
+            title: 'Climate Fact-Checking Open Source Contributor',
+            links: [
+              { label: 'GitHub · climateandtech/factchecker ↗', href: 'https://github.com/climateandtech/factchecker' },
+              { label: 'Project Page ↗', href: 'https://climateandtech.com/en/research-projects/climate-fact-checker-collaboration' }
+            ]
+          },
+          {
+            title: 'Fine-Tuning Pre-Trained Transformers for Climate Claim Verification',
+            links: [
+              { label: 'HF Model · climate-fever-plus-RoBERTa ↗', href: 'https://huggingface.co/Jasontth/climate-fever-plus-RoBERTa' },
+              { label: 'HF Dataset ↗', href: 'https://huggingface.co/datasets/Jasontth/climate_fever_plus' },
+              { label: 'Paper (PDF) ↗', href: 'https://www.researchgate.net/publication/381663612_Fine-Tuning_Pre-Trained_Transformers_for_Climate_Claim_Verification?channel=doi&linkId=6679d9801846ca33b84f9238&showFulltext=true' }
+            ]
+          }
         ],
         pos: new THREE.Vector3(-7.6, 0, 5.6),
         colliderR: 2.25,
@@ -1061,7 +1137,6 @@
         pill: 'Contact · Starlink Dome',
         pillColor: '#c29cff',
         title: 'Contact',
-        lede: 'Open to conversations in project management and data.',
         entries: [
           { title: 'Email', href: 'mailto:jasontsangtszhin@gmail.com', text: 'jasontsangtszhin@gmail.com' },
           { title: 'LinkedIn', href: 'https://www.linkedin.com/in/jasontth', text: 'linkedin.com/in/jasontth', external: true },
@@ -1387,7 +1462,6 @@
       const panelWrap = document.getElementById('panel-wrap');
       const panelPill = document.getElementById('panel-pill');
       const panelTitle = document.getElementById('panel-title');
-      const panelLede = document.getElementById('panel-lede');
       const panelList = document.getElementById('panel-list');
       const panelClose = document.getElementById('panel-close');
       const markersContainer = document.getElementById('station-markers');
@@ -1567,7 +1641,7 @@
         panelPill.textContent = st.pill;
         panelPill.style.background = st.pillColor;
         panelTitle.textContent = st.title;
-        panelLede.textContent = st.lede;
+        panelList.classList.toggle('single-col', Boolean(st.singleCol));
         panelList.innerHTML = '';
 
         for (const entry of st.entries) {
@@ -1585,8 +1659,22 @@
               a.rel = 'noopener noreferrer';
             }
             li.appendChild(a);
-          } else {
+          } else if (entry.text) {
             li.appendChild(document.createTextNode(entry.text));
+          }
+          if (entry.links && entry.links.length) {
+            const linksWrap = document.createElement('div');
+            linksWrap.className = 'panel-links';
+            for (const link of entry.links) {
+              const a = document.createElement('a');
+              a.className = 'panel-link-chip';
+              a.href = link.href;
+              a.textContent = link.label;
+              a.target = '_blank';
+              a.rel = 'noopener noreferrer';
+              linksWrap.appendChild(a);
+            }
+            li.appendChild(linksWrap);
           }
           panelList.appendChild(li);
         }
