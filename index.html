@@ -110,46 +110,57 @@
       cursor: grabbing;
     }
 
-    /* Authentic Liquid Glass Surface (Panels & Modals) */
+    /* Authentic Apple iOS 26 Liquid Glass Surface (Panels & Modals) */
     .glass {
       position: relative;
       background: linear-gradient(
-        180deg,
-        rgba(20, 28, 48, 0.52) 0%,
-        rgba(12, 18, 34, 0.44) 100%
+        165deg,
+        rgba(255, 255, 255, 0.11) 0%,
+        rgba(18, 20, 28, 0.36) 45%,
+        rgba(12, 14, 22, 0.42) 100%
       );
-      backdrop-filter: blur(28px) saturate(195%) brightness(1.04);
-      -webkit-backdrop-filter: blur(28px) saturate(195%) brightness(1.04);
-      border: 1px solid rgba(255, 255, 255, 0.24);
+      backdrop-filter: blur(42px) saturate(210%) brightness(1.06);
+      -webkit-backdrop-filter: blur(42px) saturate(210%) brightness(1.06);
+      border: none;
       box-shadow:
-        0 20px 50px rgba(0, 0, 0, 0.36),
-        0 2px 10px rgba(0, 0, 0, 0.18),
-        inset 0 1px 0.5px rgba(255, 255, 255, 0.52),
-        inset 0 -1px 0.5px rgba(255, 255, 255, 0.10),
-        inset 1px 0 0.5px rgba(255, 255, 255, 0.16),
-        inset -1px 0 0.5px rgba(255, 255, 255, 0.12);
+        0 24px 56px rgba(0, 0, 0, 0.36),
+        0 4px 14px rgba(0, 0, 0, 0.18),
+        inset 0 1px 0.5px rgba(255, 255, 255, 0.42),
+        inset 0 -1px 0.5px rgba(255, 255, 255, 0.08);
       overflow: hidden;
     }
 
+    /* Directional curved specular glass rim (bright top-left & bottom-right catch-lights) */
     .glass::before {
       content: "";
       position: absolute;
       inset: 0;
-      background-image: var(--glass-noise);
-      background-size: 120px 120px;
-      opacity: 0.025;
+      border-radius: inherit;
+      padding: 1px;
+      background: linear-gradient(
+        148deg,
+        rgba(255, 255, 255, 0.62) 0%,
+        rgba(255, 255, 255, 0.18) 28%,
+        rgba(255, 255, 255, 0.05) 55%,
+        rgba(255, 255, 255, 0.22) 82%,
+        rgba(255, 255, 255, 0.44) 100%
+      );
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
       pointer-events: none;
-      mix-blend-mode: overlay;
+      z-index: 2;
     }
 
     .glass::after {
       content: "";
       position: absolute;
       inset: 0;
-      background: linear-gradient(
-        180deg,
-        rgba(255, 255, 255, 0.12) 0%,
-        rgba(255, 255, 255, 0.02) 38%,
+      border-radius: inherit;
+      background: radial-gradient(
+        130% 65% at 50% 0%,
+        rgba(255, 255, 255, 0.14) 0%,
+        rgba(255, 255, 255, 0.02) 52%,
         transparent 100%
       );
       pointer-events: none;
@@ -160,26 +171,45 @@
       z-index: 1;
     }
 
-    /* Crystal-Clear Floating Liquid Glass Capsule (iOS 26/27 Navigation & Toolbars) */
+    /* Crystal-Clear Apple Liquid Glass Capsule (iOS 26 Navigation Bar & Toolbars) */
     .liquid-glass {
       position: relative;
       background: linear-gradient(
         180deg,
-        rgba(255, 255, 255, 0.14) 0%,
-        rgba(255, 255, 255, 0.05) 52%,
-        rgba(255, 255, 255, 0.09) 100%
+        rgba(255, 255, 255, 0.13) 0%,
+        rgba(255, 255, 255, 0.04) 48%,
+        rgba(255, 255, 255, 0.08) 100%
       );
-      backdrop-filter: blur(26px) saturate(210%) brightness(1.08);
-      -webkit-backdrop-filter: blur(26px) saturate(210%) brightness(1.08);
-      border: 1px solid rgba(255, 255, 255, 0.26);
+      backdrop-filter: blur(36px) saturate(220%) brightness(1.12);
+      -webkit-backdrop-filter: blur(36px) saturate(220%) brightness(1.12);
+      border: none;
       box-shadow:
-        0 10px 30px rgba(0, 0, 0, 0.24),
-        0 2px 6px rgba(0, 0, 0, 0.14),
-        inset 0 1px 0.5px rgba(255, 255, 255, 0.62),
-        inset 0 -1px 0.5px rgba(255, 255, 255, 0.14),
-        inset 1px 0 0.5px rgba(255, 255, 255, 0.22),
-        inset -1px 0 0.5px rgba(255, 255, 255, 0.16);
+        0 12px 32px rgba(0, 0, 0, 0.26),
+        0 2px 8px rgba(0, 0, 0, 0.14),
+        inset 0 1px 0.5px rgba(255, 255, 255, 0.56),
+        inset 0 -1px 0.5px rgba(255, 255, 255, 0.12);
       overflow: hidden;
+    }
+
+    .liquid-glass::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      padding: 1px;
+      background: linear-gradient(
+        155deg,
+        rgba(255, 255, 255, 0.72) 0%,
+        rgba(255, 255, 255, 0.18) 26%,
+        rgba(255, 255, 255, 0.06) 54%,
+        rgba(255, 255, 255, 0.24) 84%,
+        rgba(255, 255, 255, 0.54) 100%
+      );
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      pointer-events: none;
+      z-index: 2;
     }
 
     .liquid-glass::after {
@@ -188,9 +218,9 @@
       inset: 0;
       border-radius: inherit;
       background: radial-gradient(
-        120% 70% at 50% 0%,
-        rgba(255, 255, 255, 0.20) 0%,
-        rgba(255, 255, 255, 0.03) 55%,
+        125% 65% at 50% 0%,
+        rgba(255, 255, 255, 0.22) 0%,
+        rgba(255, 255, 255, 0.03) 50%,
         transparent 100%
       );
       pointer-events: none;
@@ -231,15 +261,15 @@
       gap: 8px;
       font-family: var(--mono);
       font-size: 11px;
-      font-weight: 700;
+      font-weight: 650;
       letter-spacing: 0.08em;
       text-transform: uppercase;
-      color: var(--cyan);
+      color: rgba(255, 255, 255, 0.9);
     }
 
     .load-track {
       width: 210px;
-      height: 5px;
+      height: 4px;
       border-radius: 999px;
       background: rgba(255, 255, 255, 0.14);
       overflow: hidden;
@@ -249,8 +279,8 @@
       width: 14%;
       height: 100%;
       border-radius: 999px;
-      background: linear-gradient(90deg, var(--cyan), var(--mint));
-      box-shadow: 0 0 12px rgba(88, 244, 255, 0.8);
+      background: rgba(255, 255, 255, 0.92);
+      box-shadow: 0 0 10px rgba(255, 255, 255, 0.55);
       transition: width 0.22s ease;
     }
 
@@ -290,20 +320,20 @@
       font-weight: 650;
       letter-spacing: -0.02em;
       color: rgba(255, 255, 255, 0.96);
-      text-shadow: 0 1px 6px rgba(0, 0, 0, 0.28);
+      text-shadow: 0 1px 6px rgba(0, 0, 0, 0.25);
     }
 
     .btc-chip {
       font-family: var(--mono);
       font-size: 11px;
-      font-weight: 650;
+      font-weight: 600;
       font-variant-numeric: tabular-nums;
       padding: 3px 8.5px;
       border-radius: 999px;
-      background: rgba(255, 206, 86, 0.14);
-      border: 1px solid rgba(255, 214, 112, 0.34);
-      box-shadow: inset 0 1px 0 rgba(255, 240, 190, 0.28);
-      color: #ffe8a6;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.30);
+      color: rgba(255, 255, 255, 0.92);
     }
 
     .brand-div {
@@ -462,20 +492,19 @@
       left: 0;
       display: inline-flex;
       align-items: center;
-      gap: 6px;
-      padding: 4px 11px;
+      padding: 4px 12px;
       border-radius: 999px;
-      font-family: var(--mono);
-      font-size: 10.5px;
-      font-weight: 700;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      color: var(--ink);
-      background: rgba(14, 24, 52, 0.62);
-      backdrop-filter: blur(14px) saturate(160%);
-      -webkit-backdrop-filter: blur(14px) saturate(160%);
-      border: 1px solid rgba(200, 234, 255, 0.28);
-      box-shadow: 0 8px 22px rgba(4, 9, 28, 0.38), inset 0 1px 0 rgba(255, 255, 255, 0.2);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      color: rgba(255, 255, 255, 0.92);
+      background: rgba(255, 255, 255, 0.11);
+      backdrop-filter: blur(22px) saturate(200%);
+      -webkit-backdrop-filter: blur(22px) saturate(200%);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      box-shadow:
+        0 8px 20px rgba(0, 0, 0, 0.24),
+        inset 0 1px 0.5px rgba(255, 255, 255, 0.55);
       pointer-events: auto;
       transform: translate3d(-50%, -100%, 0);
       transition: opacity 0.22s ease, border-color 0.2s ease, background 0.2s ease;
@@ -483,19 +512,13 @@
     }
 
     .station-tag:hover {
-      background: rgba(22, 36, 74, 0.84);
-      border-color: rgba(88, 244, 255, 0.65);
-    }
-
-    .station-tag .dot {
-      width: 6px;
-      height: 6px;
-      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.20);
+      border-color: rgba(255, 255, 255, 0.52);
     }
 
     .station-tag.active {
-      border-color: rgba(255, 255, 255, 0.78);
-      background: rgba(24, 40, 82, 0.88);
+      border-color: rgba(255, 255, 255, 0.68);
+      background: rgba(255, 255, 255, 0.24);
     }
 
     /* Controls Pill & Toast */
@@ -543,12 +566,11 @@
       left: 50%;
       transform: translate(-50%, -10px) scale(0.95);
       z-index: 7;
-      padding: 7px 15px;
+      padding: 7px 16px;
       border-radius: 999px;
-      font-family: var(--mono);
-      font-size: 11.5px;
-      font-weight: 700;
-      color: #ffe8a3;
+      font-size: 12px;
+      font-weight: 600;
+      color: rgba(255, 255, 255, 0.94);
       max-width: calc(100vw - 28px);
       text-align: center;
       opacity: 0;
@@ -561,67 +583,46 @@
       transform: translate(-50%, 0) scale(1);
     }
 
-    /* Frosted Glass Station Card (compact, zero-scroll, WebKit-safe) */
+    /* Floating Apple Liquid Glass Station Sheet (Right-floating on desktop, centered on mobile) */
     #panel-wrap {
       position: fixed;
-      left: 50%;
-      bottom: max(16px, env(safe-area-inset-bottom));
-      width: min(540px, calc(100vw - 24px));
+      right: max(22px, env(safe-area-inset-right));
+      top: 50%;
+      width: min(420px, calc(100vw - 32px));
       z-index: 8;
       pointer-events: none;
       opacity: 0;
-      transform: translate(-50%, 22px) scale(0.97);
+      transform: translate3d(16px, -50%, 0) scale(0.97);
       transition: opacity 0.28s cubic-bezier(0.22, 1, 0.36, 1), transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     #panel-wrap.open {
       opacity: 1;
-      transform: translate(-50%, 0) scale(1);
+      transform: translate3d(0, -50%, 0) scale(1);
       pointer-events: auto;
     }
 
     #station-panel {
-      border-radius: 24px;
-      padding: 16px 18px 14px;
+      border-radius: 26px;
+      padding: 18px 20px 15px;
       overflow: hidden;
     }
 
     .panel-head-row {
       display: flex;
-      align-items: flex-start;
+      align-items: center;
       justify-content: space-between;
       gap: 10px;
-      margin-bottom: 10px;
-    }
-
-    .panel-title-wrap {
-      display: flex;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-
-    #panel-pill {
-      display: inline-flex;
-      align-items: center;
-      padding: 3px 10px;
-      border-radius: 999px;
-      font-family: var(--mono);
-      font-size: 10px;
-      font-weight: 800;
-      letter-spacing: 0.05em;
-      text-transform: uppercase;
-      color: #061022;
-      background: var(--cyan);
-      border: 1px solid rgba(255, 255, 255, 0.72);
+      margin-bottom: 12px;
     }
 
     .panel-heading {
       margin: 0;
-      font-size: 19px;
-      font-weight: 750;
-      letter-spacing: -0.02em;
-      line-height: 1.12;
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      line-height: 1.1;
+      color: #ffffff;
     }
 
     .panel-close {
@@ -631,16 +632,18 @@
       display: grid;
       place-items: center;
       border-radius: 50%;
-      border: 1px solid rgba(255, 255, 255, 0.28);
-      background: rgba(255, 255, 255, 0.12);
-      color: var(--ink);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      background: rgba(255, 255, 255, 0.10);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.32);
+      color: rgba(255, 255, 255, 0.9);
       font-size: 16px;
       line-height: 1;
-      transition: background 0.18s ease;
+      transition: background 0.18s ease, border-color 0.18s ease;
     }
 
     .panel-close:hover {
-      background: rgba(255, 255, 255, 0.24);
+      background: rgba(255, 255, 255, 0.22);
+      border-color: rgba(255, 255, 255, 0.42);
     }
 
     .panel-list {
@@ -648,75 +651,80 @@
       padding: 0;
       list-style: none;
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-      gap: 7px;
-    }
-
-    .panel-list.single-col {
       grid-template-columns: 1fr;
+      gap: 8px;
     }
 
     .panel-item {
-      padding: 8px 11px;
-      border-radius: 14px;
-      background: rgba(255, 255, 255, 0.08);
-      border: 1px solid rgba(255, 255, 255, 0.16);
+      padding: 10px 13px;
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18);
       font-size: 12.5px;
-      line-height: 1.34;
-      color: var(--ink-soft);
+      line-height: 1.38;
+      color: rgba(255, 255, 255, 0.78);
     }
 
     .panel-item strong {
       display: block;
-      font-size: 12.5px;
-      font-weight: 700;
+      font-size: 13px;
+      font-weight: 650;
+      letter-spacing: -0.01em;
       color: #ffffff;
       margin-bottom: 2px;
     }
 
     .panel-item > a {
-      color: var(--cyan);
+      color: rgba(255, 255, 255, 0.92);
       text-decoration: none;
-      font-weight: 600;
-      border-bottom: 1px solid rgba(88, 244, 255, 0.4);
+      font-weight: 550;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.36);
       word-break: break-all;
+      transition: border-color 0.16s ease, color 0.16s ease;
+    }
+
+    .panel-item > a:hover {
+      color: #ffffff;
+      border-bottom-color: #ffffff;
     }
 
     .panel-links {
       display: flex;
       flex-wrap: wrap;
-      gap: 5px;
-      margin-top: 5px;
+      gap: 6px;
+      margin-top: 7px;
     }
 
     .panel-link-chip {
       display: inline-flex;
       align-items: center;
       gap: 3px;
-      padding: 2.5px 8.5px;
+      padding: 3px 10px;
       border-radius: 999px;
       font-size: 11px;
       font-weight: 600;
-      color: #b7f9ff;
-      background: rgba(88, 244, 255, 0.13);
-      border: 1px solid rgba(88, 244, 255, 0.36);
+      color: rgba(255, 255, 255, 0.94);
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.34);
       text-decoration: none;
       transition: background 0.16s ease, border-color 0.16s ease, color 0.16s ease;
     }
 
     .panel-link-chip:hover {
-      background: rgba(88, 244, 255, 0.25);
-      border-color: rgba(88, 244, 255, 0.68);
+      background: rgba(255, 255, 255, 0.24);
+      border-color: rgba(255, 255, 255, 0.48);
       color: #ffffff;
     }
 
     .panel-foot {
-      margin-top: 9px;
+      margin-top: 11px;
       display: flex;
       align-items: center;
       justify-content: flex-start;
       font-size: 11px;
-      color: var(--ink-muted);
+      color: rgba(255, 255, 255, 0.50);
     }
 
     /* Welcome Overlay (fades smoothly in once live-3D assembly finishes!) */
@@ -727,7 +735,7 @@
       display: grid;
       place-items: center;
       padding: 20px;
-      background: radial-gradient(circle at 50% 45%, rgba(8, 16, 36, 0.08), rgba(4, 10, 26, 0.42));
+      background: radial-gradient(circle at 50% 45%, rgba(8, 12, 24, 0.08), rgba(4, 6, 14, 0.38));
       opacity: 0;
       visibility: hidden;
       pointer-events: none;
@@ -756,7 +764,7 @@
     .welcome-card h1 {
       margin: 0 0 8px;
       font-size: clamp(26px, 4.2vw, 31px);
-      font-weight: 760;
+      font-weight: 700;
       letter-spacing: -0.025em;
       line-height: 1.08;
     }
@@ -765,7 +773,7 @@
       margin: 0 0 22px;
       font-size: 14.5px;
       line-height: 1.45;
-      color: var(--ink-soft);
+      color: rgba(255, 255, 255, 0.80);
     }
 
     .welcome-actions {
@@ -774,20 +782,21 @@
     }
 
     #enter-btn {
-      padding: 11px 30px;
+      padding: 10px 32px;
       border-radius: 999px;
-      border: 1.5px solid rgba(255, 255, 255, 0.68);
-      background: linear-gradient(135deg, #74f6ff 0%, #64ffb0 100%);
-      color: #051022;
+      border: 1px solid rgba(255, 255, 255, 0.65);
+      background: rgba(255, 255, 255, 0.90);
+      color: #0b0d14;
       font-size: 14px;
-      font-weight: 800;
-      box-shadow: 0 12px 28px rgba(88, 244, 255, 0.34);
-      transition: transform 0.16s ease, filter 0.16s ease;
+      font-weight: 650;
+      letter-spacing: -0.01em;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.28), inset 0 1px 0 #ffffff;
+      transition: transform 0.16s ease, background 0.16s ease;
     }
 
     #enter-btn:hover {
       transform: translateY(-1px);
-      filter: brightness(1.06);
+      background: #ffffff;
     }
 
     /* Mobile Virtual Joystick */
@@ -968,51 +977,58 @@
       }
 
       #panel-wrap {
-        width: calc(100vw - 20px);
-        bottom: max(12px, env(safe-area-inset-bottom));
+        left: 50%;
+        right: auto;
+        top: calc(50% + 36px);
+        width: calc(100vw - 26px);
+        transform: translate3d(-50%, -46%, 0) scale(0.96);
+      }
+
+      #panel-wrap.open {
+        transform: translate3d(-50%, -50%, 0) scale(1);
       }
 
       #station-panel {
-        padding: 13px 14px 11px;
-        border-radius: 20px;
+        padding: 15px 16px 13px;
+        border-radius: 24px;
       }
 
       .panel-head-row {
-        margin-bottom: 7px;
+        margin-bottom: 9px;
       }
 
       .panel-heading {
-        font-size: 16.5px;
+        font-size: 18px;
       }
 
       .panel-list {
         grid-template-columns: 1fr;
-        gap: 5px;
+        gap: 6px;
       }
 
       .panel-item {
-        padding: 6px 10px;
-        border-radius: 12px;
+        padding: 8px 11px;
+        border-radius: 14px;
         font-size: 11.5px;
-        line-height: 1.28;
+        line-height: 1.32;
       }
 
       .panel-item strong {
-        font-size: 11.5px;
+        font-size: 12px;
       }
 
       .panel-links {
-        gap: 4px;
-        margin-top: 4px;
+        gap: 5px;
+        margin-top: 5px;
       }
 
       .panel-link-chip {
-        padding: 2px 7.5px;
+        padding: 2.5px 8.5px;
         font-size: 10.5px;
       }
 
       .panel-foot {
-        margin-top: 7px;
+        margin-top: 8px;
         font-size: 10.5px;
       }
     }
@@ -1091,14 +1107,11 @@
   <button id="jump-btn" type="button" aria-label="Low-gravity moon jump">↑ JUMP</button>
   <div id="touch-hint" class="glass">Drag to orbit · Tap Optimus</div>
 
-  <!-- Frosted Glass Station Info Panel -->
+  <!-- Floating Apple Liquid Glass Station Sheet -->
   <div id="panel-wrap" role="dialog" aria-modal="false" aria-labelledby="panel-title">
     <section id="station-panel" class="glass">
       <div class="panel-head-row">
-        <div class="panel-title-wrap">
-          <h2 class="panel-heading" id="panel-title">Work</h2>
-          <span id="panel-pill">Work · Starship Pad</span>
-        </div>
+        <h2 class="panel-heading" id="panel-title">Work</h2>
         <button class="panel-close" id="panel-close" type="button" aria-label="Close panel">×</button>
       </div>
       <ul class="panel-list" id="panel-list"></ul>
@@ -1557,7 +1570,6 @@
       const btcCounterEl = document.getElementById('btc-counter');
       const btcToastEl = document.getElementById('btc-toast');
       const panelWrap = document.getElementById('panel-wrap');
-      const panelPill = document.getElementById('panel-pill');
       const panelTitle = document.getElementById('panel-title');
       const panelList = document.getElementById('panel-list');
       const panelClose = document.getElementById('panel-close');
@@ -1663,7 +1675,7 @@
         const tag = document.createElement('button');
         tag.type = 'button';
         tag.className = 'station-tag';
-        tag.innerHTML = `<span class="dot" style="background:${st.pillColor};box-shadow:0 0 8px ${st.pillColor}"></span>${st.label}`;
+        tag.textContent = st.label;
         tag.addEventListener('click', () => {
           unlockAudio();
           dismissWelcome();
@@ -1739,10 +1751,7 @@
         activeStation = st;
         visitedStations.add(st.id);
 
-        panelPill.textContent = st.pill;
-        panelPill.style.background = st.pillColor;
         panelTitle.textContent = st.title;
-        panelList.classList.toggle('single-col', Boolean(st.singleCol));
         panelList.innerHTML = '';
 
         for (const entry of st.entries) {
