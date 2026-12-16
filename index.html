@@ -110,40 +110,38 @@
       cursor: grabbing;
     }
 
-    /* Authentic Apple iOS 26 Liquid Glass Surface (Panels & Modals) */
+    /* Authentic Apple macOS / iOS 26 Dark Liquid Glass (Panels & Modals — neutral charcoal-clear, ZERO blue tint) */
     .glass {
       position: relative;
       background: linear-gradient(
-        165deg,
-        rgba(255, 255, 255, 0.11) 0%,
-        rgba(18, 20, 28, 0.36) 45%,
-        rgba(12, 14, 22, 0.42) 100%
+        180deg,
+        rgba(32, 32, 36, 0.58) 0%,
+        rgba(20, 20, 24, 0.64) 100%
       );
-      backdrop-filter: blur(42px) saturate(210%) brightness(1.06);
-      -webkit-backdrop-filter: blur(42px) saturate(210%) brightness(1.06);
+      backdrop-filter: blur(28px) saturate(115%);
+      -webkit-backdrop-filter: blur(28px) saturate(115%);
       border: none;
       box-shadow:
-        0 24px 56px rgba(0, 0, 0, 0.36),
-        0 4px 14px rgba(0, 0, 0, 0.18),
-        inset 0 1px 0.5px rgba(255, 255, 255, 0.42),
-        inset 0 -1px 0.5px rgba(255, 255, 255, 0.08);
+        0 24px 56px rgba(0, 0, 0, 0.42),
+        0 4px 12px rgba(0, 0, 0, 0.22),
+        inset 0 0.5px 0 rgba(255, 255, 255, 0.34),
+        inset 0 -0.5px 0 rgba(255, 255, 255, 0.08),
+        inset 0 0 0 0.5px rgba(255, 255, 255, 0.14);
       overflow: hidden;
     }
 
-    /* Directional curved specular glass rim (bright top-left & bottom-right catch-lights) */
     .glass::before {
       content: "";
       position: absolute;
       inset: 0;
       border-radius: inherit;
-      padding: 1px;
+      padding: 0.75px;
       background: linear-gradient(
-        148deg,
-        rgba(255, 255, 255, 0.62) 0%,
-        rgba(255, 255, 255, 0.18) 28%,
-        rgba(255, 255, 255, 0.05) 55%,
-        rgba(255, 255, 255, 0.22) 82%,
-        rgba(255, 255, 255, 0.44) 100%
+        152deg,
+        rgba(255, 255, 255, 0.38) 0%,
+        rgba(255, 255, 255, 0.10) 32%,
+        rgba(255, 255, 255, 0.03) 58%,
+        rgba(255, 255, 255, 0.16) 100%
       );
       -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
       -webkit-mask-composite: xor;
@@ -158,10 +156,9 @@
       inset: 0;
       border-radius: inherit;
       background: radial-gradient(
-        130% 65% at 50% 0%,
-        rgba(255, 255, 255, 0.14) 0%,
-        rgba(255, 255, 255, 0.02) 52%,
-        transparent 100%
+        120% 60% at 25% 0%,
+        rgba(255, 255, 255, 0.09) 0%,
+        transparent 55%
       );
       pointer-events: none;
     }
@@ -171,24 +168,28 @@
       z-index: 1;
     }
 
-    /* Crystal-Clear Apple Liquid Glass Capsule (iOS 26 Navigation Bar & Toolbars) */
+    /* Real Apple iOS 26 / macOS Liquid Glass Bar (Neutral Clear Lens + Delicate Specular Rim + Optional SVG Refraction) */
     .liquid-glass {
       position: relative;
       background: linear-gradient(
         180deg,
-        rgba(255, 255, 255, 0.13) 0%,
-        rgba(255, 255, 255, 0.04) 48%,
-        rgba(255, 255, 255, 0.08) 100%
+        rgba(38, 38, 42, 0.44) 0%,
+        rgba(22, 22, 26, 0.50) 100%
       );
-      backdrop-filter: blur(36px) saturate(220%) brightness(1.12);
-      -webkit-backdrop-filter: blur(36px) saturate(220%) brightness(1.12);
+      -webkit-backdrop-filter: blur(14px) saturate(110%);
+      backdrop-filter: blur(14px) saturate(110%);
       border: none;
       box-shadow:
-        0 12px 32px rgba(0, 0, 0, 0.26),
-        0 2px 8px rgba(0, 0, 0, 0.14),
-        inset 0 1px 0.5px rgba(255, 255, 255, 0.56),
-        inset 0 -1px 0.5px rgba(255, 255, 255, 0.12);
+        0 10px 28px rgba(0, 0, 0, 0.34),
+        0 2px 6px rgba(0, 0, 0, 0.18),
+        inset 0 0.5px 0 rgba(255, 255, 255, 0.46),
+        inset 0 -0.5px 0 rgba(255, 255, 255, 0.10),
+        inset 0 0 0 0.5px rgba(255, 255, 255, 0.14);
       overflow: hidden;
+    }
+
+    .liquid-glass.is-refracting {
+      backdrop-filter: var(--lg-filter) blur(3px) saturate(110%);
     }
 
     .liquid-glass::before {
@@ -196,14 +197,13 @@
       position: absolute;
       inset: 0;
       border-radius: inherit;
-      padding: 1px;
+      padding: 0.75px;
       background: linear-gradient(
-        155deg,
-        rgba(255, 255, 255, 0.72) 0%,
-        rgba(255, 255, 255, 0.18) 26%,
-        rgba(255, 255, 255, 0.06) 54%,
-        rgba(255, 255, 255, 0.24) 84%,
-        rgba(255, 255, 255, 0.54) 100%
+        158deg,
+        rgba(255, 255, 255, 0.48) 0%,
+        rgba(255, 255, 255, 0.12) 28%,
+        rgba(255, 255, 255, 0.04) 55%,
+        rgba(255, 255, 255, 0.22) 100%
       );
       -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
       -webkit-mask-composite: xor;
@@ -218,9 +218,9 @@
       inset: 0;
       border-radius: inherit;
       background: radial-gradient(
-        125% 65% at 50% 0%,
-        rgba(255, 255, 255, 0.22) 0%,
-        rgba(255, 255, 255, 0.03) 50%,
+        115% 65% at 22% 0%,
+        rgba(255, 255, 255, 0.14) 0%,
+        rgba(255, 255, 255, 0.02) 48%,
         transparent 100%
       );
       pointer-events: none;
@@ -308,39 +308,36 @@
       pointer-events: auto;
       display: inline-flex;
       align-items: center;
-      gap: 9px;
-      height: 40px;
-      padding: 0 7px 0 15px;
+      gap: 8px;
+      height: 38px;
+      padding: 0 6px 0 14px;
       border-radius: 999px;
       font-size: 13.5px;
       white-space: nowrap;
     }
 
     .brand-name {
-      font-weight: 650;
+      font-weight: 600;
       letter-spacing: -0.02em;
-      color: rgba(255, 255, 255, 0.96);
-      text-shadow: 0 1px 6px rgba(0, 0, 0, 0.25);
+      color: rgba(255, 255, 255, 0.95);
     }
 
     .btc-chip {
       font-family: var(--mono);
       font-size: 11px;
-      font-weight: 600;
+      font-weight: 550;
       font-variant-numeric: tabular-nums;
-      padding: 3px 8.5px;
+      padding: 2.5px 8px;
       border-radius: 999px;
-      background: rgba(255, 255, 255, 0.12);
-      border: 1px solid rgba(255, 255, 255, 0.22);
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.30);
-      color: rgba(255, 255, 255, 0.92);
+      background: rgba(255, 255, 255, 0.09);
+      color: rgba(255, 255, 255, 0.78);
     }
 
     .brand-div {
-      width: 1px;
-      height: 16px;
-      background: rgba(255, 255, 255, 0.20);
-      margin: 0 1px;
+      width: 0.75px;
+      height: 15px;
+      background: rgba(255, 255, 255, 0.16);
+      margin-left: auto;
     }
 
     .brand-actions {
@@ -355,11 +352,11 @@
       display: grid;
       place-items: center;
       border-radius: 50%;
-      border: 1px solid transparent;
+      border: none;
       background: transparent;
-      color: rgba(255, 255, 255, 0.86);
+      color: rgba(255, 255, 255, 0.82);
       padding: 0;
-      transition: background 0.18s ease, border-color 0.18s ease, color 0.18s ease, transform 0.14s ease, box-shadow 0.18s ease;
+      transition: background 0.18s ease, color 0.18s ease, transform 0.14s ease;
     }
 
     .icon-btn svg {
@@ -369,9 +366,7 @@
     }
 
     .icon-btn:hover {
-      background: rgba(255, 255, 255, 0.16);
-      border-color: rgba(255, 255, 255, 0.28);
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45);
+      background: rgba(255, 255, 255, 0.14);
       color: #ffffff;
     }
 
@@ -380,7 +375,7 @@
     }
 
     .icon-btn.muted {
-      color: rgba(255, 255, 255, 0.46);
+      color: rgba(255, 255, 255, 0.40);
     }
 
     .station-nav {
@@ -389,43 +384,34 @@
       display: inline-flex;
       align-items: center;
       gap: 2px;
-      height: 40px;
+      height: 38px;
       padding: 4px;
       border-radius: 999px;
     }
 
     .linkedin-btn {
       pointer-events: auto;
-      width: 40px;
-      height: 40px;
+      width: 38px;
+      height: 38px;
       flex-shrink: 0;
       display: grid;
       place-items: center;
       border-radius: 50%;
-      color: rgba(255, 255, 255, 0.92);
+      color: rgba(255, 255, 255, 0.88);
       text-decoration: none;
-      transition: transform 0.16s ease, border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease, color 0.2s ease;
+      transition: transform 0.16s ease, background 0.2s ease, color 0.2s ease;
     }
 
     .linkedin-btn svg {
-      width: 17px;
-      height: 17px;
+      width: 16px;
+      height: 16px;
       fill: currentColor;
       display: block;
     }
 
     .linkedin-btn:hover {
       color: #ffffff;
-      background: linear-gradient(
-        180deg,
-        rgba(255, 255, 255, 0.24) 0%,
-        rgba(255, 255, 255, 0.10) 100%
-      );
-      border-color: rgba(255, 255, 255, 0.48);
-      box-shadow:
-        0 10px 26px rgba(0, 0, 0, 0.28),
-        inset 0 1px 0.5px rgba(255, 255, 255, 0.78);
-      transform: translateY(-0.5px);
+      background: rgba(255, 255, 255, 0.16);
     }
 
     .linkedin-btn:active {
@@ -438,45 +424,38 @@
       align-items: center;
       justify-content: center;
       height: 30px;
-      padding: 0 15px;
-      border: 1px solid transparent;
+      padding: 0 14px;
+      border: none;
       border-radius: 999px;
       background: transparent;
       font-size: 13px;
-      font-weight: 550;
+      font-weight: 500;
       letter-spacing: -0.01em;
-      color: rgba(255, 255, 255, 0.78);
-      text-shadow: 0 1px 6px rgba(0, 0, 0, 0.25);
-      transition: background 0.22s ease, border-color 0.22s ease, color 0.2s ease, box-shadow 0.22s ease, transform 0.14s ease;
+      color: rgba(255, 255, 255, 0.72);
+      transition: background 0.22s ease, color 0.2s ease, box-shadow 0.22s ease, transform 0.14s ease;
     }
 
     .nav-btn:hover {
-      background: rgba(255, 255, 255, 0.11);
-      color: #ffffff;
+      background: rgba(255, 255, 255, 0.08);
+      color: rgba(255, 255, 255, 0.95);
     }
 
     .nav-btn:active {
       transform: scale(0.96);
     }
 
-    /* Raised Liquid Glass Active Lens Pill */
+    /* Silky Apple iOS 26 Borderless Active Glass Pill */
     .nav-btn.active {
-      background: linear-gradient(
-        180deg,
-        rgba(255, 255, 255, 0.28) 0%,
-        rgba(255, 255, 255, 0.13) 100%
-      );
-      border-color: rgba(255, 255, 255, 0.42);
+      background: rgba(255, 255, 255, 0.18);
       box-shadow:
-        0 3px 12px rgba(0, 0, 0, 0.18),
-        inset 0 1px 0.5px rgba(255, 255, 255, 0.74),
-        inset 0 -0.5px 0 rgba(255, 255, 255, 0.18);
+        0 1px 6px rgba(0, 0, 0, 0.22),
+        inset 0 0.5px 0 rgba(255, 255, 255, 0.36);
       color: #ffffff;
-      font-weight: 650;
+      font-weight: 600;
     }
 
     .nav-btn.visited:not(.active) {
-      color: rgba(255, 255, 255, 0.92);
+      color: rgba(255, 255, 255, 0.86);
     }
 
     /* Projected Floating 3D Station Badges (auto-hidden on overlap or open panel!) */
@@ -935,7 +914,7 @@
         grid-column: 1;
         grid-row: 1;
         height: 36px;
-        justify-content: space-between;
+        justify-content: flex-start;
         padding: 0 6px 0 13px;
         font-size: 13px;
       }
@@ -965,7 +944,7 @@
 
       .nav-btn {
         flex: 1;
-        height: 28px;
+        height: 30px;
         padding: 0 4px;
         font-size: 12px;
       }
@@ -1035,6 +1014,23 @@
   </style>
 </head>
 <body class="loading-active welcome-active">
+  <!-- Chromium SVG Liquid Glass Optical Bevel Refraction Filters -->
+  <svg id="lg-defs" width="0" height="0" aria-hidden="true" style="position:absolute;pointer-events:none">
+    <defs>
+      <filter id="lg-refract-0" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+        <feImage id="lg-map-0" x="0" y="0" preserveAspectRatio="none" result="map" />
+        <feDisplacementMap in="SourceGraphic" in2="map" scale="16" xChannelSelector="R" yChannelSelector="G" />
+      </filter>
+      <filter id="lg-refract-1" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+        <feImage id="lg-map-1" x="0" y="0" preserveAspectRatio="none" result="map" />
+        <feDisplacementMap in="SourceGraphic" in2="map" scale="16" xChannelSelector="R" yChannelSelector="G" />
+      </filter>
+      <filter id="lg-refract-2" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+        <feImage id="lg-map-2" x="0" y="0" preserveAspectRatio="none" result="map" />
+        <feDisplacementMap in="SourceGraphic" in2="map" scale="14" xChannelSelector="R" yChannelSelector="G" />
+      </filter>
+    </defs>
+  </svg>
   <canvas id="scene" tabindex="0" aria-label="Jason Tsang cute futuristic SpaceX and Tesla moon diorama"></canvas>
 
   <!-- Live-3D Aligned Frosted-Glass Loading Telemetry Pill -->
@@ -1260,7 +1256,71 @@
       }
     ];
 
+    function makeLiquidDisplacementMap(w, h, r, bezel) {
+      const c = document.createElement('canvas');
+      c.width = w;
+      c.height = h;
+      const ctx = c.getContext('2d');
+      const img = ctx.createImageData(w, h);
+      const rad = Math.min(r, w / 2, h / 2);
+      const sdf = (x, y) => {
+        const qx = Math.abs(x - w / 2) - (w / 2 - rad);
+        const qy = Math.abs(y - h / 2) - (h / 2 - rad);
+        return Math.hypot(Math.max(qx, 0), Math.max(qy, 0)) + Math.min(Math.max(qx, qy), 0) - rad;
+      };
+      for (let y = 0; y < h; y++) {
+        for (let x = 0; x < w; x++) {
+          const inset = -sdf(x, y);
+          let dx = 0, dy = 0;
+          if (inset > 0 && inset < bezel) {
+            const nx = sdf(x + 1, y) - sdf(x - 1, y);
+            const ny = sdf(x, y + 1) - sdf(x, y - 1);
+            const len = Math.hypot(nx, ny) || 1;
+            const t = 1 - inset / bezel;
+            const strength = t * t;
+            dx = (-nx / len) * strength;
+            dy = (-ny / len) * strength;
+          }
+          const idx = (y * w + x) * 4;
+          img.data[idx] = 128 + dx * 127;
+          img.data[idx + 1] = 128 + dy * 127;
+          img.data[idx + 2] = 128;
+          img.data[idx + 3] = 255;
+        }
+      }
+      ctx.putImageData(img, 0, 0);
+      return c.toDataURL();
+    }
+
+    function setupLiquidGlassRefraction() {
+      const reduced = window.matchMedia('(prefers-reduced-transparency: reduce), (prefers-contrast: more)').matches;
+      const isChromium = navigator.userAgentData?.brands?.some((b) => b.brand === 'Chromium') ?? false;
+      if (!isChromium || reduced) return;
+      const els = Array.from(document.querySelectorAll('#topbar .liquid-glass'));
+      const updateMaps = () => {
+        els.forEach((el, idx) => {
+          const mapEl = document.getElementById(`lg-map-${idx}`);
+          if (!mapEl) return;
+          const rect = el.getBoundingClientRect();
+          const w = Math.max(16, Math.round(rect.width));
+          const h = Math.max(16, Math.round(rect.height));
+          mapEl.setAttribute('width', w);
+          mapEl.setAttribute('height', h);
+          mapEl.setAttribute('href', makeLiquidDisplacementMap(w, h, h / 2, Math.min(12, Math.round(h * 0.34))));
+          el.style.setProperty('--lg-filter', `url(#lg-refract-${idx})`);
+          el.classList.add('is-refracting');
+        });
+      };
+      updateMaps();
+      let resizeTimer = null;
+      window.addEventListener('resize', () => {
+        clearTimeout(resizeTimer);
+        resizeTimer = setTimeout(updateMaps, 180);
+      });
+    }
+
     async function init() {
+      setupLiquidGlassRefraction();
       const canvas = document.getElementById('scene');
       const isCoarsePointer = window.matchMedia('(pointer: coarse)').matches || 'ontouchstart' in window;
       if (isCoarsePointer) document.body.classList.add('touch-mode');
