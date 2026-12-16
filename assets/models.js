@@ -721,60 +721,90 @@ function makeCuteTerminalTexture(header, lines, accent = '#5ef4ff') {
 }
 
 function makeHKFlagTexture() {
-  const w = 512;
-  const h = 340;
+  // Official HKSAR Flag 3:2 aspect ratio at high resolution (900x600)
+  const w = 900;
+  const h = 600;
   const canvas = document.createElement('canvas');
   canvas.width = w;
   canvas.height = h;
   const ctx = canvas.getContext('2d');
 
-  ctx.fillStyle = '#e42822';
+  // Official Hong Kong Regional Flag Crimson Red (#DE2910)
+  const hkRed = '#de2910';
+  ctx.fillStyle = hkRed;
   ctx.fillRect(0, 0, w, h);
+
+  // Subtle woven ceremonial fabric micro-grain
+  ctx.fillStyle = 'rgba(255, 255, 255, 0.025)';
+  for (let y = 0; y < h; y += 6) ctx.fillRect(0, y, w, 1);
+  ctx.fillStyle = 'rgba(0, 0, 0, 0.025)';
+  for (let x = 0; x < w; x += 6) ctx.fillRect(x, 0, 1, h);
+
+  // Subtle hoist-side fabric hem gradient
+  const hem = ctx.createLinearGradient(0, 0, 28, 0);
+  hem.addColorStop(0, 'rgba(0, 0, 0, 0.16)');
+  hem.addColorStop(1, 'rgba(0, 0, 0, 0)');
+  ctx.fillStyle = hem;
+  ctx.fillRect(0, 0, 28, h);
 
   const cx = w * 0.5;
   const cy = h * 0.5;
-  const r = h * 0.3;
+  // Official Bauhinia diameter is 60% of flag height
+  const r = h * 0.335;
 
   ctx.save();
   ctx.translate(cx, cy);
   for (let i = 0; i < 5; i++) {
     ctx.save();
     ctx.rotate((i * 2 * Math.PI) / 5);
+
+    // 1. Official Clockwise-Swirling Separated Bauhinia blakeana Petal (clear red gaps between petals!)
     ctx.fillStyle = '#ffffff';
     ctx.beginPath();
-    ctx.moveTo(0, 0);
-    ctx.bezierCurveTo(-r * 0.44, -r * 0.24, -r * 0.5, -r * 0.88, -r * 0.05, -r * 0.98);
-    ctx.bezierCurveTo(r * 0.16, -r * 0.92, r * 0.36, -r * 0.64, r * 0.22, -r * 0.34);
-    ctx.bezierCurveTo(r * 0.12, -r * 0.14, r * 0.08, -r * 0.05, 0, 0);
+    ctx.moveTo(0, -r * 0.03);
+    ctx.bezierCurveTo(-r * 0.28, -r * 0.22, -r * 0.54, -r * 0.72, -r * 0.14, -r * 0.96);
+    ctx.bezierCurveTo(r * 0.08, -r * 1.04, r * 0.26, -r * 0.94, r * 0.24, -r * 0.76);
+    ctx.bezierCurveTo(r * 0.21, -r * 0.65, r * 0.07, -r * 0.62, r * 0.09, -r * 0.54);
+    ctx.bezierCurveTo(r * 0.24, -r * 0.44, r * 0.2, -r * 0.18, 0, -r * 0.03);
+    ctx.closePath();
     ctx.fill();
 
-    ctx.strokeStyle = '#e42822';
-    ctx.lineWidth = 2.4;
+    // 2. Crisp Official Red Curved Stamen sweeping clockwise inside each petal
+    ctx.strokeStyle = hkRed;
+    ctx.lineWidth = r * 0.04;
+    ctx.lineCap = 'round';
     ctx.beginPath();
-    ctx.moveTo(0, -r * 0.09);
-    ctx.quadraticCurveTo(r * 0.04, -r * 0.38, -r * 0.04, -r * 0.55);
+    ctx.moveTo(-r * 0.01, -r * 0.07);
+    ctx.quadraticCurveTo(-r * 0.22, -r * 0.36, -r * 0.11, -r * 0.58);
     ctx.stroke();
 
-    ctx.fillStyle = '#e42822';
-    const sx = -r * 0.045;
-    const sy = -r * 0.64;
+    // 3. Crisp Official Red 5-Pointed Star nestled in each petal
+    ctx.save();
+    ctx.translate(-r * 0.08, -r * 0.7);
+    ctx.rotate(0.32);
+    ctx.fillStyle = hkRed;
     ctx.beginPath();
+    const outerR = r * 0.115;
+    const innerR = r * 0.046;
     for (let s = 0; s < 10; s++) {
-      const sr = s % 2 === 0 ? r * 0.068 : r * 0.028;
+      const sr = s % 2 === 0 ? outerR : innerR;
       const sa = -Math.PI / 2 + (s * Math.PI) / 5;
-      const px = sx + Math.cos(sa) * sr;
-      const py = sy + Math.sin(sa) * sr;
+      const px = Math.cos(sa) * sr;
+      const py = Math.sin(sa) * sr;
       if (s === 0) ctx.moveTo(px, py);
       else ctx.lineTo(px, py);
     }
     ctx.closePath();
     ctx.fill();
     ctx.restore();
+
+    ctx.restore();
   }
   ctx.restore();
 
   const tex = new THREE.CanvasTexture(canvas);
   tex.colorSpace = THREE.SRGBColorSpace;
+  tex.anisotropy = 8;
   return tex;
 }
 
@@ -2534,10 +2564,10 @@ export function createHKFlag(mats) {
   finialCore.position.y = 3.68;
   g.add(ped, ring, pole, finial, finialCore);
 
-  const clothGeo = new THREE.PlaneGeometry(1.62, 1.06, 22, 12);
-  clothGeo.translate(0.84, 0, 0);
+  const clothGeo = new THREE.PlaneGeometry(1.68, 1.12, 24, 14);
+  clothGeo.translate(0.86, 0, 0);
   const cloth = new THREE.Mesh(clothGeo, mats.hkFlagMat);
-  cloth.position.set(0.04, 3.04, 0);
+  cloth.position.set(0.03, 3.02, 0);
   g.add(cloth);
 
   setShadows(g, true, true);
