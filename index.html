@@ -469,17 +469,17 @@
       transform: translate(-50%, 0) scale(1);
     }
 
-    /* Frosted Glass Station Card */
+    /* Frosted Glass Station Card (compact, zero-scroll, WebKit-safe) */
     #panel-wrap {
       position: fixed;
       left: 50%;
-      bottom: max(18px, env(safe-area-inset-bottom));
-      width: min(560px, calc(100vw - 32px));
-      z-index: 5;
+      bottom: max(16px, env(safe-area-inset-bottom));
+      width: min(540px, calc(100vw - 24px));
+      z-index: 8;
       pointer-events: none;
       opacity: 0;
-      transform: translate(-50%, 26px) scale(0.97);
-      transition: opacity 0.3s cubic-bezier(0.22, 1, 0.36, 1), transform 0.36s cubic-bezier(0.22, 1, 0.36, 1);
+      transform: translate(-50%, 22px) scale(0.97);
+      transition: opacity 0.28s cubic-bezier(0.22, 1, 0.36, 1), transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     #panel-wrap.open {
@@ -488,64 +488,66 @@
       pointer-events: auto;
     }
 
-    #panel-pill {
-      position: relative;
-      z-index: 2;
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      margin-left: 20px;
-      margin-bottom: -12px;
-      padding: 5px 14px;
-      border-radius: 999px;
-      font-family: var(--mono);
-      font-size: 11px;
-      font-weight: 800;
-      letter-spacing: 0.05em;
-      text-transform: uppercase;
-      color: #061022;
-      background: var(--cyan);
-      border: 1.5px solid rgba(255, 255, 255, 0.78);
-      box-shadow: 0 8px 20px rgba(4, 10, 28, 0.42);
-    }
-
     #station-panel {
-      border-radius: 26px;
-      padding: 22px 22px 16px;
+      border-radius: 24px;
+      padding: 16px 18px 14px;
+      overflow: hidden;
     }
 
     .panel-head-row {
       display: flex;
       align-items: flex-start;
       justify-content: space-between;
-      gap: 12px;
+      gap: 10px;
       margin-bottom: 10px;
+    }
+
+    .panel-title-wrap {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    #panel-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-family: var(--mono);
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: #061022;
+      background: var(--cyan);
+      border: 1px solid rgba(255, 255, 255, 0.72);
     }
 
     .panel-heading {
       margin: 0;
-      font-size: 20px;
-      font-weight: 700;
+      font-size: 19px;
+      font-weight: 750;
       letter-spacing: -0.02em;
-      line-height: 1.15;
+      line-height: 1.12;
     }
 
     .panel-lede {
       margin: 4px 0 0;
-      font-size: 13.5px;
-      line-height: 1.45;
+      font-size: 13px;
+      line-height: 1.38;
       color: var(--ink-soft);
     }
 
     .panel-close {
       flex-shrink: 0;
-      width: 30px;
-      height: 30px;
+      width: 28px;
+      height: 28px;
       display: grid;
       place-items: center;
       border-radius: 50%;
       border: 1px solid rgba(255, 255, 255, 0.28);
-      background: rgba(255, 255, 255, 0.1);
+      background: rgba(255, 255, 255, 0.12);
       color: var(--ink);
       font-size: 16px;
       line-height: 1;
@@ -553,7 +555,7 @@
     }
 
     .panel-close:hover {
-      background: rgba(255, 255, 255, 0.22);
+      background: rgba(255, 255, 255, 0.24);
     }
 
     .panel-list {
@@ -561,26 +563,26 @@
       padding: 0;
       list-style: none;
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-      gap: 8px;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 7px;
     }
 
     .panel-item {
-      padding: 10px 13px;
-      border-radius: 16px;
+      padding: 8px 11px;
+      border-radius: 14px;
       background: rgba(255, 255, 255, 0.08);
       border: 1px solid rgba(255, 255, 255, 0.16);
-      font-size: 13px;
-      line-height: 1.4;
+      font-size: 12.5px;
+      line-height: 1.34;
       color: var(--ink-soft);
     }
 
     .panel-item strong {
       display: block;
-      font-size: 12.5px;
+      font-size: 12px;
       font-weight: 700;
       color: #ffffff;
-      margin-bottom: 2px;
+      margin-bottom: 1px;
     }
 
     .panel-item a {
@@ -588,14 +590,15 @@
       text-decoration: none;
       font-weight: 600;
       border-bottom: 1px solid rgba(88, 244, 255, 0.4);
+      word-break: break-all;
     }
 
     .panel-foot {
-      margin-top: 10px;
+      margin-top: 9px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      font-size: 11.5px;
+      font-size: 11px;
       color: var(--ink-muted);
     }
 
@@ -777,6 +780,20 @@
       display: flex;
     }
 
+    body.panel-open #joystick-zone,
+    body.panel-open #jump-btn,
+    body.welcome-active #joystick-zone,
+    body.welcome-active #jump-btn,
+    body.welcome-active #touch-hint {
+      opacity: 0 !important;
+      pointer-events: none !important;
+    }
+
+    #joystick-zone,
+    #jump-btn {
+      transition: opacity 0.24s ease, transform 0.12s ease, background 0.16s ease;
+    }
+
     @media (max-width: 920px) {
       .brand-sep,
       .brand-role {
@@ -788,12 +805,12 @@
       #topbar {
         flex-direction: column;
         align-items: stretch;
-        gap: 8px;
+        gap: 6px;
       }
 
       .brand-pill {
         justify-content: space-between;
-        padding: 6px 12px;
+        padding: 5px 11px;
         font-size: 12.5px;
       }
 
@@ -807,40 +824,60 @@
       .nav-btn {
         flex: 1;
         justify-content: center;
-        padding: 6px 4px;
-        font-size: 11.5px;
+        padding: 5px 4px;
+        font-size: 11px;
         gap: 4px;
       }
 
       #btc-toast {
-        top: 116px;
+        top: 106px;
         font-size: 11px;
         padding: 6px 13px;
       }
 
       #panel-wrap {
-        width: calc(100vw - 24px);
-        bottom: calc(max(16px, env(safe-area-inset-bottom)) + 122px);
+        width: calc(100vw - 20px);
+        bottom: max(12px, env(safe-area-inset-bottom));
       }
 
       #station-panel {
-        padding: 18px 16px 14px;
-        border-radius: 22px;
-        max-height: calc(100dvh - 260px);
-        overflow-y: auto;
+        padding: 13px 14px 11px;
+        border-radius: 20px;
+      }
+
+      .panel-head-row {
+        margin-bottom: 7px;
       }
 
       .panel-heading {
-        font-size: 18px;
+        font-size: 16.5px;
+      }
+
+      .panel-lede {
+        margin-top: 2px;
+        font-size: 12px;
+        line-height: 1.32;
       }
 
       .panel-list {
         grid-template-columns: 1fr;
+        gap: 5px;
       }
 
       .panel-item {
-        padding: 8px 11px;
-        font-size: 12.5px;
+        padding: 6px 10px;
+        border-radius: 12px;
+        font-size: 11.5px;
+        line-height: 1.28;
+      }
+
+      .panel-item strong {
+        font-size: 11.5px;
+      }
+
+      .panel-foot {
+        margin-top: 7px;
+        font-size: 10.5px;
       }
     }
   </style>
@@ -895,22 +932,24 @@
     </div>
   </div>
   <button id="jump-btn" type="button" aria-label="Low-gravity moon jump">↑ JUMP</button>
-  <div id="touch-hint" class="glass">Drag sky · Tap Optimus</div>
+  <div id="touch-hint" class="glass">Drag to orbit · Tap Optimus</div>
 
   <!-- Frosted Glass Station Info Panel -->
   <div id="panel-wrap" role="dialog" aria-modal="false" aria-labelledby="panel-title">
-    <div id="panel-pill">Work · Starship Pad</div>
     <section id="station-panel" class="glass">
       <div class="panel-head-row">
         <div>
-          <h2 class="panel-heading" id="panel-title">Work</h2>
+          <div class="panel-title-wrap">
+            <h2 class="panel-heading" id="panel-title">Work</h2>
+            <span id="panel-pill">Work · Starship Pad</span>
+          </div>
           <p class="panel-lede" id="panel-lede"></p>
         </div>
         <button class="panel-close" id="panel-close" type="button" aria-label="Close panel">×</button>
       </div>
       <ul class="panel-list" id="panel-list"></ul>
       <div class="panel-foot">
-        <span>Walk away to close</span>
+        <span>Tap sky or walk away to close</span>
         <a href="https://www.linkedin.com/in/jasontth" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
       </div>
     </section>
@@ -1672,6 +1711,11 @@
         }
       }
 
+      // Completely lock vertical touch swipe, pull-to-refresh, and iOS Safari rubber-band bounce
+      document.addEventListener('touchmove', (e) => {
+        e.preventDefault();
+      }, { passive: false });
+
       const activePointers = new Map();
       let lastPinch = 0;
 
@@ -1696,11 +1740,11 @@
         activePointers.set(e.pointerId, { x: e.clientX, y: e.clientY, sx: prev.sx, sy: prev.sy, moved });
 
         if (activePointers.size === 1) {
-          if (moved > 3) introSwoopActive = false;
+          if (Math.abs(dx) > 2) introSwoopActive = false;
           const sens = e.pointerType === 'touch' ? 0.0065 : 0.005;
+          // Horizontal orbit only — lock vertical pitch so swiping up/down never tilts or scrolls!
           targetCamYaw -= dx * sens;
-          targetCamPitch = THREE.MathUtils.clamp(targetCamPitch + dy * sens * 0.72, 0.20, 0.92);
-          if (Math.hypot(dx, dy) > 2) touchHint.classList.add('faded');
+          if (Math.abs(dx) > 2) touchHint.classList.add('faded');
         } else if (activePointers.size === 2) {
           introSwoopActive = false;
           const pts = Array.from(activePointers.values());
@@ -1717,6 +1761,10 @@
         if (activePointers.size < 2) lastPinch = 0;
         if (activePointers.size === 0) canvas.classList.remove('dragging');
         if (e.type === 'pointerup' && wasSingle && info && info.moved < 8) {
+          if (activeStation) {
+            closeStationPanel(true);
+            return;
+          }
           handleSceneTap(e.clientX, e.clientY);
         }
       }
